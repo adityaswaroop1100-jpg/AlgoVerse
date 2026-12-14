@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { ALGORITHMS } from "@/data/algorithms";
 import { SCENARIOS } from "@/data/scenarios";
+import { COMPANY_PLACEMENTS } from "@/data/companyPlacements";
 import { searchAlgoVerse } from "@/lib/search";
 import { ZONE_MAP } from "@/lib/zones";
 import { useAppStore, type LearningPath } from "@/store/useAppStore";
@@ -36,24 +37,36 @@ import { HeroSortPreview } from "./HeroSortPreview";
 const HERO_STATS = [
   {
     icon: Code2,
-    title: `${ALGORITHMS.length}+ Algorithms`,
-    sub: "From basics to advanced",
+    title: `${ALGORITHMS.length} Algorithms`,
+    sub: "Visualizers, guides & lectures",
+    href: "/algorithms",
   },
   {
     icon: Layers,
-    title: `${SCENARIOS.length}+ Scenarios`,
+    title: `${SCENARIOS.length} Scenarios`,
     sub: "Real exam & placement cases",
+    href: "/scenarios",
   },
   {
-    icon: BarChart3,
-    title: "Interactive Visuals",
-    sub: "See it. Run it. Understand it.",
+    icon: Briefcase,
+    title: `${COMPANY_PLACEMENTS.length} Top Companies`,
+    sub: "Verified rounds & DSA roadmaps",
+    href: "/placement",
   },
   {
     icon: Trophy,
-    title: "Track Progress",
-    sub: "Optional XP, streaks & goals",
+    title: "Progress Report",
+    sub: "Track mastery, XP & streaks",
+    href: "/report",
   },
+] as const;
+
+const HERO_QUICK_TAGS = [
+  { label: "Dijkstra", href: "/algorithms/dijkstra" },
+  { label: "0/1 Knapsack", href: "/algorithms/knapsack-01" },
+  { label: "Sliding Window", href: "/algorithms/sliding-window" },
+  { label: "Company Placements", href: "/placement" },
+  { label: "Timed Practice", href: "/practice" },
 ] as const;
 
 const PATH_CARDS: {
@@ -69,7 +82,7 @@ const PATH_CARDS: {
     id: "ds",
     goal: "explore",
     title: "Data Structures",
-    subtitle: "Arrays, Linked Lists, Trees, Graphs",
+    subtitle: "Trees, Graphs, Heaps, Tries & Hashing",
     href: "/algorithms?family=trees",
     featured: true,
     icon: Network,
@@ -78,24 +91,39 @@ const PATH_CARDS: {
     id: "core",
     goal: "exam",
     title: "Core Algorithms",
-    subtitle: "Sorting, Searching, Greedy, DP",
+    subtitle: `${ALGORITHMS.length} visualizers & first-timer guides`,
     href: "/algorithms",
     icon: Layers,
   },
   {
     id: "scenarios",
     title: "Problem Scenarios",
-    subtitle: "132 real-world practice sets",
+    subtitle: `${SCENARIOS.length} real-world 5-step cases`,
     href: "/scenarios",
     icon: Flag,
   },
   {
     id: "placement",
     goal: "placement",
-    title: "Placement Prep",
-    subtitle: "Company-tagged & timed quizzes",
-    href: "/practice",
+    title: "Company Placement",
+    subtitle: `${COMPANY_PLACEMENTS.length} top recruiter blueprints`,
+    href: "/placement",
     icon: Briefcase,
+  },
+  {
+    id: "practice",
+    goal: "placement",
+    title: "Practice & Mocks",
+    subtitle: "Exam Mode, Placement & Timed Quizzes",
+    href: "/practice",
+    icon: CheckCircle2,
+  },
+  {
+    id: "revise",
+    title: "Revise & Arcade",
+    subtitle: "Cheat sheets, Big-O & mini-games",
+    href: "/revise",
+    icon: BookOpen,
   },
 ];
 
@@ -312,6 +340,12 @@ export function HomeContent() {
                   <span>Explore Scenarios</span>
                 </Button>
               </Link>
+              <Link href="/placement">
+                <Button variant="secondary" size="lg">
+                  <Briefcase className="h-4 w-4" />
+                  <span>Placement Hub</span>
+                </Button>
+              </Link>
             </div>
 
             {/* Compact Instant Search */}
@@ -359,6 +393,18 @@ export function HomeContent() {
                   )}
                 </div>
               )}
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {HERO_QUICK_TAGS.map((tag) => (
+                  <Link
+                    key={tag.label}
+                    href={tag.href}
+                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] backdrop-blur-md transition-colors hover:border-[var(--accent-primary)]/50 hover:text-[var(--text-primary)]"
+                  >
+                    {tag.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -366,27 +412,31 @@ export function HomeContent() {
           <HeroSortPreview />
         </div>
 
-        {/* 4 Feature Highlights Strip */}
+        {/* 4 Clickable Feature Highlights Strip */}
         <div className="grid gap-3.5 pt-4 sm:grid-cols-2 lg:grid-cols-4">
           {HERO_STATS.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div
+              <Link
                 key={stat.title}
-                className="flex items-center gap-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-3.5 backdrop-blur-md transition-colors hover:border-[var(--border-strong)]"
+                href={stat.href}
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-3.5 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/50"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E07A2F]/25 bg-[#E07A2F]/12 text-[var(--accent-primary)]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="font-heading text-sm font-bold text-[var(--text-primary)]">
-                    {stat.title}
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E07A2F]/25 bg-[#E07A2F]/12 text-[var(--accent-primary)]">
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {stat.sub}
+                  <div className="min-w-0">
+                    <div className="truncate font-heading text-sm font-bold text-[var(--text-primary)]">
+                      {stat.title}
+                    </div>
+                    <div className="truncate text-xs text-[var(--text-muted)]">
+                      {stat.sub}
+                    </div>
                   </div>
                 </div>
-              </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-primary)]" />
+              </Link>
             );
           })}
         </div>
@@ -412,7 +462,7 @@ export function HomeContent() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PATH_CARDS.map((card) => {
             const Icon = card.icon;
             return (
