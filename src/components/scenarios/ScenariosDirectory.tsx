@@ -41,16 +41,16 @@ const LEVEL_ORDER: Record<ScenarioLevel, number> = {
 };
 
 const LEVEL_DOT: Record<ScenarioLevel, string> = {
-  Easy: "#15803D",
-  Medium: "#B45309",
-  Hard: "#C2410C",
+  Easy: "#34D399",
+  Medium: "#FBBF24",
+  Hard: "#FB7185",
 };
 
 const LEVEL_OPTIONS: ChipOption<"all" | ScenarioLevel>[] = [
   { value: "all", label: "Any Level" },
-  { value: "Easy", label: "Easy", accent: "#15803D" },
-  { value: "Medium", label: "Medium", accent: "#B45309" },
-  { value: "Hard", label: "Hard", accent: "#C2410C" },
+  { value: "Easy", label: "Easy", accent: "#34D399" },
+  { value: "Medium", label: "Medium", accent: "#FBBF24" },
+  { value: "Hard", label: "Hard", accent: "#FB7185" },
 ];
 
 export function ScenariosDirectory() {
@@ -284,7 +284,10 @@ export function ScenariosDirectory() {
                 aria-labelledby={`group-${group.id}`}
                 className="flex flex-col gap-4"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+                <div
+                  className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass)]/80 px-5 py-4 backdrop-blur-md"
+                  style={{ borderLeftWidth: "3px", borderLeftColor: group.accent }}
+                >
                   <div>
                     <div className="flex items-center gap-2">
                       <span
@@ -298,11 +301,11 @@ export function ScenariosDirectory() {
                     </div>
                     <h2
                       id={`group-${group.id}`}
-                      className="font-heading mt-1 text-xl font-bold text-[var(--text-primary)]"
+                      className="font-heading mt-1 text-xl font-bold text-[var(--text-primary)] sm:text-2xl"
                     >
                       {group.name}
                     </h2>
-                    <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                    <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
                       {group.intro}
                     </p>
                   </div>
@@ -311,7 +314,7 @@ export function ScenariosDirectory() {
                     type="button"
                     onClick={() => toggleGroupCollapse(group.id)}
                     aria-expanded={!collapsed}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <span>
                       {collapsed ? `Show ${items.length}` : "Collapse"}
@@ -367,7 +370,10 @@ function ScenarioCard({
 
   return (
     <Link href={`/scenarios/${scenario.slug}`} className="group">
-      <GlassCard className="flex h-full flex-col justify-between gap-4 rounded-2xl p-5 transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--accent-primary)]">
+      <GlassCard
+        className="flex h-full flex-col justify-between gap-4 rounded-2xl p-5 transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--accent-primary)]"
+        style={{ borderTopColor: `${group.accent}55` }}
+      >
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
@@ -398,19 +404,19 @@ function ScenarioCard({
             {scenario.title}
           </h3>
 
-          <p className="line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
+          <p className="min-h-[2.75rem] line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
             {scenario.story}
           </p>
 
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--text-primary)]">
+          <div className="flex items-center gap-2 pt-0.5 min-w-0">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--text-primary)]">
               <span
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: group.accent }}
               />
               {scenario.technique}
             </span>
-            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+            <span className="truncate font-mono text-[11px] text-[var(--text-muted)]">
               {scenario.cost}
             </span>
           </div>
