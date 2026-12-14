@@ -16,9 +16,9 @@ const POPULAR_LINKS = [
 ];
 
 const TOOL_LINKS = [
+  { href: "/report", label: "Progress Report" },
   { href: "/revise", label: "Decision Flowchart" },
-  { href: "/revise", label: "Big-O Complexity Table" },
-  { href: "/profile", label: "Saved Bookmarks" },
+  { href: "/profile", label: "Profile & Cloud Sync" },
   { href: "/settings", label: "Settings & Preferences" },
 ];
 

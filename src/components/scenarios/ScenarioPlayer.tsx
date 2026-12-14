@@ -265,9 +265,14 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
             </Button>
 
             <Button
-              variant={isSolved ? "secondary" : "outline"}
+              variant={isSolved ? "secondary" : "primary"}
               size="sm"
-              onClick={handleMarkSolved}
+              onClick={() =>
+                useAppStore
+                  .getState()
+                  .toggleScenarioSolved(scenario.slug, scenario.title)
+              }
+              aria-pressed={isSolved}
             >
               <CheckCircle2
                 className={cn(
@@ -275,7 +280,7 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
                   isSolved && "text-[var(--accent-lime)]"
                 )}
               />
-              <span>{isSolved ? "Solved" : "Mark Solved"}</span>
+              <span>{isSolved ? "Done" : "Mark Done"}</span>
             </Button>
 
             <Button variant="ghost" size="sm" onClick={handleRandomScenario}>

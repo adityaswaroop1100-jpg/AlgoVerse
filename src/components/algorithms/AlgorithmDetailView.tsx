@@ -70,6 +70,8 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const {
     setLastVisited,
     setAlgorithmStatus,
+    toggleAlgorithmDone,
+    algorithmStatus,
     addXp,
     bookmarks,
     toggleBookmark,
@@ -117,6 +119,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const binding =
     VISUALIZER_REGISTRY[algo.slug] ?? VISUALIZER_REGISTRY["bubble-sort"];
   const isBookmarked = bookmarks.includes(algo.slug);
+  const isDone = algorithmStatus[algo.slug] === "mastered";
 
   const handlePreset = (preset: InputPresetId) => {
     const next = generatePresetInput(preset, 8);
@@ -259,8 +262,22 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
             </div>
           </div>
 
-          {/* Bookmark + Prev / Next Navigation */}
+          {/* Mark Done + Bookmark + Prev / Next Navigation */}
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant={isDone ? "secondary" : "primary"}
+              size="sm"
+              onClick={() => toggleAlgorithmDone(algo.slug, algo.name)}
+              aria-pressed={isDone}
+            >
+              <CheckCircle2
+                className={cn(
+                  "h-3.5 w-3.5",
+                  isDone && "text-[var(--accent-lime)]"
+                )}
+              />
+              <span>{isDone ? "Completed" : "Mark Done"}</span>
+            </Button>
             <Button
               variant={isBookmarked ? "primary" : "secondary"}
               size="sm"

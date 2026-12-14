@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpDown,
+  Check,
+  CheckCircle2,
   Coins,
   Compass,
   Flame,
@@ -74,6 +76,7 @@ export function AlgorithmsDirectory() {
   const initialTier = (searchParams.get("tier") as AlgoTier | null) ?? "all";
 
   const algorithmStatus = useAppStore((s) => s.algorithmStatus);
+  const toggleAlgorithmDone = useAppStore((s) => s.toggleAlgorithmDone);
 
   const [query, setQuery] = React.useState("");
   const [family, setFamily] = React.useState<"all" | ZoneId>(
@@ -303,11 +306,34 @@ export function AlgorithmsDirectory() {
                           <Badge tone="neutral">Guide Ready</Badge>
                         )}
                         {status === "mastered" && (
-                          <Badge tone="violet">Mastered</Badge>
+                          <Badge tone="lime">Done</Badge>
                         )}
                         {status === "in_progress" && (
                           <Badge tone="cyan">In progress</Badge>
                         )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleAlgorithmDone(algo.slug, algo.name);
+                          }}
+                          aria-pressed={status === "mastered"}
+                          title={status === "mastered" ? "Mark as not done" : "Mark as done"}
+                          className={cn(
+                            "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer",
+                            status === "mastered"
+                              ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
+                              : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                          )}
+                        >
+                          {status === "mastered" ? (
+                            <CheckCircle2 className="h-3 w-3" />
+                          ) : (
+                            <Check className="h-3 w-3" />
+                          )}
+                          <span>{status === "mastered" ? "Completed" : "Mark Done"}</span>
+                        </button>
                       </div>
                     </div>
 

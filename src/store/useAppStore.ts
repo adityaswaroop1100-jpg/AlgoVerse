@@ -77,11 +77,13 @@ interface AppState {
   setLearningPath: (path: LearningPath) => void;
   setLastVisited: (slug: string, name: string) => void;
   setAlgorithmStatus: (slug: string, status: MasteryStatus) => void;
+  toggleAlgorithmDone: (slug: string, name?: string) => void;
   markScenarioSolved: (
     scenarioId: string,
     title: string,
     xpReward: number
   ) => void;
+  toggleScenarioSolved: (scenarioId: string, title?: string) => void;
   toggleNotifySlug: (slug: string) => void;
   recordQuizAttempt: (attempt: Omit<QuizAttempt, "id" | "date">) => void;
   recordArcadeScore: (
@@ -220,6 +222,31 @@ export const useAppStore = create<AppState>()(
         set((state) => ({
           algorithmStatus: { ...state.algorithmStatus, [slug]: status },
         })),
+      toggleAlgorithmDone: (slug, name) =>
+        set((state) => {
+          const isCurrentlyDone = state.algorithmStatus[slug] === "mastered";
+          const nextStatus: MasteryStatus = isCurrentlyDone ? "in_progress" : "mastered";
+          const xpBonus = isCurrentlyDone ? 0 : 40;
+          const nextXp = state.xp + xpBonus;
+          return {
+            algorithmStatus: { ...state.algorithmStatus, [slug]: nextStatus },
+            xp: nextXp,
+            level: Math.floor(nextXp / 250) + 1,
+            recentActivity:
+              !isCurrentlyDone && name
+                ? [
+                    {
+                      id: `algo-done-${Date.now()}`,
+                      title: `Completed ${name}`,
+                      category: "algorithm" as const,
+                      xp: 40,
+                      date: "Just now",
+                    },
+                    ...state.recentActivity,
+                  ].slice(0, 12)
+                : state.recentActivity,
+          };
+        }),
       markScenarioSolved: (scenarioId, title, xpReward) =>
         set((state) => {
           const already = state.solvedScenarios.includes(scenarioId);
@@ -243,6 +270,33 @@ export const useAppStore = create<AppState>()(
                   },
                   ...state.recentActivity,
                 ].slice(0, 12),
+          };
+        }),
+      toggleScenarioSolved: (scenarioId, title) =>
+        set((state) => {
+          const isSolved = state.solvedScenarios.includes(scenarioId);
+          if (isSolved) {
+            return {
+              solvedScenarios: state.solvedScenarios.filter((s) => s !== scenarioId),
+            };
+          }
+          const nextXp = state.xp + 35;
+          return {
+            solvedScenarios: [...state.solvedScenarios, scenarioId],
+            xp: nextXp,
+            level: Math.floor(nextXp / 250) + 1,
+            recentActivity: title
+              ? [
+                  {
+                    id: `sc-done-${Date.now()}`,
+                    title: `Completed scenario: ${title}`,
+                    category: "scenario" as const,
+                    xp: 35,
+                    date: "Just now",
+                  },
+                  ...state.recentActivity,
+                ].slice(0, 12)
+              : state.recentActivity,
           };
         }),
       toggleNotifySlug: (slug) =>

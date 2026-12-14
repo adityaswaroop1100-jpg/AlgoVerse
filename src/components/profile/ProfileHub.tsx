@@ -102,12 +102,20 @@ export function ProfileHub() {
         subtitle="Track your bookmarks, quiz history, weak topics, and optional progress stats."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Profile" }]}
         actions={
-          <Link href="/settings">
-            <Button variant="secondary" size="sm">
-              <Settings className="h-4 w-4" />
-              <span>Settings</span>
-            </Button>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/report">
+              <Button variant="primary" size="sm">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>Progress Report</span>
+              </Button>
+            </Link>
+            <Link href="/settings">
+              <Button variant="secondary" size="sm">
+                <Settings className="h-4 w-4" />
+                <span>Settings</span>
+              </Button>
+            </Link>
+          </div>
         }
       />
 

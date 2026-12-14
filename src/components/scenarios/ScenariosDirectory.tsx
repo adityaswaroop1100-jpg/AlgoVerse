@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Building2,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -354,6 +355,7 @@ function ScenarioCard({
   solved: boolean;
 }) {
   const group = SCENARIO_GROUP_MAP[scenario.group];
+  const toggleScenarioSolved = useAppStore((s) => s.toggleScenarioSolved);
 
   return (
     <Link href={`/scenarios/${scenario.slug}`} className="group">
@@ -424,7 +426,31 @@ function ScenarioCard({
           ) : (
             <span className="text-[var(--text-muted)]">{group.name}</span>
           )}
-          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleScenarioSolved(scenario.slug, scenario.title);
+              }}
+              aria-pressed={solved}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors cursor-pointer",
+                solved
+                  ? "border-[var(--accent-lime)]/45 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
+                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+              )}
+            >
+              {solved ? (
+                <CheckCircle2 className="h-3 w-3" />
+              ) : (
+                <Check className="h-3 w-3" />
+              )}
+              <span>{solved ? "Done" : "Mark Done"}</span>
+            </button>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
+          </div>
         </div>
       </GlassCard>
     </Link>
