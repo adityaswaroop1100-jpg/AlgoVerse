@@ -24,6 +24,7 @@ import {
 } from "@/lib/supabase/client";
 import { useAppStore } from "@/store/useAppStore";
 import { HeroBackdrop } from "@/components/home/HeroBackdrop";
+import { AlgoVerseLogo } from "@/components/ui/AlgoVerseLogo";
 import { Button } from "@/components/ui/Button";
 
 function GoogleGlyph() {
@@ -227,10 +228,9 @@ export function LoginView() {
         <div className="flex flex-col items-start gap-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] backdrop-blur-md"
+            className="group inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3 py-1.5 backdrop-blur-md"
           >
-            <Code2 className="h-4 w-4 text-[var(--accent-primary)]" />
-            <span>AlgoVerse</span>
+            <AlgoVerseLogo size="sm" />
           </Link>
 
           <div className="space-y-3">
@@ -275,9 +275,8 @@ export function LoginView() {
         <div className="w-full max-w-[440px] justify-self-center lg:justify-self-end">
           <div className="rounded-2xl border border-white/15 border-t-white/25 bg-[#0B101B]/84 p-6 shadow-[0_24px_64px_rgba(2,6,23,0.68)] backdrop-blur-xl sm:p-8 [html[data-theme='light']_&]:border-[var(--border-strong)] [html[data-theme='light']_&]:bg-white/94 [html[data-theme='light']_&]:shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
             <div className="mb-6 flex flex-col items-center text-center">
-              <div className="mb-2 flex items-center gap-2 font-heading text-base font-bold text-[var(--text-primary)]">
-                <Code2 className="h-5 w-5 text-[var(--accent-primary)]" />
-                <span>AlgoVerse</span>
+              <div className="mb-3">
+                <AlgoVerseLogo size="md" />
               </div>
               <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
                 {mode === "login" ? "Welcome Back" : "Create Your Account"}

@@ -24,6 +24,7 @@ import {
 import { useAppStore } from "@/store/useAppStore";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { AlgoVerseLogo } from "@/components/ui/AlgoVerseLogo";
 import { CommandPalette } from "./CommandPalette";
 
 export const NAV_ITEMS = [
@@ -84,17 +85,9 @@ export function Nav() {
           <div className="flex min-w-0 items-center gap-3 xl:gap-6">
             <Link
               href="/"
-              className="flex shrink-0 items-center gap-2 rounded-xl focus-visible:outline-2"
+              className="group flex shrink-0 items-center rounded-xl focus-visible:outline-2"
             >
-              <div
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white shadow-[var(--glow-primary)]"
-                aria-hidden="true"
-              >
-                <Code2 className="h-4 w-4" />
-              </div>
-              <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-                AlgoVerse
-              </span>
+              <AlgoVerseLogo size="md" />
             </Link>
 
             <nav

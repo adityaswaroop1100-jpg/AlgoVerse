@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2 } from "lucide-react";
+import { AlgoVerseLogo } from "@/components/ui/AlgoVerseLogo";
 
 const EXPLORE_LINKS = [
   { href: "/algorithms", label: "All Algorithms" },
@@ -27,13 +27,8 @@ export function Footer() {
     <footer className="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] pb-24 md:pb-12">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#F97316] to-[#EA580C] text-white">
-              <Code2 className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-base font-bold text-[var(--text-primary)]">
-              AlgoVerse
-            </span>
+          <Link href="/" className="group inline-flex items-center">
+            <AlgoVerseLogo size="sm" />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
             Learn it. See it. Play it. An open visual toolkit for university
