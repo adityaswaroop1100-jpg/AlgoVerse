@@ -15,11 +15,16 @@ const SIZE_MAP = {
   lg: { icon: "h-10 w-10", text: "text-xl" },
 };
 
+/**
+ * 02E — Sapphire Astro:
+ * Aerodynamic swept-wing 4-point star (cobalt-to-glacier left wing, platinum-to-snow right wing,
+ * central negative-space diamond) encircled by a dual gold & glacier-ice orbital halo.
+ */
 export function AlgoVerseMark({ className }: { className?: string }) {
   const uid = React.useId().replace(/:/g, "");
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -27,89 +32,131 @@ export function AlgoVerseMark({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient
-          id={`av-bg-${uid}`}
-          x1="4"
-          y1="2"
-          x2="36"
-          y2="38"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#172033" />
-          <stop offset="100%" stopColor="#090D16" />
-        </linearGradient>
-        <linearGradient
-          id={`av-peak-${uid}`}
-          x1="9"
-          y1="31"
-          x2="29"
-          y2="9"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#EA580C" />
-          <stop offset="55%" stopColor="#E07A2F" />
-          <stop offset="100%" stopColor="#FBBF24" />
-        </linearGradient>
-        <linearGradient
-          id={`av-branch-${uid}`}
-          x1="14"
+          id={`av-left-${uid}`}
+          x1="8"
           y1="24"
-          x2="26"
-          y2="19"
+          x2="24"
+          y2="6"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#93C5FD" />
+          <stop offset="0%" stopColor="#1D4ED8" />
+          <stop offset="55%" stopColor="#0284C7" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+        <linearGradient
+          id={`av-left-shade-${uid}`}
+          x1="8"
+          y1="24"
+          x2="24"
+          y2="42"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#2563EB" />
+          <stop offset="100%" stopColor="#0EA5E9" />
+        </linearGradient>
+        <linearGradient
+          id={`av-right-${uid}`}
+          x1="24"
+          y1="6"
+          x2="40"
+          y2="24"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#CBD5E1" />
+        </linearGradient>
+        <linearGradient
+          id={`av-right-shade-${uid}`}
+          x1="24"
+          y1="42"
+          x2="40"
+          y2="24"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#94A3B8" />
+          <stop offset="100%" stopColor="#F1F5F9" />
+        </linearGradient>
+        <linearGradient
+          id={`av-gold-${uid}`}
+          x1="8"
+          y1="38"
+          x2="40"
+          y2="12"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="50%" stopColor="#FBBF24" />
+          <stop offset="100%" stopColor="#FDE68A" />
+        </linearGradient>
+        <linearGradient
+          id={`av-ice-${uid}`}
+          x1="14"
+          y1="38"
+          x2="40"
+          y2="16"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#0EA5E9" />
+          <stop offset="100%" stopColor="#7DD3FC" />
         </linearGradient>
       </defs>
 
-      {/* Precision obsidian squircle badge */}
-      <rect
-        x="1"
-        y="1"
-        width="38"
-        height="38"
-        rx="10.5"
-        fill={`url(#av-bg-${uid})`}
-        stroke="rgba(255,255,255,0.16)"
-        strokeWidth="1.2"
-      />
+      {/* Back orbital arcs (behind the star) */}
+      <g transform="rotate(-26 24 24)">
+        <path
+          d="M 8 18.5 A 19 8.5 0 0 1 38.5 17.5"
+          stroke={`url(#av-gold-${uid})`}
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 10.5 29.5 A 19 8.5 0 0 0 39 27.5"
+          stroke={`url(#av-ice-${uid})`}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeOpacity="0.85"
+        />
+      </g>
 
-      {/* Subtle inner horizon arc */}
+      {/* Left Wing — Top & Bottom Facets (Cobalt -> Glacier Cyan) */}
       <path
-        d="M 7 29.5 Q 20 25 33 29.5"
-        stroke="rgba(148, 163, 184, 0.16)"
-        strokeWidth="1"
-        strokeLinecap="round"
+        d="M 24 5.5 L 18.6 18.6 L 5.5 24 L 20.5 24 L 24 20.5 Z"
+        fill={`url(#av-left-${uid})`}
       />
-
-      {/* Geometric A-Summit / Tree-Root edges */}
       <path
-        d="M 10 29.5 L 20 10 L 30 29.5"
-        stroke={`url(#av-peak-${uid})`}
-        strokeWidth="3.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M 5.5 24 L 18.6 29.4 L 24 42.5 L 24 27.5 L 20.5 24 Z"
+        fill={`url(#av-left-shade-${uid})`}
       />
 
-      {/* Inner inverted-V / shortest-path crossbar */}
+      {/* Right Wing — Top & Bottom Facets (Snow White -> Platinum) */}
       <path
-        d="M 14.2 22.8 L 20 26.8 L 25.8 22.8"
-        stroke={`url(#av-branch-${uid})`}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M 24 5.5 L 24 20.5 L 27.5 24 L 42.5 24 L 29.4 18.6 Z"
+        fill={`url(#av-right-${uid})`}
+      />
+      <path
+        d="M 42.5 24 L 27.5 24 L 24 27.5 L 24 42.5 L 29.4 29.4 Z"
+        fill={`url(#av-right-shade-${uid})`}
       />
 
-      {/* Apex Summit Node */}
-      <circle cx="20" cy="10" r="3" fill="#FBBF24" />
-      <circle cx="20" cy="10" r="1.2" fill="#090D16" />
+      {/* Crisp center negative-space diamond outline accent */}
+      <path
+        d="M 24 20.4 L 27.6 24 L 24 27.6 L 20.4 24 Z"
+        fill="none"
+        stroke="rgba(56, 189, 248, 0.35)"
+        strokeWidth="0.7"
+      />
 
-      {/* Convergence Node */}
-      <circle cx="20" cy="26.8" r="2.2" fill="#38BDF8" />
-
-      {/* Base Terminal Nodes */}
-      <circle cx="10" cy="29.5" r="2.1" fill="#E07A2F" />
-      <circle cx="30" cy="29.5" r="2.1" fill="#E07A2F" />
+      {/* Front orbital sweep & luminous satellite node */}
+      <g transform="rotate(-26 24 24)">
+        <path
+          d="M 5.5 24.5 A 19 8.5 0 0 0 18.5 31.8"
+          stroke={`url(#av-gold-${uid})`}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="35.5" cy="17.8" r="2.7" fill="#FBBF24" />
+        <circle cx="35.5" cy="17.8" r="1.2" fill="#FEF3C7" />
+      </g>
     </svg>
   );
 }
@@ -122,7 +169,12 @@ export function AlgoVerseLogo({
   const s = SIZE_MAP[size];
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <AlgoVerseMark className={cn(s.icon, "shadow-sm transition-transform group-hover:scale-105")} />
+      <AlgoVerseMark
+        className={cn(
+          s.icon,
+          "drop-shadow-[0_2px_8px_rgba(56,189,248,0.22)] transition-transform duration-200 group-hover:scale-105"
+        )}
+      />
       {showWordmark && (
         <span
           className={cn(
@@ -131,7 +183,7 @@ export function AlgoVerseLogo({
           )}
         >
           Algo
-          <span className="bg-gradient-to-r from-[#EA8C44] to-[#FBBF24] bg-clip-text text-transparent [html[data-theme='light']_&]:from-[#C2410C] [html[data-theme='light']_&]:to-[#EA580C]">
+          <span className="bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#FBBF24] bg-clip-text text-transparent [html[data-theme='light']_&]:from-[#0284C7] [html[data-theme='light']_&]:via-[#2563EB] [html[data-theme='light']_&]:to-[#D97706]">
             Verse
           </span>
         </span>

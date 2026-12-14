@@ -1,0 +1,71 @@
+<svg viewBox="0 0 880 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="880" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#09101E" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#E07A2F" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="leftTop" x1="10" y1="24" x2="24" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="leftBot" x1="10" y1="24" x2="24" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="rightTop" x1="24" y1="8" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="rightBot" x1="24" y1="40" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <linearGradient id="gold" x1="10" y1="36" x2="38" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="220" rx="24" fill="url(#cardBg)" />
+  <rect width="880" height="220" rx="24" fill="url(#glow)" />
+  <rect x="0.75" y="0.75" width="878.5" height="218.5" rx="23.25" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" />
+
+  <!-- Subtle alpine ridge silhouette -->
+  <path d="M 0 185 L 140 148 L 245 170 L 385 128 L 510 162 L 650 120 L 760 152 L 880 132 L 880 220 L 0 220 Z" fill="rgba(15, 23, 42, 0.55)" />
+
+  <!-- Centered 02E Sapphire Astro Mark -->
+  <g transform="translate(225, 62) scale(1.9)">
+    <g transform="rotate(-26 24 24)">
+      <path d="M 8 18.5 A 19 8.5 0 0 1 38.5 17.5" stroke="url(#gold)" stroke-width="2.1" stroke-linecap="round" />
+      <path d="M 10.5 29.5 A 19 8.5 0 0 0 39 27.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85" />
+    </g>
+    <path d="M 24 5.5 L 18.6 18.6 L 5.5 24 L 20.5 24 L 24 20.5 Z" fill="url(#leftTop)" />
+    <path d="M 5.5 24 L 18.6 29.4 L 24 42.5 L 24 27.5 L 20.5 24 Z" fill="url(#leftBot)" />
+    <path d="M 24 5.5 L 24 20.5 L 27.5 24 L 42.5 24 L 29.4 18.6 Z" fill="url(#rightTop)" />
+    <path d="M 42.5 24 L 27.5 24 L 24 27.5 L 24 42.5 L 29.4 29.4 Z" fill="url(#rightBot)" />
+    <g transform="rotate(-26 24 24)">
+      <path d="M 5.5 24.5 A 19 8.5 0 0 0 18.5 31.8" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="35.5" cy="17.8" r="2.7" fill="#FBBF24" />
+      <circle cx="35.5" cy="17.8" r="1.2" fill="#FEF3C7" />
+    </g>
+  </g>
+
+  <!-- Wordmark & Tagline -->
+  <text x="336" y="112" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">
+    Algo<tspan fill="url(#wordGrad)">Verse</tspan>
+  </text>
+  <text x="338" y="146" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="500" letter-spacing="0.2">
+    Don&apos;t memorize algorithms. Play them until you recognize them.
+  </text>
+</svg>
