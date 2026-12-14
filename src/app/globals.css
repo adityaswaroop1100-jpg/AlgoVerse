@@ -52,8 +52,8 @@
     radial-gradient(ellipse 90% 520px at 50% -80px, rgba(165, 204, 248, 0.48) 0%, rgba(224, 242, 254, 0.25) 52%, transparent 100%),
     radial-gradient(circle 480px at 88% 40%, rgba(56, 189, 248, 0.08) 0%, transparent 70%),
     radial-gradient(circle 420px at 12% 75%, rgba(234, 88, 12, 0.05) 0%, transparent 70%);
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --bg-glass-strong: rgba(243, 246, 251, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.90);
+  --bg-glass-strong: rgba(248, 250, 252, 0.95);
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.15);
 
@@ -194,6 +194,29 @@ html,
 body {
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
 input[type="range"].algoverse-slider {

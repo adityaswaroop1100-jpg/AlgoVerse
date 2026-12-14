@@ -24,7 +24,7 @@ export function Tabs<T extends string = string>({
     <div
       role="tablist"
       className={cn(
-        "flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-1.5",
+        "no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] p-1.5 shadow-xs backdrop-blur-md",
         className
       )}
     >

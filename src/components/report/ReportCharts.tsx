@@ -527,7 +527,7 @@ export function ScenarioMosaicMatrix({
       <div
         className="grid grid-cols-10 gap-1.5 sm:grid-cols-15 md:grid-cols-20"
         role="grid"
-        aria-label="120 Scenarios Completion Matrix"
+        aria-label="132 Scenarios Completion Matrix"
       >
         {scenarios.map((sc) => {
           const isDone = solvedSet.has(sc.slug);
@@ -578,7 +578,7 @@ export function ScenarioMosaicMatrix({
           </div>
         ) : (
           <span className="text-[var(--text-muted)]">
-            Hover or click any numbered tile (#1–#120) to track or mark done
+            Hover or click any numbered tile (#1–#132) to track or mark done
           </span>
         )}
       </div>
