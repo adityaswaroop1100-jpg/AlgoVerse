@@ -113,13 +113,17 @@ export function LoginView() {
         }
       }
 
+      setHasCompletedEntry(true);
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/profile`,
+          redirectTo: `${window.location.origin}/`,
         },
       });
-      if (error) setErrorMsg(error.message);
+      if (error) {
+        setHasCompletedEntry(false);
+        setErrorMsg(error.message);
+      }
     } catch {
       setErrorMsg("Unable to start Google Sign-In. Please try Email login or Continue as Guest.");
     } finally {
@@ -159,7 +163,7 @@ export function LoginView() {
         email: email.trim(),
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/profile`,
+          emailRedirectTo: `${window.location.origin}/`,
         },
       });
       setBusy(false);
@@ -185,7 +189,7 @@ export function LoginView() {
     }
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/profile`,
+      redirectTo: `${window.location.origin}/`,
     });
     setBusy(false);
     if (error) setErrorMsg(error.message);

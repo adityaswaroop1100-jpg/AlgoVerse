@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import {
@@ -11,6 +12,11 @@ import {
 import { useAppStore } from "@/store/useAppStore";
 
 export function CloudAutoSync() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const pathnameRef = React.useRef(pathname);
+  pathnameRef.current = pathname;
+
   const [user, setUser] = React.useState<User | null>(null);
   const lastRecordedLoginUserRef = React.useRef<string | null>(null);
   const hydratedForUserRef = React.useRef<string | null>(null);
@@ -35,6 +41,9 @@ export function CloudAutoSync() {
         store.setAuthMode("authenticated");
       }
       useAppStore.getState().setHasCompletedEntry(true);
+      if (pathnameRef.current === "/login") {
+        router.replace("/");
+      }
 
       if (
         recordLoginEvent &&

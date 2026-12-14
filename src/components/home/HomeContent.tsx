@@ -219,9 +219,13 @@ export function HomeContent() {
   }, []);
 
   React.useEffect(() => {
-    if (hydrated && !hasCompletedEntry) {
-      router.replace("/login");
-    }
+    if (!hydrated || hasCompletedEntry) return;
+    const isOAuthCallback =
+      typeof window !== "undefined" &&
+      (window.location.hash.includes("access_token") ||
+        window.location.search.includes("code="));
+    if (isOAuthCallback) return;
+    router.replace("/login");
   }, [hydrated, hasCompletedEntry, router]);
 
   const [heroQuery, setHeroQuery] = React.useState("");
