@@ -85,7 +85,7 @@ const PATH_CARDS: {
   {
     id: "scenarios",
     title: "Problem Scenarios",
-    subtitle: "120 real-world practice sets",
+    subtitle: "132 real-world practice sets",
     href: "/scenarios",
     icon: Flag,
   },

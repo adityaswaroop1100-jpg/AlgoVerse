@@ -1055,7 +1055,7 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
             ) : (
               <Link href="/scenarios">
                 <Button variant="secondary" size="md">
-                  <span>Back to All 120 Scenarios</span>
+                  <span>Back to All {SCENARIOS.length} Scenarios</span>
                 </Button>
               </Link>
             )}

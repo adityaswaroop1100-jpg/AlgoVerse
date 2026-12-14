@@ -131,7 +131,7 @@ export function ScenariosDirectory() {
     <div className="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6">
       <PageHeader
         title="Which algorithm fits?"
-        subtitle="120 real placement & exam scenarios. Use the 5-step method — Read, spot Clues, check Constraints, Shortlist & eliminate, then Solve and test the Twist."
+        subtitle="132 real placement & exam scenarios. Use the 5-step method — Read, spot Clues, check Constraints, Shortlist & eliminate, then Solve and test the Twist."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Scenarios" }]}
         actions={
           <div className="flex flex-wrap items-center gap-2">

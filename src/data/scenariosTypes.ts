@@ -91,8 +91,15 @@ export function inferRelatedAlgorithms(
   if (t.includes("fibonacci")) out.add("fibonacci-dp");
   if (t.includes("backtracking")) out.add("n-queens");
   if (t.includes("greedy")) out.add("activity-selection");
+  if (t.includes("kadane")) out.add("kadanes-algorithm");
+  if (t.includes("sliding window")) out.add("sliding-window");
+  if (t.includes("two pointer")) out.add("two-pointers");
+  if (t.includes("dutch") || t.includes("3-way") || t.includes("0, 1, 2")) out.add("dutch-national-flag");
+  if (t.includes("union-find") || t.includes("dsu") || t.includes("disjoint")) out.add("union-find");
+  if (t.includes("monotonic stack") || t.includes("next greater")) out.add("monotonic-stack");
+  if (t.includes("xor") || t.includes("bit")) out.add("bit-manipulation");
+  if (t.includes("quickselect")) out.add("quickselect");
   if (t.includes("sort")) out.add("merge-sort");
-  if (t.includes("quickselect")) out.add("quick-sort");
 
   if (out.size === 0) {
     if (group === "arrays-and-hashing" || group === "strings") out.add("hash-tables");

@@ -108,6 +108,24 @@ import {
   RABIN_KARP_CODE,
   rabinKarpGenerator,
 } from "./algorithms/hashing";
+import {
+  BIT_XOR_CODE,
+  bitManipulationGenerator,
+  DNF_CODE,
+  dutchNationalFlagGenerator,
+  KADANE_CODE,
+  kadanesGenerator,
+  MONOTONIC_STACK_CODE,
+  monotonicStackGenerator,
+  QUICKSELECT_CODE,
+  quickselectGenerator,
+  SLIDING_WINDOW_CODE,
+  slidingWindowGenerator,
+  TWO_POINTERS_CODE,
+  twoPointersGenerator,
+  UNION_FIND_CODE,
+  unionFindGenerator,
+} from "./algorithms/placement";
 import type { AlgorithmGenerator, CodeLine, SnapshotData } from "./types";
 
 export interface VisualizerBinding {
@@ -328,5 +346,47 @@ export const VISUALIZER_REGISTRY: Record<string, VisualizerBinding> = {
     generator: rabinKarpGenerator,
     codeLines: RABIN_KARP_CODE,
     supportsArrayInput: false,
+  },
+
+  // Essential Placement Patterns (8)
+  "kadanes-algorithm": {
+    generator: kadanesGenerator,
+    codeLines: KADANE_CODE,
+    supportsArrayInput: true,
+  },
+  "sliding-window": {
+    generator: slidingWindowGenerator,
+    codeLines: SLIDING_WINDOW_CODE,
+    supportsArrayInput: true,
+  },
+  "two-pointers": {
+    generator: twoPointersGenerator,
+    codeLines: TWO_POINTERS_CODE,
+    supportsArrayInput: true,
+  },
+  "dutch-national-flag": {
+    generator: dutchNationalFlagGenerator,
+    codeLines: DNF_CODE,
+    supportsArrayInput: true,
+  },
+  "union-find": {
+    generator: unionFindGenerator,
+    codeLines: UNION_FIND_CODE,
+    supportsArrayInput: false,
+  },
+  "monotonic-stack": {
+    generator: monotonicStackGenerator,
+    codeLines: MONOTONIC_STACK_CODE,
+    supportsArrayInput: true,
+  },
+  quickselect: {
+    generator: quickselectGenerator,
+    codeLines: QUICKSELECT_CODE,
+    supportsArrayInput: true,
+  },
+  "bit-manipulation": {
+    generator: bitManipulationGenerator,
+    codeLines: BIT_XOR_CODE,
+    supportsArrayInput: true,
   },
 };
