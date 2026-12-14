@@ -28,16 +28,29 @@ import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { CloudSyncCard } from "./CloudSyncCard";
 
-const STREAK_DAYS = Array.from({ length: 28 }, (_, i) => ({
-  day: i + 1,
-  intensity: i >= 25 ? 3 : i === 22 || i === 19 || i === 15 ? 2 : i % 4 === 0 ? 1 : 0,
-}));
+function buildLast28Days(dailyActivityMap: Record<string, number>) {
+  const days: { key: string; label: string; dayNum: number; count: number; intensity: number }[] = [];
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const key = `${y}-${m}-${day}`;
+    const count = dailyActivityMap[key] ?? 0;
+    const intensity = count >= 4 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
+    const label = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    days.push({ key, label, dayNum: d.getDate(), count, intensity });
+  }
+  return days;
+}
 
 export function ProfileHub() {
   const {
     xp,
     level,
     streak,
+    dailyActivityMap,
     learningPath,
     algorithmStatus,
     solvedScenarios,
@@ -49,6 +62,14 @@ export function ProfileHub() {
     toggleStudyPlanItem,
   } = useAppStore();
   const [planTab, setPlanTab] = React.useState<"7" | "30" | "60">("7");
+
+  const [streakDays, setStreakDays] = React.useState<
+    { key: string; label: string; dayNum: number; count: number; intensity: number }[]
+  >([]);
+
+  React.useEffect(() => {
+    setStreakDays(buildLast28Days(dailyActivityMap));
+  }, [dailyActivityMap]);
 
   const xpInLevel = xp % 250;
   const xpPct = Math.min(100, Math.round((xpInLevel / 250) * 100));
@@ -201,10 +222,10 @@ export function ProfileHub() {
             <Badge tone="amber">{streak}-day active run</Badge>
           </div>
           <div className="grid grid-cols-7 gap-2">
-            {STREAK_DAYS.map((d) => (
+            {streakDays.map((d) => (
               <div
-                key={d.day}
-                title={`Day ${d.day}`}
+                key={d.key}
+                title={`${d.label}: ${d.count} ${d.count === 1 ? "activity" : "activities"}`}
                 className={cn(
                   "flex h-10 items-center justify-center rounded-xl border font-mono text-xs font-semibold",
                   d.intensity === 3
@@ -216,7 +237,7 @@ export function ProfileHub() {
                         : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 text-[var(--text-muted)]"
                 )}
               >
-                {d.day}
+                {d.dayNum}
               </div>
             ))}
           </div>
@@ -231,22 +252,36 @@ export function ProfileHub() {
               Resurfaced automatically so you focus where it raises your score most.
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
-              {weakTopics.map((topic) => (
-                <div
-                  key={topic}
-                  className="flex items-center justify-between rounded-2xl border border-[#FB7185]/25 bg-[#FB7185]/8 px-4 py-3"
-                >
-                  <span className="text-sm font-semibold text-[var(--text-primary)]">
-                    {topic}
-                  </span>
-                  <Link
-                    href="/scenarios"
-                    className="text-xs font-semibold text-[#22D3EE] hover:underline"
-                  >
-                    Train →
-                  </Link>
+              {weakTopics.length === 0 ? (
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 p-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  No weak topics flagged yet — take a{" "}
+                  <Link href="/practice" className="font-semibold text-[var(--accent-cyan)] hover:underline">
+                    Practice quiz
+                  </Link>{" "}
+                  or solve{" "}
+                  <Link href="/scenarios" className="font-semibold text-[var(--accent-primary)] hover:underline">
+                    Scenarios
+                  </Link>{" "}
+                  to surface topics that need review.
                 </div>
-              ))}
+              ) : (
+                weakTopics.map((topic) => (
+                  <div
+                    key={topic}
+                    className="flex items-center justify-between rounded-2xl border border-[#FB7185]/25 bg-[#FB7185]/8 px-4 py-3"
+                  >
+                    <span className="text-sm font-semibold text-[var(--text-primary)]">
+                      {topic}
+                    </span>
+                    <Link
+                      href="/scenarios"
+                      className="text-xs font-semibold text-[#22D3EE] hover:underline"
+                    >
+                      Train →
+                    </Link>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 

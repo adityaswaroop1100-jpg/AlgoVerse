@@ -45,6 +45,8 @@ interface AppState {
   xp: number;
   streak: number;
   level: number;
+  lastActiveDate: string | null;
+  dailyActivityMap: Record<string, number>;
   learningPath: LearningPath;
   lastVisitedSlug: string;
   lastVisitedName: string;
@@ -102,37 +104,61 @@ interface AppState {
   clearSavedData: () => void;
 }
 
+function getLocalDateKey(offsetDays = 0): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function computeStreakUpdate(
+  prevStreak: number,
+  lastActiveDate: string | null,
+  dailyActivityMap: Record<string, number>
+) {
+  const today = getLocalDateKey(0);
+  const yesterday = getLocalDateKey(-1);
+
+  let nextStreak = prevStreak;
+  if (lastActiveDate === today) {
+    nextStreak = Math.max(1, prevStreak);
+  } else if (lastActiveDate === yesterday) {
+    nextStreak = prevStreak + 1;
+  } else {
+    nextStreak = 1;
+  }
+
+  return {
+    streak: nextStreak,
+    lastActiveDate: today,
+    dailyActivityMap: {
+      ...dailyActivityMap,
+      [today]: (dailyActivityMap[today] ?? 0) + 1,
+    },
+  };
+}
+
 const INITIAL_PROGRESS = {
-  xp: 120,
-  streak: 3,
+  xp: 0,
+  streak: 0,
   level: 1,
+  lastActiveDate: null as string | null,
+  dailyActivityMap: {} as Record<string, number>,
   learningPath: "exam" as LearningPath,
   lastVisitedSlug: "bubble-sort",
   lastVisitedName: "Bubble Sort",
   bookmarks: [] as string[],
-  weakTopics: [
-    "Shortest Paths (Graphs)",
-    "Dynamic Programming State Transitions",
-    "Divide & Conquer Recurrences",
-  ],
+  weakTopics: [] as string[],
   dailyChallengeSolvedDate: null as string | null,
-  algorithmStatus: {
-    "bubble-sort": "in_progress" as MasteryStatus,
-  },
+  algorithmStatus: {} as Record<string, MasteryStatus>,
   solvedScenarios: [] as string[],
   notifySlugs: [] as string[],
   quizHistory: [] as QuizAttempt[],
   arcadeHighScores: {} as Record<string, number>,
   studyPlanChecks: [] as string[],
-  recentActivity: [
-    {
-      id: "seed-1",
-      title: "Explored Bubble Sort visualizer",
-      category: "algorithm" as const,
-      xp: 25,
-      date: "Today",
-    },
-  ],
+  recentActivity: [] as ActivityEntry[],
 };
 
 export const useAppStore = create<AppState>()(
@@ -187,6 +213,11 @@ export const useAppStore = create<AppState>()(
         set((state) => {
           const nextXp = state.xp + amount;
           const nextLevel = Math.floor(nextXp / 250) + 1;
+          const streakPatch = computeStreakUpdate(
+            state.streak,
+            state.lastActiveDate,
+            state.dailyActivityMap
+          );
           const nextActivity = activityTitle
             ? [
                 {
@@ -202,6 +233,7 @@ export const useAppStore = create<AppState>()(
           return {
             xp: nextXp,
             level: nextLevel,
+            ...streakPatch,
             recentActivity: nextActivity,
           };
         }),
@@ -228,10 +260,18 @@ export const useAppStore = create<AppState>()(
           const nextStatus: MasteryStatus = isCurrentlyDone ? "in_progress" : "mastered";
           const xpBonus = isCurrentlyDone ? 0 : 40;
           const nextXp = state.xp + xpBonus;
+          const streakPatch = !isCurrentlyDone
+            ? computeStreakUpdate(
+                state.streak,
+                state.lastActiveDate,
+                state.dailyActivityMap
+              )
+            : {};
           return {
             algorithmStatus: { ...state.algorithmStatus, [slug]: nextStatus },
             xp: nextXp,
             level: Math.floor(nextXp / 250) + 1,
+            ...streakPatch,
             recentActivity:
               !isCurrentlyDone && name
                 ? [
@@ -252,12 +292,20 @@ export const useAppStore = create<AppState>()(
           const already = state.solvedScenarios.includes(scenarioId);
           const nextXp = already ? state.xp : state.xp + xpReward;
           const nextLevel = Math.floor(nextXp / 250) + 1;
+          const streakPatch = already
+            ? {}
+            : computeStreakUpdate(
+                state.streak,
+                state.lastActiveDate,
+                state.dailyActivityMap
+              );
           return {
             solvedScenarios: already
               ? state.solvedScenarios
               : [...state.solvedScenarios, scenarioId],
             xp: nextXp,
             level: nextLevel,
+            ...streakPatch,
             recentActivity: already
               ? state.recentActivity
               : [
@@ -281,10 +329,16 @@ export const useAppStore = create<AppState>()(
             };
           }
           const nextXp = state.xp + 35;
+          const streakPatch = computeStreakUpdate(
+            state.streak,
+            state.lastActiveDate,
+            state.dailyActivityMap
+          );
           return {
             solvedScenarios: [...state.solvedScenarios, scenarioId],
             xp: nextXp,
             level: Math.floor(nextXp / 250) + 1,
+            ...streakPatch,
             recentActivity: title
               ? [
                   {
@@ -446,7 +500,7 @@ export const useAppStore = create<AppState>()(
         }),
     }),
     {
-      name: "algoverse-storage-v4",
+      name: "algoverse-storage-v5",
     }
   )
 );
