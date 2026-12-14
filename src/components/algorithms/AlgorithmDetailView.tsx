@@ -10,17 +10,21 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Flame,
   Lightbulb,
+  PlayCircle,
   Shuffle,
   Sparkles,
   Trophy,
+  Video,
 } from "lucide-react";
 import {
   ALGORITHMS,
   getAlgorithmBySlug,
   type AlgorithmRecord,
 } from "@/data/algorithms";
+import { FIRST_TIMER_GUIDES } from "@/data/algorithmFirstTimer";
 import { VISUALIZER_REGISTRY } from "@/engine/registry";
 import { generatePresetInput, parseCustomArrayInput } from "@/engine/runner";
 import type { InputPresetId, SnapshotData, StepSnapshot } from "@/engine/types";
@@ -83,6 +87,8 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const codeLang = preferredCodeLang;
   const setCodeLang = setPreferredCodeLang;
   const [copied, setCopied] = React.useState(false);
+  const [showVideoEmbed, setShowVideoEmbed] = React.useState(false);
+  const firstTimer = FIRST_TIMER_GUIDES[algo.slug];
 
   const [arrayInput, setArrayInput] = React.useState<number[]>(INITIAL_ARRAY);
   const [customText, setCustomText] = React.useState(INITIAL_ARRAY.join(", "));
@@ -480,10 +486,133 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
       <section ref={tabsRef} className="flex flex-col gap-5">
         <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
 
-        {/* TAB 1: Intuition (Mental Model + Analogy + 3 Core Steps + Mini Worked Example) */}
+        {/* TAB 1: Intuition (First-Timer Guide + YouTube Lecture + Mental Model + Analogy) */}
         {activeTab === "intuition" && (
-          <div className="grid gap-5 md:grid-cols-2">
-            <GlassCard className="rounded-[22px] p-6">
+          <div className="flex flex-col gap-5">
+            {firstTimer && (
+              <div className="grid gap-5 lg:grid-cols-3">
+                <GlassCard className="rounded-[22px] p-6 lg:col-span-2">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[#A3E635]">
+                      <Sparkles className="h-5 w-5" />
+                      <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                        Seeing This for the First Time? Start Here
+                      </h3>
+                    </div>
+                    <Badge className="border-[#A3E635]/35 bg-[#A3E635]/12 text-[#A3E635]">
+                      Beginner Friendly
+                    </Badge>
+                  </div>
+
+                  <p className="text-base font-medium leading-relaxed text-[var(--text-primary)]">
+                    {firstTimer.plainEnglish}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <strong className="text-[var(--text-primary)]">Picture it: </strong>
+                    {firstTimer.mentalPicture}
+                  </p>
+
+                  <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+                      Step-by-Step on Tiny Numbers
+                    </span>
+                    <ol className="mt-2 space-y-1.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                      {firstTimer.tinyDryRun.map((line, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="text-[#22D3EE]">{i + 1}.</span>
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl border border-[#22D3EE]/25 bg-[#22D3EE]/6 p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[#22D3EE]">
+                        Why Not Brute Force?
+                      </span>
+                      {firstTimer.whyNotBruteForce}
+                    </div>
+                    <div className="rounded-xl border border-[#FB7185]/25 bg-[#FB7185]/6 p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[#FB7185]">
+                        #1 Beginner Mistake
+                      </span>
+                      {firstTimer.beginnerMistake}
+                    </div>
+                  </div>
+                </GlassCard>
+
+                <GlassCard className="flex flex-col justify-between rounded-[22px] p-6">
+                  <div>
+                    <div className="mb-3 flex items-center gap-2 text-[#FB7185]">
+                      <Video className="h-5 w-5" />
+                      <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                        Video Lecture
+                      </h3>
+                    </div>
+                    <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                      {firstTimer.lecture.title}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Channel: {firstTimer.lecture.channel}
+                    </p>
+
+                    {firstTimer.lecture.youtubeId && showVideoEmbed && (
+                      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black">
+                        <div className="aspect-video w-full">
+                          <iframe
+                            className="h-full w-full"
+                            src={`https://www.youtube-nocookie.com/embed/${firstTimer.lecture.youtubeId}`}
+                            title={firstTimer.lecture.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex flex-col gap-2">
+                    {firstTimer.lecture.youtubeId && (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => setShowVideoEmbed((v) => !v)}
+                        className="w-full justify-center"
+                      >
+                        <PlayCircle className="h-4 w-4" />
+                        {showVideoEmbed ? "Hide Video Player" : "Watch Lecture Here"}
+                      </Button>
+                    )}
+                    <a
+                      href={firstTimer.lecture.watchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {firstTimer.lecture.youtubeId
+                        ? "Open Video on YouTube"
+                        : "Find Top Lectures on YouTube"}
+                    </a>
+                    {firstTimer.lecture.playlistUrl && (
+                      <a
+                        href={firstTimer.lecture.playlistUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)]/70 px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                        {firstTimer.lecture.playlistTitle ?? "Full Playlist"}
+                      </a>
+                    )}
+                  </div>
+                </GlassCard>
+              </div>
+            )}
+
+            <div className="grid gap-5 md:grid-cols-2">
+              <GlassCard className="rounded-[22px] p-6">
               <div className="mb-3 flex items-center gap-2 text-[#22D3EE]">
                 <Lightbulb className="h-5 w-5" />
                 <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
@@ -532,6 +661,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                   {algo.workedExample}
                 </p>
               </GlassCard>
+            </div>
             </div>
           </div>
         )}
