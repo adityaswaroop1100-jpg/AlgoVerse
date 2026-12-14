@@ -38,6 +38,13 @@ export const metadata: Metadata = {
   title: "AlgoVerse — Learn it. See it. Play it.",
   description:
     "Interactive, open-access platform where students learn every exam & placement algorithm step-by-step and master which algorithm to apply in any scenario.",
+  icons: {
+    icon: [
+      { url: "/brand/algoverse-mark.png?v=2", type: "image/png" },
+    ],
+    shortcut: ["/brand/algoverse-mark.png?v=2"],
+    apple: ["/brand/algoverse-mark.png?v=2"],
+  },
 };
 
 export default function RootLayout({
