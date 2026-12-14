@@ -297,30 +297,30 @@ export const COMPANY_PLACEMENTS: CompanyPlacementProfile[] = [
     name: "Atlassian",
     category: "Product & FinTech",
     accentColor: "#2563EB",
-    rolesTargeted: "SDE-1 / Graduate Engineer (P30–P40)",
+    rolesTargeted: "New Grad (P30) / Software Engineer (P40)",
     difficultyBand: "Medium",
     overview:
-      "Atlassian stands out for testing practical, extensible code design (Machine Coding / Code Design) alongside clean DSA. Expect Hash Maps, Intervals, Trees/Graphs, and concurrency-safe utilities like Rate Limiters.",
+      "Atlassian evaluates clean, extensible Code Design (LLD) alongside practical DSA. Campus/P30 candidates typically start with a 90-min HackerRank OA and skip HLD, while experienced/P40 loops often use a 60-min Karat screen and include System Design.",
     interviewRounds: [
       {
-        round: "Online Assessment (HackerRank)",
-        format: "3 coding questions (90 mins)",
-        focus: "Maps, Sorting, Strings, Greedy, and clean implementation",
+        round: "Online Assessment / Karat Screen",
+        format: "HackerRank 3 Qs (90 mins, P30) or Karat 60 mins (P40)",
+        focus: "Arrays, Maps, Strings, Intervals + rapid-fire caching/scaling Q&A in Karat",
       },
       {
-        round: "DSA / Code Design Round",
-        format: "60 mins live coding (IDE-friendly)",
-        focus: "Hash Maps, Heaps, Trees/LCA, and mid-interview requirement extensions",
+        round: "DSA / Problem Solving Round",
+        format: "60 mins live coding",
+        focus: "Graphs, Intervals, Running Ratings/Heaps, Snake-game/grid traversal",
       },
       {
-        round: "System Design / Architecture",
-        format: "60 mins (role-dependent; LLD for grads)",
-        focus: "Scalable APIs, Rate Limiting, Caching, and data modeling",
+        round: "Code Design / LLD (Signature Round)",
+        format: "60 mins runnable code in IDE",
+        focus: "Build working Rate Limiter, Trie Route Matcher, or Tagging System with mid-round requirement shifts",
       },
       {
         round: "Values & Management Round",
-        format: "45 mins behavioral",
-        focus: "Atlassian 5 Values: Open Company No Bullshit, Play as a Team, etc.",
+        format: "45–60 mins behavioral",
+        focus: "Atlassian 5 Values ('Open company, no bullshit', 'Play, as a team', etc.) via STAR stories",
       },
     ],
     topTopics: [
@@ -386,19 +386,24 @@ export const COMPANY_PLACEMENTS: CompanyPlacementProfile[] = [
       "Adobe emphasizes strong computer science fundamentals: Arrays, Matrices, Strings (including KMP/Tries), Dynamic Programming, Trees, and OS/OOP depth alongside classic puzzles.",
     interviewRounds: [
       {
-        round: "Online Assessment",
-        format: "Aptitude/CS MCQs + 2 coding problems",
-        focus: "OS, DBMS, C++/Java pointers, Arrays, Strings, DP",
+        round: "Online Assessment (HackerRank / CodeSignal)",
+        format: "60–90 mins: 2–3 Easy–Med coding + 10–15 CS MCQs",
+        focus: "Arrays, Strings, Hash Maps, OOPs, OS, DBMS, and C++/Java output tracing",
       },
       {
-        round: "Technical Rounds (2–3 Rounds)",
-        format: "45–60 mins each",
-        focus: "DSA coding, Bit Manipulation, Matrix/Geometry, and core OS/OOPs",
+        round: "Round 1: Core CS + Problem Solving",
+        format: "45–60 mins",
+        focus: "OOPs (polymorphism, Singleton), OS/DBMS basics + Linked Lists/Matrices",
       },
       {
-        round: "Director / HR Round",
+        round: "Round 2: Advanced DSA & Optimization",
+        format: "45–60 mins",
+        focus: "Trees, Graphs (Number of Islands), Heaps (Top-K), DP, and LRU Cache",
+      },
+      {
+        round: "Round 3: Hiring Manager / LLD & Projects",
         format: "30–45 mins",
-        focus: "Projects, puzzles, system thinking, and cultural fit",
+        focus: "Resume project architecture, small component LLD, and collaboration",
       },
     ],
     topTopics: [
@@ -709,25 +714,25 @@ export const COMPANY_PLACEMENTS: CompanyPlacementProfile[] = [
     name: "TCS",
     category: "Campus & Enterprise",
     accentColor: "#14B8A6",
-    rolesTargeted: "TCS NQT — Ninja / Digital / Prime (9–11+ LPA)",
+    rolesTargeted: "TCS NQT — Ninja (3.5 LPA) / Digital (7 LPA) / Prime (9–11.5+ LPA)",
     difficultyBand: "Easy – Hard (Tiered)",
     overview:
-      "TCS National Qualifier Test (NQT) routes candidates into Ninja, Digital, or Prime roles based on Foundation aptitude + 2 Advanced Coding problems. Prime requires solving both coding questions with optimal complexity.",
+      "TCS NQT uses a 190-minute Integrated Test Pattern: Part A Foundation (75 mins, 65 Qs) + Part B Advanced (Quant/Reasoning + 90-min Advanced Coding with 2–3 problems & partial marking) to route candidates into Ninja, Digital, or Prime.",
     interviewRounds: [
       {
-        round: "TCS NQT Foundation Section",
-        format: "Numerical, Verbal, Reasoning MCQs",
-        focus: "Speed and accuracy on quantitative aptitude & logic",
+        round: "Part A: NQT Foundation Section",
+        format: "65 MCQs in 75 mins (Numerical, Verbal, Reasoning)",
+        focus: "Mandatory preliminary filter; no backtracking between sections",
       },
       {
-        round: "TCS NQT Advanced Section",
-        format: "Advanced Quant + 2 Coding Questions (~90 mins coding)",
-        focus: "1 Easy/Medium + 1 Medium/Hard; Digital needs 1+, Prime needs 2 optimal",
+        round: "Part B: NQT Advanced + Coding",
+        format: "Adv. Quant/Reasoning (25–35 mins) + 2–3 Coding Qs (90 mins)",
+        focus: "Digital needs strong Foundation + ~1 coding; Prime needs 2+ optimal coding solutions",
       },
       {
-        round: "Technical + Managerial + HR Interview",
-        format: "30–45 mins combined or sequential panel",
-        focus: "Live dry-run of your NQT code, OOP, DBMS, SQL, and resume projects",
+        round: "Technical + Managerial + HR Panel",
+        format: "30–45 mins",
+        focus: "Walkthrough of NQT code, OOP, DBMS/SQL, and academic project depth",
       },
     ],
     topTopics: [
@@ -793,15 +798,15 @@ export const COMPANY_PLACEMENTS: CompanyPlacementProfile[] = [
     name: "Infosys",
     category: "Campus & Enterprise",
     accentColor: "#8B5CF6",
-    rolesTargeted: "HackWithInfy / SP (9.5+ LPA) / DSE (6.25+ LPA)",
+    rolesTargeted: "HackWithInfy / DSE (6.25–8 LPA) / SP (9.5–21 LPA)",
     difficultyBand: "Easy – Hard (3-Question Tiered)",
     overview:
-      "Infosys hires Specialist Programmers (SP) and Digital Specialist Engineers (DSE) via HackWithInfy and specialized campus OAs: a 3-hour, 3-problem coding test (Easy, Medium, Hard) where solving 1 unlocks DSE and 2+ unlocks SP.",
+      "Infosys hires Digital Specialist Engineers (DSE) and Specialist Programmers (SP) via a 3-hour, 3-question coding assessment (Q1 ~50 pts, Q2 ~75 pts, Q3 ~100 pts). Solving 1–1.5 unlocks DSE; solving 2–3 unlocks SP.",
     interviewRounds: [
       {
-        round: "HackWithInfy / SP-DSE Online Coding",
-        format: "3 Coding Questions in 3 hours (IAP platform)",
-        focus: "Q1: Greedy/Arrays, Q2: DP/Trees/Graphs, Q3: Hard Graph/DP/Bitmask",
+        round: "HackWithInfy / SP-DSE Coding Test",
+        format: "3 Coding Questions in 3 hours (180 mins)",
+        focus: "Q1 (50 pts): Arrays/Greedy; Q2 (75 pts): DP/Binary Search; Q3 (100 pts): Graphs/Bitmask",
       },
       {
         round: "HackWithInfy Grand Finale (Top Rankers)",
