@@ -248,7 +248,12 @@ export function AlgorithmsDirectory() {
                   transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   className="h-full"
                 >
-                  <GlassCard className="flex h-full flex-col justify-between gap-4 rounded-[22px] p-5 transition-all group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--glow-primary)]">
+                  <GlassCard
+                    className="relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-[22px] p-5 transition-all group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--glow-primary)]"
+                    style={{
+                      borderTopColor: `${zone.accent}55`,
+                    }}
+                  >
                     {/* Top row: Family + Single Done Toggle */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">

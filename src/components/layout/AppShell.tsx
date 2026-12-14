@@ -56,7 +56,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-8 border-b border-[var(--border-subtle)] pb-6 pt-2">
+    <div className="mb-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-glass)]/85 px-5 py-6 shadow-sm backdrop-blur-xl sm:px-7 sm:py-7">
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>

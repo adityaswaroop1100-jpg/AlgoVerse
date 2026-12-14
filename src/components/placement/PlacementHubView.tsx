@@ -42,6 +42,19 @@ const DOSSIER_TABS: { id: DossierTab; label: string }[] = [
   { id: "roadmap", label: "3. Algo & Scenario Roadmap" },
 ];
 
+const COMPANY_MONOGRAM: Record<string, string> = {
+  google: "G",
+  microsoft: "MS",
+  amazon: "AZ",
+  atlassian: "AT",
+  adobe: "AD",
+  linkedin: "in",
+  "goldman-sachs": "GS",
+  oracle: "OR",
+  tcs: "TCS",
+  infosys: "INF",
+};
+
 const SCENARIO_BY_ID = new Map(SCENARIOS.map((s) => [s.id, s]));
 
 export function PlacementHubView() {
@@ -169,11 +182,17 @@ export function PlacementHubView() {
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 hover:border-[var(--border-strong)]"
                 )}
               >
-                <div className="flex min-w-0 items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: company.accentColor }}
-                  />
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-heading text-[10px] font-bold tracking-tight"
+                    style={{
+                      backgroundColor: `${company.accentColor}22`,
+                      color: company.accentColor,
+                      border: `1px solid ${company.accentColor}40`,
+                    }}
+                  >
+                    {COMPANY_MONOGRAM[company.slug] ?? company.name[0]}
+                  </span>
                   <span className="truncate font-heading text-xs font-bold text-[var(--text-primary)] sm:text-sm">
                     {company.name}
                   </span>

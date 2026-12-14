@@ -10,7 +10,10 @@
   --bg-surface: #101624;       /* Crisp alpine slate card */
   --bg-elevated: #172033;      /* Elevated slate */
   --bg-band: rgba(12, 18, 32, 0.72); /* Full-bleed section band */
-  --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(30, 58, 118, 0.30) 0%, rgba(224, 122, 47, 0.06) 48%, transparent 100%);
+  --bg-atmosphere:
+    radial-gradient(ellipse 90% 520px at 50% -80px, rgba(30, 64, 135, 0.34) 0%, rgba(224, 122, 47, 0.08) 46%, transparent 100%),
+    radial-gradient(circle 480px at 85% 38%, rgba(56, 189, 248, 0.05) 0%, transparent 70%),
+    radial-gradient(circle 420px at 12% 72%, rgba(224, 122, 47, 0.04) 0%, transparent 70%);
   --bg-glass: rgba(11, 18, 33, 0.66);
   --bg-glass-strong: rgba(9, 13, 22, 0.84);
   --border-subtle: rgba(148, 163, 184, 0.14);
@@ -45,7 +48,10 @@
   --bg-surface: #ffffff;
   --bg-elevated: #eaf0f7;
   --bg-band: rgba(232, 239, 248, 0.72);
-  --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(186, 214, 247, 0.45) 0%, rgba(224, 242, 254, 0.22) 52%, transparent 100%);
+  --bg-atmosphere:
+    radial-gradient(ellipse 90% 520px at 50% -80px, rgba(165, 204, 248, 0.48) 0%, rgba(224, 242, 254, 0.25) 52%, transparent 100%),
+    radial-gradient(circle 480px at 88% 40%, rgba(56, 189, 248, 0.08) 0%, transparent 70%),
+    radial-gradient(circle 420px at 12% 75%, rgba(234, 88, 12, 0.05) 0%, transparent 70%);
   --bg-glass: rgba(255, 255, 255, 0.84);
   --bg-glass-strong: rgba(243, 246, 251, 0.92);
   --border-subtle: rgba(15, 23, 42, 0.08);
@@ -147,7 +153,7 @@ pre,
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-top-color: rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel-strong {
@@ -156,17 +162,17 @@ pre,
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--border-strong);
   border-top-color: rgba(255, 255, 255, 0.22);
-  box-shadow: var(--shadow-elevated);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="light"] .glass-panel {
   border-top-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 [data-theme="light"] .glass-panel-strong {
   border-top-color: rgba(255, 255, 255, 1);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 :focus-visible {
