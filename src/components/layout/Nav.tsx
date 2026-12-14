@@ -83,77 +83,74 @@ export function Nav() {
 
       {/* Sticky Top Navigation — guaranteed zero overflow from 360px up */}
       <header className="sticky top-0 z-40 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-3 sm:px-5 lg:px-6">
-          {/* Left: Brand + 7 Nav Links (>= 1024px) */}
-          <div className="flex min-w-0 items-center gap-3 xl:gap-5">
+        <div className="mx-auto flex h-16 max-w-[1260px] items-center justify-between gap-4 px-3 sm:px-5 lg:px-6">
+          {/* Left: Brand */}
+          <div className="flex shrink-0 items-center">
             <Link
               href="/"
               className="group flex shrink-0 items-center rounded-xl focus-visible:outline-2"
             >
               <AlgoVerseLogo size="md" />
             </Link>
-
-            <nav
-              aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-0.5 xl:gap-1"
-            >
-              {NAV_ITEMS.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-sm font-medium transition-all duration-150",
-                      active
-                        ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold shadow-xs"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/65 hover:text-[var(--text-primary)]"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
           </div>
 
-          {/* Right: Global Search, optional Streak & XP, Theme, Profile, Hamburger */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {/* Center: Frosted Segmented Pill Dock (>= 1024px) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-1 shadow-xs backdrop-blur-md"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-all duration-150",
+                    active
+                      ? "bg-[var(--accent-primary)] text-white font-semibold shadow-sm"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/70 hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right: Global Search, unified Streak & XP, Theme, Profile, Hamburger */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Search button */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search AlgoVerse (Press /)"
               title="Search (/ or Ctrl+K)"
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 px-2.5 xl:px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 xl:px-3 text-xs font-medium text-[var(--text-secondary)] shadow-xs transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
             >
-              <Search className="h-4 w-4 shrink-0" />
+              <Search className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="hidden xl:inline rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.2 font-mono text-[10px]">
+              <kbd className="hidden xl:inline rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.2 font-mono text-[10px]">
                 /
               </kbd>
             </button>
 
             {showGamification && (
-              <>
-                <Link
-                  href="/profile"
-                  className="hidden sm:flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-amber)] whitespace-nowrap"
-                  title={`${streak}-day activity streak`}
-                >
+              <Link
+                href="/profile"
+                className="hidden sm:flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1.5 text-xs font-semibold shadow-xs transition-colors hover:border-[var(--border-strong)] whitespace-nowrap"
+                title={`${streak}-day streak · ${xp} XP`}
+              >
+                <span className="inline-flex items-center gap-1 text-[var(--accent-amber)]">
                   <Flame className="h-3.5 w-3.5 shrink-0 fill-current" />
                   <span>{streak}</span>
-                </Link>
-
-                <Link
-                  href="/profile"
-                  className="hidden md:flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] whitespace-nowrap"
-                  title="Optional XP"
-                >
+                </span>
+                <span className="hidden md:inline-block h-3.5 w-px bg-[var(--border-subtle)]" />
+                <span className="hidden md:inline-flex items-center gap-1 text-[var(--text-primary)]">
                   <Zap className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" />
                   <span>{xp} XP</span>
-                </Link>
-              </>
+                </span>
+              </Link>
             )}
 
             <Button
