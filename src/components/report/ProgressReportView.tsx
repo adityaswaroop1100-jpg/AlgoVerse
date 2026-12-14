@@ -441,15 +441,15 @@ export function ProgressReportView() {
         />
       </GlassCard>
 
-      {/* 1.8 Interactive 120-Scenario Completion Mosaic */}
-      <GlassCard className="mb-8 rounded-2xl p-6">
+      {/* 1.8 Interactive 132-Scenario Completion Mosaic */}
+      <GlassCard className="mb-8 min-w-0 overflow-hidden rounded-2xl p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
-              120-Scenario Completion Mosaic
+              132-Scenario Completion Mosaic
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Each tile (#1–#120) lights up in its pattern group color as you complete it
+              Each tile (#1–#132) lights up in its pattern group color as you complete it
             </p>
           </div>
           <Badge tone="amber">
@@ -464,10 +464,10 @@ export function ProgressReportView() {
       </GlassCard>
 
       {/* 2. Smart Next-Step Recommendations */}
-      <div className="mb-8 grid gap-4 md:grid-cols-2 print:hidden">
+      <div className="mb-8 grid min-w-0 gap-4 md:grid-cols-2 print:hidden">
         {nextRecommendedAlgo && (
-          <GlassCard className="flex items-center justify-between gap-4 rounded-2xl p-4 sm:p-5">
-            <div className="min-w-0">
+          <GlassCard className="flex min-w-0 items-center justify-between gap-3 rounded-2xl p-4 sm:gap-4 sm:p-5">
+            <div className="min-w-0 flex-1">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Next Algorithm to Complete</span>
@@ -492,8 +492,8 @@ export function ProgressReportView() {
         )}
 
         {nextRecommendedScenario && (
-          <GlassCard className="flex items-center justify-between gap-4 rounded-2xl p-4 sm:p-5">
-            <div className="min-w-0">
+          <GlassCard className="flex min-w-0 items-center justify-between gap-3 rounded-2xl p-4 sm:gap-4 sm:p-5">
+            <div className="min-w-0 flex-1">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 <Award className="h-3.5 w-3.5" />
                 <span>Next Scenario to Solve</span>
@@ -580,7 +580,7 @@ export function ProgressReportView() {
       </div>
 
       {/* 4. Interactive Complete Checklist (Mark Done for every Algorithm & Scenario) */}
-      <GlassCard className="rounded-2xl p-5 sm:p-6">
+      <GlassCard className="min-w-0 overflow-hidden rounded-2xl p-4 sm:p-6">
         <div className="mb-5 flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -654,7 +654,7 @@ export function ProgressReportView() {
                 <div
                   key={algo.slug}
                   className={cn(
-                    "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors",
+                    "flex min-w-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 transition-colors sm:gap-3 sm:px-4",
                     isDone
                       ? "border-[var(--accent-lime)]/35 bg-[var(--accent-lime)]/6"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55"
@@ -716,7 +716,7 @@ export function ProgressReportView() {
                 <div
                   key={sc.id}
                   className={cn(
-                    "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors",
+                    "flex min-w-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 transition-colors sm:gap-3 sm:px-4",
                     isDone
                       ? "border-[var(--accent-lime)]/35 bg-[var(--accent-lime)]/6"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55"

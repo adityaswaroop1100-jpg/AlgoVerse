@@ -986,9 +986,9 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
         )}
       </section>
 
-      {/* Sticky Bottom Action Bar */}
-      <div className="fixed inset-x-0 bottom-14 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl md:bottom-0">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Sticky Bottom Action Bar (sits cleanly above mobile bottom tab bar) */}
+      <div className="fixed inset-x-0 bottom-[58px] z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl md:bottom-0">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           <Button variant="secondary" size="sm" onClick={handleJumpToQuiz}>
             <Trophy className="h-4 w-4 text-[#FBBF24]" />
             <span>Take the quiz</span>

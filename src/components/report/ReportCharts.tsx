@@ -125,10 +125,10 @@ export function IsometricZoneSkyline({ zones }: { zones: ZonePoint[] }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="w-full overflow-x-auto">
+      <div className="w-full overflow-hidden">
         <svg
           viewBox="0 0 640 215"
-          className="mx-auto h-auto w-full min-w-[520px] select-none"
+          className="mx-auto h-auto w-full select-none"
           role="img"
           aria-label="3D Isometric Algorithm Zone Completion Skyline"
         >

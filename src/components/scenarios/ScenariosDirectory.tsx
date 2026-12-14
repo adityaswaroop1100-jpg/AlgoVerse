@@ -436,7 +436,7 @@ function ScenarioCard({
               }}
               aria-pressed={solved}
               className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors cursor-pointer",
+                "inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold transition-colors cursor-pointer",
                 solved
                   ? "border-[var(--accent-lime)]/45 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
                   : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"

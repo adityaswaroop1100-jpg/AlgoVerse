@@ -39,6 +39,14 @@ export const NAV_ITEMS = [
   { href: "/report", label: "Report", icon: BarChart3 },
 ] as const;
 
+const MOBILE_NAV_ITEMS = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/algorithms", label: "Algos", icon: Layers },
+  { href: "/scenarios", label: "Scenarios", icon: Compass },
+  { href: "/placement", label: "Placement", icon: Briefcase },
+  { href: "/report", label: "Report", icon: BarChart3 },
+] as const;
+
 export function Nav() {
   const pathname = usePathname();
   const { theme, toggleTheme, xp, streak, showGamification } = useAppStore();
@@ -250,13 +258,13 @@ export function Nav() {
         </AnimatePresence>
       </header>
 
-      {/* Mobile Bottom Tab Bar (< 768px) */}
+      {/* Mobile Bottom Tab Bar (< 768px) — single crisp 5-tab row */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
-        <div className="grid grid-cols-6 px-1 py-1.5">
-          {NAV_ITEMS.map((item) => {
+        <div className="grid grid-cols-5 px-1 py-1">
+          {MOBILE_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (
@@ -266,14 +274,14 @@ export function Nav() {
                 className={cn(
                   "flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition-colors",
                   active
-                    ? "text-[var(--accent-primary)]"
+                    ? "text-[var(--accent-primary)] font-semibold"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4",
-                    active && "drop-shadow-[0_0_8px_rgba(124,92,255,0.6)]"
+                    active && "drop-shadow-[0_0_8px_rgba(224,122,47,0.55)]"
                   )}
                 />
                 <span>{item.label}</span>
