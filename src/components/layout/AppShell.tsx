@@ -56,54 +56,55 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] border-t-white/20 bg-[var(--bg-surface)]/55 px-5 py-7 shadow-[0_12px_36px_rgba(2,6,23,0.35)] backdrop-blur-2xl sm:px-8 [html[data-theme='light']_&]:border-white/80 [html[data-theme='light']_&]:bg-white/70 [html[data-theme='light']_&]:shadow-[0_12px_36px_rgba(15,23,42,0.06)]">
-      {/* Crisp alpine horizon peek behind inner page headers */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
-      >
-        <img
-          src="/images/hero-horizon.jpg"
-          alt=""
-          className="h-full w-full object-cover object-[center_64%] opacity-42 [html[data-theme='light']_&]:hidden"
-        />
-        <img
-          src="/images/hero-horizon-light.jpg"
-          alt=""
-          className="hidden h-full w-full object-cover object-[center_64%] opacity-58 [html[data-theme='light']_&]:block"
-        />
-        <div
-          className="absolute inset-0 [html[data-theme='light']_&]:hidden"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(11, 18, 33, 0.88) 0%, rgba(11, 18, 33, 0.56) 54%, rgba(11, 18, 33, 0.22) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden [html[data-theme='light']_&]:block"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.54) 54%, rgba(255, 255, 255, 0.16) 100%)",
-          }}
-        />
-      </div>
-
-      <div className="relative z-10">
-        {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {subtitle}
-              </p>
-            )}
-          </div>
-          {actions && <div className="flex items-center gap-2.5">{actions}</div>}
+    <div className="mb-8 border-b border-[var(--border-subtle)] pb-6 pt-2">
+      {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {subtitle}
+            </p>
+          )}
         </div>
+        {actions && <div className="flex items-center gap-2.5">{actions}</div>}
       </div>
+    </div>
+  );
+}
+
+function InnerHorizonBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-16 z-0 h-[270px] overflow-hidden select-none"
+    >
+      <img
+        src="/images/hero-horizon.jpg"
+        alt=""
+        className="h-full w-full object-cover object-[center_64%] opacity-34 [html[data-theme='light']_&]:hidden"
+      />
+      <img
+        src="/images/hero-horizon-light.jpg"
+        alt=""
+        className="hidden h-full w-full object-cover object-[center_64%] opacity-52 [html[data-theme='light']_&]:block"
+      />
+      <div
+        className="absolute inset-0 [html[data-theme='light']_&]:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(9, 13, 22, 0.35) 0%, rgba(9, 13, 22, 0.55) 55%, var(--bg-canvas) 100%)",
+        }}
+      />
+      <div
+        className="absolute inset-0 hidden [html[data-theme='light']_&]:block"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(243, 246, 251, 0.38) 0%, rgba(243, 246, 251, 0.58) 55%, var(--bg-canvas) 100%)",
+        }}
+      />
     </div>
   );
 }
@@ -111,16 +112,18 @@ export function PageHeader({
 function AppShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthRoute = pathname === "/login";
+  const isHomeRoute = pathname === "/";
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
       {!isAuthRoute && <Nav />}
+      {!isAuthRoute && !isHomeRoute && <InnerHorizonBackdrop />}
       <CloudAutoSync />
       <motion.main
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: "easeOut" }}
-        className="flex-1"
+        className="relative z-10 flex-1"
       >
         {children}
       </motion.main>

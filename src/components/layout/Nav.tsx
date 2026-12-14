@@ -103,8 +103,8 @@ export function Nav() {
                     className={cn(
                       "whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150",
                       active
-                        ? "border border-[var(--accent-primary)]/45 bg-[var(--accent-primary)]/14 text-[var(--text-primary)] font-semibold"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                        ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold shadow-xs"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/65 hover:text-[var(--text-primary)]"
                     )}
                   >
                     {item.label}

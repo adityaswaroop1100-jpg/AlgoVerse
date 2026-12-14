@@ -41,15 +41,15 @@
 }
 
 [data-theme="light"] {
-  --bg-canvas: #f8f9fc;
+  --bg-canvas: #f3f6fb;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --bg-band: rgba(238, 244, 251, 0.72);
+  --bg-elevated: #eaf0f7;
+  --bg-band: rgba(232, 239, 248, 0.72);
   --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(186, 214, 247, 0.45) 0%, rgba(224, 242, 254, 0.22) 52%, transparent 100%);
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-glass-strong: rgba(248, 249, 252, 0.9);
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-glass-strong: rgba(243, 246, 251, 0.92);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -161,12 +161,12 @@ pre,
 
 [data-theme="light"] .glass-panel {
   border-top-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="light"] .glass-panel-strong {
   border-top-color: rgba(255, 255, 255, 1);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 :focus-visible {

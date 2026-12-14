@@ -476,6 +476,7 @@ export function PracticeHub() {
               key={suite.id}
               elevated
               className="flex flex-col justify-between gap-6 rounded-[24px] p-6"
+              style={{ borderTop: `2px solid ${meta.accent}` }}
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
@@ -534,7 +535,7 @@ export function PracticeHub() {
                   </span>
                 </div>
                 <Button
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                   onClick={() => startSuite(suite)}
                   className="w-full"

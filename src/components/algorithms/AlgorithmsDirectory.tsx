@@ -305,9 +305,6 @@ export function AlgorithmsDirectory() {
                         ) : (
                           <Badge tone="neutral">Guide Ready</Badge>
                         )}
-                        {status === "mastered" && (
-                          <Badge tone="lime">Done</Badge>
-                        )}
                         {status === "in_progress" && (
                           <Badge tone="cyan">In progress</Badge>
                         )}
