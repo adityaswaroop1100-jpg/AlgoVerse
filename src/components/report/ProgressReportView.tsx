@@ -33,7 +33,10 @@ import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import {
   ConcentricReadinessRings,
+  IsometricZoneSkyline,
   ScenarioMosaicMatrix,
+  StudyCrystal3D,
+  Tilt3DCard,
   ZoneMasteryRadar,
 } from "./ReportCharts";
 
@@ -210,12 +213,10 @@ export function ProgressReportView() {
         }
       />
 
-      {/* 0. Per-User Identity Banner */}
+      {/* 0. Per-User Identity Banner with 3D Study Crystal */}
       <GlassCard className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:px-6">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#38BDF8] to-[#1D4ED8] font-heading text-base font-bold text-white shadow-sm">
-            {displayName.charAt(0).toUpperCase()}
-          </div>
+        <div className="flex items-center gap-4">
+          <StudyCrystal3D level={level} />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-heading text-base font-bold text-[var(--text-primary)]">
@@ -257,104 +258,112 @@ export function ProgressReportView() {
         )}
       </GlassCard>
 
-      {/* 1. Top 4 KPI Summary Cards */}
+      {/* 1. Top 4 3D-Tilt KPI Summary Cards */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <GlassCard className="flex flex-col justify-between gap-3 rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span className="font-medium">Algorithms Completed</span>
-            <Layers className="h-4 w-4 text-[var(--accent-cyan)]" />
-          </div>
-          <div>
-            <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
-              {completedAlgosCount}{" "}
-              <span className="text-base font-medium text-[var(--text-muted)]">
-                / {totalAlgos}
+        <Tilt3DCard>
+          <GlassCard className="flex h-full flex-col justify-between gap-3 rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span className="font-medium">Algorithms Completed</span>
+              <Layers className="h-4 w-4 text-[var(--accent-cyan)]" />
+            </div>
+            <div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
+                {completedAlgosCount}{" "}
+                <span className="text-base font-medium text-[var(--text-muted)]">
+                  / {totalAlgos}
+                </span>
+              </div>
+              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#0284C7] transition-all duration-300"
+                  style={{ width: `${algoPct}%` }}
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>{algoPct}% mastered</span>
+              <span>{inProgressAlgosCount} in progress</span>
+            </div>
+          </GlassCard>
+        </Tilt3DCard>
+
+        <Tilt3DCard>
+          <GlassCard className="flex h-full flex-col justify-between gap-3 rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span className="font-medium">Scenarios Completed</span>
+              <Compass className="h-4 w-4 text-[var(--accent-primary)]" />
+            </div>
+            <div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
+                {completedScenariosCount}{" "}
+                <span className="text-base font-medium text-[var(--text-muted)]">
+                  / {totalScenarios}
+                </span>
+              </div>
+              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#FBBF24] to-[#E07A2F] transition-all duration-300"
+                  style={{ width: `${scenarioPct}%` }}
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>{scenarioPct}% solved</span>
+              <span>{totalScenarios - completedScenariosCount} remaining</span>
+            </div>
+          </GlassCard>
+        </Tilt3DCard>
+
+        <Tilt3DCard>
+          <GlassCard className="flex h-full flex-col justify-between gap-3 rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span className="font-medium">Overall Readiness</span>
+              <Target className="h-4 w-4 text-[var(--accent-lime)]" />
+            </div>
+            <div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
+                {overallPct}%
+              </div>
+              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#059669] transition-all duration-300"
+                  style={{ width: `${overallPct}%` }}
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1">
+                <Zap className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+                {xp} XP (Lvl {level})
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Flame className="h-3.5 w-3.5 text-[#FBBF24]" />
+                {streak}d streak
               </span>
             </div>
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#0284C7] transition-all duration-300"
-                style={{ width: `${algoPct}%` }}
-              />
-            </div>
-          </div>
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>{algoPct}% mastered</span>
-            <span>{inProgressAlgosCount} in progress</span>
-          </div>
-        </GlassCard>
+          </GlassCard>
+        </Tilt3DCard>
 
-        <GlassCard className="flex flex-col justify-between gap-3 rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span className="font-medium">Scenarios Completed</span>
-            <Compass className="h-4 w-4 text-[var(--accent-primary)]" />
-          </div>
-          <div>
+        <Tilt3DCard>
+          <GlassCard className="flex h-full flex-col justify-between gap-3 rounded-2xl p-5">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span className="font-medium">Quizzes &amp; Study Plan</span>
+              <Trophy className="h-4 w-4 text-[#FBBF24]" />
+            </div>
             <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
-              {completedScenariosCount}{" "}
+              {quizHistory.length}{" "}
               <span className="text-base font-medium text-[var(--text-muted)]">
-                / {totalScenarios}
+                quizzes
               </span>
             </div>
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#FBBF24] to-[#E07A2F] transition-all duration-300"
-                style={{ width: `${scenarioPct}%` }}
-              />
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+              <span>
+                {avgQuizPct !== null ? `Avg score: ${avgQuizPct}%` : "No quizzes yet"}
+              </span>
+              <span>{studyPlanChecks.length} plan tasks</span>
             </div>
-          </div>
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>{scenarioPct}% solved</span>
-            <span>{totalScenarios - completedScenariosCount} remaining</span>
-          </div>
-        </GlassCard>
-
-        <GlassCard className="flex flex-col justify-between gap-3 rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span className="font-medium">Overall Readiness</span>
-            <Target className="h-4 w-4 text-[var(--accent-lime)]" />
-          </div>
-          <div>
-            <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
-              {overallPct}%
-            </div>
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#059669] transition-all duration-300"
-                style={{ width: `${overallPct}%` }}
-              />
-            </div>
-          </div>
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span className="inline-flex items-center gap-1">
-              <Zap className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-              {xp} XP (Lvl {level})
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Flame className="h-3.5 w-3.5 text-[#FBBF24]" />
-              {streak}d streak
-            </span>
-          </div>
-        </GlassCard>
-
-        <GlassCard className="flex flex-col justify-between gap-3 rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span className="font-medium">Quizzes &amp; Study Plan</span>
-            <Trophy className="h-4 w-4 text-[#FBBF24]" />
-          </div>
-          <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">
-            {quizHistory.length}{" "}
-            <span className="text-base font-medium text-[var(--text-muted)]">
-              quizzes
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>
-              {avgQuizPct !== null ? `Avg score: ${avgQuizPct}%` : "No quizzes yet"}
-            </span>
-            <span>{studyPlanChecks.length} plan tasks</span>
-          </div>
-        </GlassCard>
+          </GlassCard>
+        </Tilt3DCard>
       </div>
 
       {/* 1.5 Unique Interactive Visual Graphs (Concentric Rings + 8-Axis Zone Radar) */}
@@ -400,6 +409,33 @@ export function ProgressReportView() {
           />
         </GlassCard>
       </div>
+
+      {/* 1.7 3D Isometric Algorithm Zone Skyline */}
+      <GlassCard elevated className="mb-8 rounded-2xl p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+              3D Zone Progress Skyline
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Each extruded 3D pillar rises inside its zone capacity frame as you mark algorithms done
+            </p>
+          </div>
+          <Badge tone="cyan">
+            {completedAlgosCount} / {totalAlgos} Mastered
+          </Badge>
+        </div>
+        <IsometricZoneSkyline
+          zones={zoneBreakdown.map((z) => ({
+            id: z.zone.id,
+            label: z.zone.name.split(" ")[0],
+            done: z.done,
+            total: z.total,
+            pct: z.pct,
+            accent: z.zone.accent,
+          }))}
+        />
+      </GlassCard>
 
       {/* 1.8 Interactive 120-Scenario Completion Mosaic */}
       <GlassCard className="mb-8 rounded-2xl p-6">

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { ScenarioItem } from "@/data/scenariosTypes";
 import { SCENARIO_GROUP_MAP } from "@/data/scenarioGroups";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,235 @@ interface ZonePoint {
   total: number;
   pct: number;
   accent: string;
+}
+
+export function Tilt3DCard({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [7, -7]), {
+    stiffness: 260,
+    damping: 24,
+  });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-7, 7]), {
+    stiffness: 260,
+    damping: 24,
+  });
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 950,
+        transformStyle: "preserve-3d",
+      }}
+      className={cn("will-change-transform", className)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StudyCrystal3D({ level }: { level: number }) {
+  return (
+    <motion.div
+      animate={{ y: [0, -5, 0] }}
+      transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+      className="relative flex h-14 w-14 shrink-0 items-center justify-center"
+      aria-hidden="true"
+    >
+      <div className="absolute inset-1 rounded-full bg-gradient-to-tr from-[#38BDF8]/25 via-[#E07A2F]/20 to-[#FBBF24]/25 blur-md" />
+      <svg viewBox="0 0 64 64" className="relative h-14 w-14 drop-shadow-[0_10px_18px_rgba(56,189,248,0.28)]">
+        <defs>
+          <linearGradient id="crys-left" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#1D4ED8" />
+          </linearGradient>
+          <linearGradient id="crys-right" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F8FAFC" />
+            <stop offset="100%" stopColor="#94A3B8" />
+          </linearGradient>
+          <linearGradient id="crys-base" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FBBF24" />
+            <stop offset="100%" stopColor="#E07A2F" />
+          </linearGradient>
+        </defs>
+        {/* Top Pyramid Facets */}
+        <polygon points="32,6 12,26 32,34" fill="url(#crys-left)" />
+        <polygon points="32,6 52,26 32,34" fill="url(#crys-right)" />
+        {/* Bottom Facets */}
+        <polygon points="12,26 32,58 32,34" fill="#0369A1" opacity="0.92" />
+        <polygon points="52,26 32,58 32,34" fill="#CBD5E1" opacity="0.88" />
+        {/* Equatorial Gold Orbit Ring */}
+        <ellipse
+          cx="32"
+          cy="32"
+          rx="26"
+          ry="9"
+          transform="rotate(-18 32 32)"
+          fill="none"
+          stroke="url(#crys-base)"
+          strokeWidth="2.2"
+          strokeDasharray="115 24"
+        />
+        <circle cx="54" cy="24" r="3" fill="#FBBF24" />
+      </svg>
+      <span className="absolute -bottom-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.2 font-mono text-[9px] font-bold text-[var(--text-primary)] shadow-xs">
+        L{level}
+      </span>
+    </motion.div>
+  );
+}
+
+export function IsometricZoneSkyline({ zones }: { zones: ZonePoint[] }) {
+  const [hoveredId, setHoveredId] = React.useState<string | null>(null);
+  const baseY = 178;
+  const maxBarH = 118;
+  const stepX = 76;
+  const startX = 48;
+
+  const active = zones.find((z) => z.id === hoveredId) ?? null;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="w-full overflow-x-auto">
+        <svg
+          viewBox="0 0 640 215"
+          className="mx-auto h-auto w-full min-w-[520px] select-none"
+          role="img"
+          aria-label="3D Isometric Algorithm Zone Completion Skyline"
+        >
+          {/* Subtle 3D Isometric Floor Plane */}
+          <polygon
+            points="16,184 624,184 600,204 40,204"
+            fill="var(--bg-elevated)"
+            opacity="0.45"
+          />
+
+          {zones.map((z, idx) => {
+            const x = startX + idx * stepX;
+            const w = 22; // half-width of isometric pillar
+            const d = 10; // isometric depth Y-offset
+            const isHovered = hoveredId === z.id;
+            const fillH = Math.max(8, Math.round((z.pct / 100) * maxBarH));
+            const ghostTop = baseY - maxBarH;
+            const fillTop = baseY - fillH;
+
+            return (
+              <g
+                key={z.id}
+                className="cursor-pointer transition-transform duration-200"
+                style={{
+                  transform: isHovered ? "translateY(-5px)" : "translateY(0px)",
+                }}
+                onMouseEnter={() => setHoveredId(z.id)}
+                onMouseLeave={() => setHoveredId(null)}
+              >
+                {/* Ghost Capacity Pillar (shows 100% wireframe height) */}
+                <polygon
+                  points={`${x - w},${ghostTop} ${x},${ghostTop - d} ${x + w},${ghostTop} ${x},${ghostTop + d}`}
+                  fill="var(--bg-elevated)"
+                  fillOpacity="0.28"
+                  stroke="var(--border-subtle)"
+                  strokeWidth="1"
+                />
+                <polygon
+                  points={`${x - w},${ghostTop} ${x},${ghostTop + d} ${x},${baseY + d} ${x - w},${baseY}`}
+                  fill="var(--bg-elevated)"
+                  fillOpacity="0.16"
+                  stroke="var(--border-subtle)"
+                  strokeWidth="0.8"
+                />
+                <polygon
+                  points={`${x + w},${ghostTop} ${x},${ghostTop + d} ${x},${baseY + d} ${x + w},${baseY}`}
+                  fill="var(--bg-elevated)"
+                  fillOpacity="0.24"
+                  stroke="var(--border-subtle)"
+                  strokeWidth="0.8"
+                />
+
+                {/* Filled 3D Extruded Pillar */}
+                {/* Left face */}
+                <polygon
+                  points={`${x - w},${fillTop} ${x},${fillTop + d} ${x},${baseY + d} ${x - w},${baseY}`}
+                  fill={z.accent}
+                  fillOpacity={z.done > 0 ? 0.88 : 0.25}
+                />
+                {/* Right face (slightly darker for 3D shading) */}
+                <polygon
+                  points={`${x + w},${fillTop} ${x},${fillTop + d} ${x},${baseY + d} ${x + w},${baseY}`}
+                  fill={z.accent}
+                  fillOpacity={z.done > 0 ? 0.62 : 0.16}
+                />
+                {/* Top diamond cap (brightest specular face) */}
+                <polygon
+                  points={`${x - w},${fillTop} ${x},${fillTop - d} ${x + w},${fillTop} ${x},${fillTop + d}`}
+                  fill={z.accent}
+                  fillOpacity={z.done > 0 ? 1 : 0.35}
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="0.8"
+                />
+
+                {/* Value readout floating above pillar */}
+                <text
+                  x={x}
+                  y={fillTop - 16}
+                  textAnchor="middle"
+                  className="fill-[var(--text-primary)] font-mono text-[10px] font-bold"
+                >
+                  {z.pct}%
+                </text>
+
+                {/* Zone label on floor */}
+                <text
+                  x={x}
+                  y={baseY + 28}
+                  textAnchor="middle"
+                  className="fill-[var(--text-secondary)] text-[10px] font-semibold"
+                >
+                  {z.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="flex min-h-[24px] items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 px-3.5 py-1.5 text-xs">
+        {active ? (
+          <span>
+            <strong className="text-[var(--text-primary)]">{active.label}:</strong>{" "}
+            <span className="text-[var(--text-secondary)]">
+              {active.done} of {active.total} algorithms completed ({active.pct}%)
+            </span>
+          </span>
+        ) : (
+          <span className="text-[var(--text-muted)]">
+            Hover any 3D pillar to inspect zone completion vs. total capacity
+          </span>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export function ConcentricReadinessRings({
