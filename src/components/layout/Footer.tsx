@@ -4,6 +4,7 @@ import { AlgoVerseLogo } from "@/components/ui/AlgoVerseLogo";
 const EXPLORE_LINKS = [
   { href: "/algorithms", label: "All Algorithms" },
   { href: "/scenarios", label: "Scenario Trainer" },
+  { href: "/placement", label: "Company Placement Hub" },
   { href: "/practice", label: "Exam & Placement Practice" },
   { href: "/arcade", label: "Arcade Games" },
 ];

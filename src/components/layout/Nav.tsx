@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
   BookOpen,
+  Briefcase,
   ClipboardCheck,
   Code2,
   Compass,
@@ -33,6 +34,7 @@ export const NAV_ITEMS = [
   { href: "/algorithms", label: "Algorithms", icon: Layers },
   { href: "/scenarios", label: "Scenarios", icon: Compass },
   { href: "/practice", label: "Practice", icon: ClipboardCheck },
+  { href: "/placement", label: "Placement", icon: Briefcase },
   { href: "/arcade", label: "Arcade", icon: Gamepad2 },
   { href: "/revise", label: "Revise", icon: BookOpen },
   { href: "/report", label: "Report", icon: BarChart3 },
