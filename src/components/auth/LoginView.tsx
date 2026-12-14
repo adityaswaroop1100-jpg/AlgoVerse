@@ -59,7 +59,7 @@ const HIGHLIGHTS = [
   {
     icon: BarChart3,
     title: "Real-world Scenarios",
-    subtitle: "120 placement & exam clue-spotting stories",
+    subtitle: "132 placement & exam clue-spotting stories",
   },
   {
     icon: Trophy,

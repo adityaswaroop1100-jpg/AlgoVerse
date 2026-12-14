@@ -170,7 +170,7 @@ export function ProfileHub() {
             <Flame className="h-4 w-4 fill-[#FBBF24] text-[#FBBF24]" />
           </div>
           <div className="mt-2 font-heading text-3xl font-bold text-[#FBBF24]">
-            {streak} days
+            {streak} {streak === 1 ? "day" : "days"}
           </div>
           <p className="mt-2 text-xs text-[var(--text-secondary)]">
             Path: <strong className="capitalize text-[var(--text-primary)]">{learningPath}</strong>

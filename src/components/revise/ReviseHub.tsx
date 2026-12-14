@@ -140,7 +140,7 @@ export function ReviseHub() {
             variant="secondary"
             size="sm"
             onClick={() => window.print()}
-            className="print:hidden"
+            className="shrink-0 whitespace-nowrap print:hidden"
           >
             <Printer className="h-4 w-4" />
             <span>Print View</span>

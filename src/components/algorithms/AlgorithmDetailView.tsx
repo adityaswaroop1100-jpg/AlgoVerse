@@ -625,7 +625,20 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                           <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/14 font-mono text-[11px] font-bold text-[var(--accent-cyan)]">
                             {idx + 1}
                           </span>
-                          <span className="leading-snug">{s}</span>
+                          <span className="leading-snug">
+                            {s.split(/(`[^`]+`)/g).map((part, pIdx) =>
+                              part.startsWith("`") && part.endsWith("`") ? (
+                                <code
+                                  key={pIdx}
+                                  className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[0.88em] text-[var(--accent-cyan)]"
+                                >
+                                  {part.slice(1, -1)}
+                                </code>
+                              ) : (
+                                <React.Fragment key={pIdx}>{part}</React.Fragment>
+                              )
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ol>

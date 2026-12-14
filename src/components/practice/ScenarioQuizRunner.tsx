@@ -177,7 +177,7 @@ export function ScenarioQuizRunner({ onExit }: { onExit: () => void }) {
             </h1>
           </div>
           <p className="text-sm text-[var(--text-secondary)]">
-            Generated directly from the 120 Placement Scenarios. Choose a quiz
+            Generated directly from the 132 Placement Scenarios. Choose a quiz
             style, filter by topic group or difficulty, and start whenever you
             are ready.
           </p>
@@ -244,7 +244,7 @@ export function ScenarioQuizRunner({ onExit }: { onExit: () => void }) {
                 }
                 className="h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)]"
               >
-                <option value="all">All 11 Groups (120)</option>
+                <option value="all">All 11 Groups (132)</option>
                 {SCENARIO_GROUPS.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.name}

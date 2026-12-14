@@ -415,7 +415,7 @@ export function PracticeHub() {
       />
 
       <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-4">
-        {/* Generated Scenario Quiz Card (120 Scenarios) */}
+        {/* Generated Scenario Quiz Card (132 Scenarios) */}
         <GlassCard
           elevated
           className="flex flex-col justify-between gap-6 rounded-2xl p-6"
@@ -425,7 +425,7 @@ export function PracticeHub() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
                 <Compass className="h-6 w-6" />
               </div>
-              <Badge tone="violet">120 Scenarios</Badge>
+              <Badge tone="violet">132 Scenarios</Badge>
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">

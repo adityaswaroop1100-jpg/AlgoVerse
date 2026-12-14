@@ -166,7 +166,7 @@ export function PlacementHubView() {
           </p>
         </GlassCard>
       ) : (
-        <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {filteredCompanies.map((company) => {
             const isSelected = activeCompany.slug === company.slug;
             const stats = getReadiness(company);

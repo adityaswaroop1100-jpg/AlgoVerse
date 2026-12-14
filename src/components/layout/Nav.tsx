@@ -49,7 +49,7 @@ const MOBILE_NAV_ITEMS = [
 
 export function Nav() {
   const pathname = usePathname();
-  const { theme, toggleTheme, xp, streak, showGamification } = useAppStore();
+  const { theme, toggleTheme, xp, streak, showGamification, authMode } = useAppStore();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
@@ -189,7 +189,7 @@ export function Nav() {
                 pathname === "/profile" && "ring-2 ring-white/70"
               )}
             >
-              A
+              {authMode === "guest" ? "G" : "A"}
             </Link>
 
             {/* Hamburger menu under 1024px */}

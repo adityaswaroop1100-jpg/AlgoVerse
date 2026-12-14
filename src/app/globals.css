@@ -196,6 +196,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+select {
+  line-height: normal;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
