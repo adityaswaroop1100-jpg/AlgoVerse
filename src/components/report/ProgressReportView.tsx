@@ -216,12 +216,16 @@ export function ProgressReportView() {
       {/* 0. Per-User Identity Banner with 3D Study Crystal */}
       <GlassCard className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:px-6">
         <div className="flex items-center gap-4">
-          <StudyCrystal3D level={level} />
+          <StudyCrystal3D
+            level={level}
+            xpPct={Math.round(((xp % 250) / 250) * 100)}
+          />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-heading text-base font-bold text-[var(--text-primary)]">
                 {displayName}&apos;s Study Report
               </span>
+              <Badge tone="cyan">Level {level}</Badge>
               <Badge tone={authUser ? "lime" : "neutral"}>
                 {authUser ? (
                   <span className="inline-flex items-center gap-1 capitalize">

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AlgoVerseMark } from "@/components/ui/AlgoVerseLogo";
 import type { ScenarioItem } from "@/data/scenariosTypes";
 import { SCENARIO_GROUP_MAP } from "@/data/scenarioGroups";
 import { cn } from "@/lib/utils";
@@ -62,54 +63,54 @@ export function Tilt3DCard({
   );
 }
 
-export function StudyCrystal3D({ level }: { level: number }) {
+export function StudyCrystal3D({
+  level,
+  xpPct = 0,
+}: {
+  level: number;
+  xpPct?: number;
+}) {
+  const r = 24;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - Math.min(100, Math.max(4, xpPct)) / 100);
+
   return (
-    <motion.div
-      animate={{ y: [0, -5, 0] }}
-      transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+    <div
       className="relative flex h-14 w-14 shrink-0 items-center justify-center"
-      aria-hidden="true"
+      title={`Level ${level} · ${xpPct}% to next level`}
     >
-      <div className="absolute inset-1 rounded-full bg-gradient-to-tr from-[#38BDF8]/25 via-[#E07A2F]/20 to-[#FBBF24]/25 blur-md" />
-      <svg viewBox="0 0 64 64" className="relative h-14 w-14 drop-shadow-[0_10px_18px_rgba(56,189,248,0.28)]">
+      <svg viewBox="0 0 56 56" className="h-14 w-14 -rotate-90">
         <defs>
-          <linearGradient id="crys-left" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="lvl-arc" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#1D4ED8" />
-          </linearGradient>
-          <linearGradient id="crys-right" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F8FAFC" />
-            <stop offset="100%" stopColor="#94A3B8" />
-          </linearGradient>
-          <linearGradient id="crys-base" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FBBF24" />
-            <stop offset="100%" stopColor="#E07A2F" />
+            <stop offset="55%" stopColor="#60A5FA" />
+            <stop offset="100%" stopColor="#FBBF24" />
           </linearGradient>
         </defs>
-        {/* Top Pyramid Facets */}
-        <polygon points="32,6 12,26 32,34" fill="url(#crys-left)" />
-        <polygon points="32,6 52,26 32,34" fill="url(#crys-right)" />
-        {/* Bottom Facets */}
-        <polygon points="12,26 32,58 32,34" fill="#0369A1" opacity="0.92" />
-        <polygon points="52,26 32,58 32,34" fill="#CBD5E1" opacity="0.88" />
-        {/* Equatorial Gold Orbit Ring */}
-        <ellipse
-          cx="32"
-          cy="32"
-          rx="26"
-          ry="9"
-          transform="rotate(-18 32 32)"
-          fill="none"
-          stroke="url(#crys-base)"
-          strokeWidth="2.2"
-          strokeDasharray="115 24"
+        <circle
+          cx="28"
+          cy="28"
+          r={r}
+          fill="var(--bg-canvas)"
+          stroke="var(--border-subtle)"
+          strokeWidth="3"
         />
-        <circle cx="54" cy="24" r="3" fill="#FBBF24" />
+        <circle
+          cx="28"
+          cy="28"
+          r={r}
+          fill="none"
+          stroke="url(#lvl-arc)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+        />
       </svg>
-      <span className="absolute -bottom-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1.5 py-0.2 font-mono text-[9px] font-bold text-[var(--text-primary)] shadow-xs">
-        L{level}
-      </span>
-    </motion.div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <AlgoVerseMark className="h-7 w-7" />
+      </div>
+    </div>
   );
 }
 
