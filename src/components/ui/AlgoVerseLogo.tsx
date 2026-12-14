@@ -22,8 +22,8 @@ const SIZE_MAP = {
 export function AlgoVerseMark({ className }: { className?: string }) {
   return (
     <img
-      src="/brand/algoverse-logo.jpg"
-      alt="AlgoVerse Emblem"
+      src="/brand/algoverse-mark.png"
+      alt="AlgoVerse Logo"
       className={cn(
         "shrink-0 rounded-xl object-cover ring-1 ring-[var(--border-subtle)]",
         className
