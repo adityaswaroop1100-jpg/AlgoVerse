@@ -179,7 +179,7 @@ export function PlacementHubView() {
                   "flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer",
                   isSelected
                     ? "border-[var(--accent-primary)] bg-[var(--bg-glass-strong)] shadow-sm"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 hover:border-[var(--border-strong)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                 )}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -238,7 +238,7 @@ export function PlacementHubView() {
             </p>
           </div>
 
-          <div className="shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 p-4 lg:w-56">
+          <div className="shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/90 p-4 lg:w-56">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Your Readiness
             </span>
@@ -304,16 +304,16 @@ export function PlacementHubView() {
                   <span className="absolute -left-[29px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-[var(--accent-cyan)]/40 bg-[var(--bg-surface)] font-mono text-[10px] font-bold text-[var(--accent-cyan)]">
                     {i + 1}
                   </span>
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-heading text-sm font-bold text-[var(--text-primary)]">
                         {r.round}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+                      <span className="font-mono text-xs font-semibold text-[var(--accent-cyan)]">
                         {r.format}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                       {r.focus}
                     </p>
                   </div>
@@ -355,7 +355,7 @@ export function PlacementHubView() {
               {activeCompany.topTopics.map((t) => (
                 <div
                   key={t.topic}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-[var(--text-primary)]">
@@ -374,7 +374,7 @@ export function PlacementHubView() {
                       {t.frequency}
                     </Badge>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     {t.whyAsked}
                   </p>
                 </div>
@@ -393,7 +393,7 @@ export function PlacementHubView() {
               {activeCompany.signaturePatterns.map((p) => (
                 <div
                   key={p.problemTheme}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4"
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4"
                 >
                   <div>
                     <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
@@ -403,7 +403,7 @@ export function PlacementHubView() {
                       → {p.pattern}
                     </p>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     {p.note}
                   </p>
                 </div>
@@ -439,7 +439,7 @@ export function PlacementHubView() {
                       "group flex items-center justify-between rounded-xl border p-3.5 transition hover:-translate-y-0.5",
                       isDone
                         ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/10"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 hover:border-[var(--border-strong)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 hover:border-[var(--border-strong)]"
                     )}
                   >
                     <div className="min-w-0 pr-2">
@@ -485,7 +485,7 @@ export function PlacementHubView() {
                       "group flex flex-col justify-between rounded-xl border p-4 transition hover:-translate-y-0.5",
                       isSolved
                         ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/10"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 hover:border-[var(--border-strong)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 hover:border-[var(--border-strong)]"
                     )}
                   >
                     <div>

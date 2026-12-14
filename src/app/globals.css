@@ -14,14 +14,14 @@
     radial-gradient(ellipse 90% 520px at 50% -80px, rgba(30, 64, 135, 0.34) 0%, rgba(224, 122, 47, 0.08) 46%, transparent 100%),
     radial-gradient(circle 480px at 85% 38%, rgba(56, 189, 248, 0.05) 0%, transparent 70%),
     radial-gradient(circle 420px at 12% 72%, rgba(224, 122, 47, 0.04) 0%, transparent 70%);
-  --bg-glass: rgba(11, 18, 33, 0.66);
-  --bg-glass-strong: rgba(9, 13, 22, 0.84);
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.24);
+  --bg-glass: rgba(11, 17, 30, 0.88);
+  --bg-glass-strong: rgba(9, 14, 25, 0.94);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.30);
 
-  --text-primary: #f4f7fb;
-  --text-secondary: #c2cde0;
-  --text-muted: #8b9bb5;
+  --text-primary: #f8fafc;
+  --text-secondary: #dce5f2;
+  --text-muted: #a9b9d1;
 
   /* Warm Copper-Amber Primary + Alpine Sky & Emerald Accents */
   --accent-primary: #e07a2f;       /* Warm Copper Amber */

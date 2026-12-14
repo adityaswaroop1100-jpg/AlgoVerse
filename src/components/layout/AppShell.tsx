@@ -56,7 +56,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-glass)]/85 px-5 py-6 shadow-sm backdrop-blur-xl sm:px-7 sm:py-7">
+    <div className="mb-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-5 py-6 shadow-sm backdrop-blur-xl sm:px-7 sm:py-7">
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -84,7 +84,7 @@ function InnerHorizonBackdrop() {
       <img
         src="/images/hero-horizon.jpg"
         alt=""
-        className="h-full w-full object-cover object-[center_64%] opacity-34 [html[data-theme='light']_&]:hidden"
+        className="h-full w-full object-cover object-[center_64%] opacity-24 [html[data-theme='light']_&]:hidden"
       />
       <img
         src="/images/hero-horizon-light.jpg"
@@ -95,7 +95,7 @@ function InnerHorizonBackdrop() {
         className="absolute inset-0 [html[data-theme='light']_&]:hidden"
         style={{
           background:
-            "linear-gradient(180deg, rgba(9, 13, 22, 0.35) 0%, rgba(9, 13, 22, 0.55) 55%, var(--bg-canvas) 100%)",
+            "linear-gradient(180deg, rgba(9, 13, 22, 0.52) 0%, rgba(9, 13, 22, 0.78) 55%, var(--bg-canvas) 100%)",
         }}
       />
       <div
