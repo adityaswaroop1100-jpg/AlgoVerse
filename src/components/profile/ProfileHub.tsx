@@ -128,7 +128,7 @@ export function ProfileHub() {
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#22D3EE]"
+                className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#E07A2F]"
                 style={{ width: `${xpPct}%` }}
               />
             </div>
@@ -168,7 +168,7 @@ export function ProfileHub() {
         <GlassCard className="rounded-[22px] p-5">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>Practice Rounds</span>
-            <Trophy className="h-4 w-4 text-[#7C5CFF]" />
+            <Trophy className="h-4 w-4 text-[#E07A2F]" />
           </div>
           <div className="mt-2 font-heading text-3xl font-bold text-[var(--text-primary)]">
             {quizHistory.length}
@@ -204,7 +204,7 @@ export function ProfileHub() {
                     : d.intensity === 2
                       ? "border-[#22D3EE]/50 bg-[#22D3EE]/20 text-[#22D3EE]"
                       : d.intensity === 1
-                        ? "border-[#7C5CFF]/40 bg-[#7C5CFF]/15 text-[#A78BFA]"
+                        ? "border-[#E07A2F]/40 bg-[#E07A2F]/14 text-[#E07A2F]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 text-[var(--text-muted)]"
                 )}
               >

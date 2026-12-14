@@ -11,8 +11,8 @@
   --bg-elevated: #172033;      /* Elevated slate */
   --bg-band: rgba(12, 18, 32, 0.72); /* Full-bleed section band */
   --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(30, 58, 118, 0.30) 0%, rgba(224, 122, 47, 0.06) 48%, transparent 100%);
-  --bg-glass: rgba(16, 22, 36, 0.78);
-  --bg-glass-strong: rgba(9, 13, 22, 0.88);
+  --bg-glass: rgba(11, 18, 33, 0.66);
+  --bg-glass-strong: rgba(9, 13, 22, 0.84);
   --border-subtle: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.24);
 
@@ -46,10 +46,10 @@
   --bg-elevated: #f1f5f9;
   --bg-band: rgba(238, 244, 251, 0.72);
   --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(186, 214, 247, 0.45) 0%, rgba(224, 242, 254, 0.22) 52%, transparent 100%);
-  --bg-glass: rgba(255, 255, 255, 0.9);
-  --bg-glass-strong: rgba(248, 249, 252, 0.92);
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(248, 249, 252, 0.9);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -140,21 +140,33 @@ pre,
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Crisp translucent twilight cards */
+/* Crisp translucent alpine glass cards */
 .glass-panel {
   background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
+  border-top-color: rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-card);
 }
 
 .glass-panel-strong {
   background: var(--bg-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--border-strong);
+  border-top-color: rgba(255, 255, 255, 0.22);
   box-shadow: var(--shadow-elevated);
+}
+
+[data-theme="light"] .glass-panel {
+  border-top-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .glass-panel-strong {
+  border-top-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 :focus-visible {

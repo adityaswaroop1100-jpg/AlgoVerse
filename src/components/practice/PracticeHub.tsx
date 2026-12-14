@@ -61,12 +61,12 @@ function isQuestionCorrect(q: PracticeQuestion, ans?: AnswerState): boolean {
 const MODE_META = {
   exam: {
     label: "Exam Mode",
-    accent: "#7C5CFF",
+    accent: "#E07A2F",
     icon: GraduationCap,
   },
   placement: {
     label: "Placement Mode",
-    accent: "#22D3EE",
+    accent: "#38BDF8",
     icon: Briefcase,
   },
   mock: {

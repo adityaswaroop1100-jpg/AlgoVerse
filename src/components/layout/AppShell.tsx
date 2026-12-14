@@ -56,8 +56,8 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/65 px-5 py-6 backdrop-blur-md sm:px-7">
-      {/* Subtle alpine horizon whisper behind inner page headers */}
+    <div className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] border-t-white/20 bg-[var(--bg-surface)]/55 px-5 py-7 shadow-[0_12px_36px_rgba(2,6,23,0.35)] backdrop-blur-2xl sm:px-8 [html[data-theme='light']_&]:border-white/80 [html[data-theme='light']_&]:bg-white/70 [html[data-theme='light']_&]:shadow-[0_12px_36px_rgba(15,23,42,0.06)]">
+      {/* Crisp alpine horizon peek behind inner page headers */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
@@ -65,25 +65,25 @@ export function PageHeader({
         <img
           src="/images/hero-horizon.jpg"
           alt=""
-          className="h-full w-full object-cover object-[center_62%] opacity-22 [html[data-theme='light']_&]:hidden"
+          className="h-full w-full object-cover object-[center_64%] opacity-42 [html[data-theme='light']_&]:hidden"
         />
         <img
           src="/images/hero-horizon-light.jpg"
           alt=""
-          className="hidden h-full w-full object-cover object-[center_62%] opacity-35 [html[data-theme='light']_&]:block"
+          className="hidden h-full w-full object-cover object-[center_64%] opacity-58 [html[data-theme='light']_&]:block"
         />
         <div
           className="absolute inset-0 [html[data-theme='light']_&]:hidden"
           style={{
             background:
-              "linear-gradient(90deg, rgba(16, 22, 36, 0.92) 0%, rgba(16, 22, 36, 0.68) 55%, rgba(16, 22, 36, 0.45) 100%)",
+              "linear-gradient(90deg, rgba(11, 18, 33, 0.88) 0%, rgba(11, 18, 33, 0.56) 54%, rgba(11, 18, 33, 0.22) 100%)",
           }}
         />
         <div
           className="absolute inset-0 hidden [html[data-theme='light']_&]:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 55%, rgba(255, 255, 255, 0.35) 100%)",
+              "linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.54) 54%, rgba(255, 255, 255, 0.16) 100%)",
           }}
         />
       </div>

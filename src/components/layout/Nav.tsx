@@ -103,7 +103,7 @@ export function Nav() {
                     className={cn(
                       "whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150",
                       active
-                        ? "border border-[#F97316]/50 bg-[#F97316]/15 text-[var(--text-primary)] font-semibold shadow-[0_0_14px_rgba(249,115,22,0.22)]"
+                        ? "border border-[var(--accent-primary)]/45 bg-[var(--accent-primary)]/14 text-[var(--text-primary)] font-semibold"
                         : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                     )}
                   >
@@ -168,7 +168,7 @@ export function Nav() {
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-[#FBBF24]" />
               ) : (
-                <Moon className="h-4 w-4 text-[#7C5CFF]" />
+                <Moon className="h-4 w-4 text-[#0284C7]" />
               )}
             </Button>
 
@@ -177,7 +177,7 @@ export function Nav() {
               aria-label="Profile"
               title="Profile & Bookmarks"
               className={cn(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#EA580C] font-heading text-xs font-bold text-white shadow-sm transition-transform hover:scale-105",
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0284C7] to-[#1D4ED8] font-heading text-xs font-bold text-white shadow-sm transition-transform hover:scale-105",
                 pathname === "/profile" && "ring-2 ring-white/70"
               )}
             >

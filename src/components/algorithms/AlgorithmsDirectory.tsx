@@ -63,8 +63,8 @@ const DIFF_DOT: Record<AlgoDifficulty, string> = {
 
 const TIER_OPTIONS: ChipOption<"all" | AlgoTier>[] = [
   { value: "all", label: "All Tiers" },
-  { value: "must-know", label: "Must-Know", accent: "#7C5CFF" },
-  { value: "important", label: "Important", accent: "#22D3EE" },
+  { value: "must-know", label: "Must-Know", accent: "#E07A2F" },
+  { value: "important", label: "Important", accent: "#38BDF8" },
   { value: "good-to-know", label: "Good-to-know", accent: "#94A3B8" },
 ];
 
@@ -146,7 +146,7 @@ export function AlgorithmsDirectory() {
         className="mb-8 flex flex-col items-start justify-between gap-4 rounded-[24px] p-5 sm:flex-row sm:items-center sm:p-6"
       >
         <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#7C5CFF]/20 text-[#A78BFA]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/14 text-[var(--accent-primary)]">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>

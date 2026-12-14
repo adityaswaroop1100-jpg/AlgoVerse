@@ -311,7 +311,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
           <ol className="space-y-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
             {algo.coreSteps.map((stepText, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#7C5CFF]/25 font-mono text-[11px] font-bold text-[#C4B5FD]">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/14 font-mono text-[11px] font-bold text-[var(--accent-cyan)]">
                   {idx + 1}
                 </span>
                 <span>{stepText}</span>
@@ -484,7 +484,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                 <ol className="mt-2.5 space-y-2 text-sm text-[var(--text-primary)]">
                   {algo.coreSteps.map((s, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#7C5CFF]/20 font-mono text-[11px] font-bold text-[#A78BFA]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/14 font-mono text-[11px] font-bold text-[var(--accent-cyan)]">
                         {idx + 1}
                       </span>
                       <span className="leading-snug">{s}</span>
@@ -567,7 +567,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                 <ComplexityCard label="Best Case" value={algo.timeBest} color="#A3E635" />
                 <ComplexityCard label="Average Case" value={algo.timeAvg} color="#22D3EE" />
                 <ComplexityCard label="Worst Case" value={algo.timeWorst} color="#FB7185" />
-                <ComplexityCard label="Aux. Space" value={algo.space} color="#7C5CFF" />
+                <ComplexityCard label="Aux. Space" value={algo.space} color="#E07A2F" />
               </div>
               <GlassCard className="rounded-[20px] p-5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -601,7 +601,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
               <div className="space-y-2.5 text-xs">
                 <GrowthBar label="O(log n)" ops={Math.round(Math.log2(sampleN))} maxOps={sampleN * sampleN} color="#A3E635" />
                 <GrowthBar label="O(n)" ops={sampleN} maxOps={sampleN * sampleN} color="#22D3EE" />
-                <GrowthBar label="O(n log n)" ops={Math.round(sampleN * Math.log2(sampleN))} maxOps={sampleN * sampleN} color="#7C5CFF" />
+                <GrowthBar label="O(n log n)" ops={Math.round(sampleN * Math.log2(sampleN))} maxOps={sampleN * sampleN} color="#E07A2F" />
                 <GrowthBar label="O(n²)" ops={sampleN * sampleN} maxOps={sampleN * sampleN} color="#FB7185" />
               </div>
             </GlassCard>
