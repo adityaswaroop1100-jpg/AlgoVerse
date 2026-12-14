@@ -32,6 +32,7 @@ import { PATTERN_CHEAT_SHEET } from "@/data/patterns";
 import { COMPLEXITY_TABLE_ROWS, DECISION_FLOWCHART } from "@/data/revise";
 import { SCENARIO_BY_ID } from "@/data/scenarios";
 import { ZONE_MAP, type ZoneId } from "@/lib/zones";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/layout/AppShell";
 import { FilterChips, type ChipOption } from "@/components/shared/FilterChips";
 import { Tabs, type TabItem } from "@/components/shared/Tabs";
@@ -39,25 +40,16 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 
-type ReviseTab =
-  | "patterns"
-  | "flowchart"
-  | "input-size"
-  | "cheatsheets"
-  | "table"
-  | "how-to-solve"
-  | "how-to-teach";
+type ReviseTab = "patterns" | "flowchart" | "complexity" | "guides";
+type GuideSubTab = "cheatsheets" | "how-to-solve" | "how-to-teach";
 
 type TableSort = "rank" | "name" | "family";
 
 const REVISE_TABS: TabItem<ReviseTab>[] = [
   { id: "patterns", label: "Pattern Cheat Sheet", badge: "25" },
   { id: "flowchart", label: "Which Algorithm?" },
-  { id: "input-size", label: "Complexity by Input Size" },
-  { id: "cheatsheets", label: "Algo Cheat Sheets" },
-  { id: "table", label: "Big-O Table" },
-  { id: "how-to-solve", label: "How to Solve" },
-  { id: "how-to-teach", label: "How to Teach" },
+  { id: "complexity", label: "Complexity & Big-O" },
+  { id: "guides", label: "Cheat Sheets & Guides" },
 ];
 
 const SHEET_FAMILIES: ChipOption<"all" | ZoneId>[] = [
@@ -74,6 +66,7 @@ const SHEET_FAMILIES: ChipOption<"all" | ZoneId>[] = [
 
 export function ReviseHub() {
   const [tab, setTab] = React.useState<ReviseTab>("patterns");
+  const [guideTab, setGuideTab] = React.useState<GuideSubTab>("cheatsheets");
   const [patternQuery, setPatternQuery] = React.useState("");
   const [sheetFamily, setSheetFamily] = React.useState<"all" | ZoneId>("all");
 
@@ -327,8 +320,8 @@ export function ReviseHub() {
         </GlassCard>
       )}
 
-      {/* 3. COMPLEXITY BY INPUT SIZE (Handbook Section 5) */}
-      {tab === "input-size" && (
+      {/* 3. COMPLEXITY BY INPUT SIZE + SORTABLE BIG-O TABLE */}
+      {tab === "complexity" && (
         <div className="flex flex-col gap-6">
           <GlassCard className="overflow-hidden rounded-2xl">
             <div className="border-b border-[var(--border-subtle)] px-5 py-4">
@@ -404,8 +397,34 @@ export function ReviseHub() {
         </div>
       )}
 
-      {/* 4. ALGORITHM CHEAT SHEETS */}
-      {tab === "cheatsheets" && (
+      {/* 4. CHEAT SHEETS & GUIDES */}
+      {tab === "guides" && (
+        <div className="mb-6 flex flex-wrap gap-2 print:hidden">
+          {(
+            [
+              { id: "cheatsheets", label: "Algo Cheat Sheets" },
+              { id: "how-to-solve", label: "How to Solve Any Problem" },
+              { id: "how-to-teach", label: "How to Teach a Scenario" },
+            ] as const
+          ).map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => setGuideTab(g.id)}
+              className={cn(
+                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
+                guideTab === g.id
+                  ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              )}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === "guides" && guideTab === "cheatsheets" && (
         <div className="flex flex-col gap-5">
           <FilterChips
             label="Filter cheat sheets"
@@ -467,7 +486,8 @@ export function ReviseHub() {
       )}
 
       {/* 5. SORTABLE BIG-O COMPLEXITY TABLE */}
-      {tab === "table" && (
+      {tab === "complexity" && (
+        <div className="mt-6">
         <GlassCard className="overflow-hidden rounded-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -543,10 +563,11 @@ export function ReviseHub() {
             </table>
           </div>
         </GlassCard>
+        </div>
       )}
 
       {/* 6. HOW TO SOLVE ANY PROBLEM (Handbook Section 2) */}
-      {tab === "how-to-solve" && (
+      {tab === "guides" && guideTab === "how-to-solve" && (
         <div className="flex flex-col gap-6">
           <GlassCard className="overflow-hidden rounded-2xl">
             <div className="border-b border-[var(--border-subtle)] px-5 py-4">
@@ -628,7 +649,7 @@ export function ReviseHub() {
       )}
 
       {/* 7. HOW TO TEACH A SCENARIO (Handbook Section 3) */}
-      {tab === "how-to-teach" && (
+      {tab === "guides" && guideTab === "how-to-teach" && (
         <div className="flex flex-col gap-6">
           <GlassCard className="overflow-hidden rounded-2xl">
             <div className="border-b border-[var(--border-subtle)] px-5 py-4">

@@ -142,48 +142,9 @@ export function AlgorithmsDirectory() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Algorithms" }]}
       />
 
-      {/* Must-Know 40 Banner */}
-      <GlassCard
-        elevated
-        glow="primary"
-        className="mb-8 flex flex-col items-start justify-between gap-4 rounded-[24px] p-5 sm:flex-row sm:items-center sm:p-6"
-      >
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/14 text-[var(--accent-primary)]">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
-                The Must-Know Core List
-              </h2>
-              <Badge tone="violet">{mustKnowCount} High-Yield Topics</Badge>
-            </div>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Short on time before exams or placements? Focus on Tier 1 algorithms
-              that appear in 90% of tests.
-            </p>
-          </div>
-        </div>
-
-        <Button
-          variant={tier === "must-know" ? "secondary" : "primary"}
-          size="md"
-          onClick={() =>
-            setTier((prev) => (prev === "must-know" ? "all" : "must-know"))
-          }
-          className="shrink-0"
-        >
-          <span>
-            {tier === "must-know" ? "Showing Must-Know" : "Filter Must-Know"}
-          </span>
-          <ArrowRight className="h-4 w-4" />
-        </Button>
-      </GlassCard>
-
-      {/* Search + Sort + Filters */}
-      <div className="mb-8 flex flex-col gap-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      {/* Compact Search + Sort + Must-Know Toggle */}
+      <div className="mb-6 flex flex-col gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
@@ -192,7 +153,7 @@ export function AlgorithmsDirectory() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search algorithms (e.g. Dijkstra, Merge Sort, Knapsack)..."
               aria-label="Search algorithms"
-              className="h-11 w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)]"
+              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
             {query && (
               <button
@@ -206,18 +167,30 @@ export function AlgorithmsDirectory() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
-            <label
-              htmlFor="algo-sort"
-              className="text-xs font-medium text-[var(--text-muted)] whitespace-nowrap"
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setTier((prev) => (prev === "must-know" ? "all" : "must-know"))
+              }
+              aria-pressed={tier === "must-know"}
+              className={cn(
+                "inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+                tier === "must-know"
+                  ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              )}
             >
-              Sort by
-            </label>
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Must-Know ({mustKnowCount})</span>
+            </button>
+
             <select
               id="algo-sort"
+              aria-label="Sort algorithms"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-11 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium text-[var(--text-primary)] cursor-pointer"
+              className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
             >
               <option value="exam">Most asked in exams</option>
               <option value="difficulty">Difficulty (Easy → Hard)</option>
@@ -226,22 +199,15 @@ export function AlgorithmsDirectory() {
           </div>
         </div>
 
-        <FilterChips
-          label="Filter by algorithm family"
-          options={familyOptions}
-          value={family}
-          onChange={setFamily}
-        />
-
         <div className="flex flex-wrap items-center justify-between gap-3">
           <FilterChips
-            label="Filter by study tier"
-            options={TIER_OPTIONS}
-            value={tier}
-            onChange={setTier}
+            label="Filter by algorithm family"
+            options={familyOptions}
+            value={family}
+            onChange={setFamily}
           />
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            Showing {filtered.length} of {ALGORITHMS.length}
+            {filtered.length} / {ALGORITHMS.length}
           </span>
         </div>
       </div>
@@ -283,55 +249,47 @@ export function AlgorithmsDirectory() {
                   className="h-full"
                 >
                   <GlassCard className="flex h-full flex-col justify-between gap-4 rounded-[22px] p-5 transition-all group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--glow-primary)]">
-                    {/* Top row */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border"
-                        style={{
-                          backgroundColor: zone.accentSoft,
-                          borderColor: `${zone.accent}44`,
-                          color: zone.accent,
-                        }}
-                      >
-                        <Icon className="h-5 w-5" />
+                    {/* Top row: Family + Single Done Toggle */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
+                          style={{
+                            backgroundColor: zone.accentSoft,
+                            borderColor: `${zone.accent}44`,
+                            color: zone.accent,
+                          }}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          {zone.name.split(" ")[0]}
+                        </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-end gap-1.5">
-                        {algo.status === "ready" ? (
-                          <Badge tone="lime">
-                            <PlayCircle className="h-3 w-3" />
-                            Interactive
-                          </Badge>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleAlgorithmDone(algo.slug, algo.name);
+                        }}
+                        aria-pressed={status === "mastered"}
+                        title={status === "mastered" ? "Mark as not done" : "Mark as done"}
+                        className={cn(
+                          "inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer",
+                          status === "mastered"
+                            ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                        )}
+                      >
+                        {status === "mastered" ? (
+                          <CheckCircle2 className="h-3 w-3" />
                         ) : (
-                          <Badge tone="neutral">Guide Ready</Badge>
+                          <Check className="h-3 w-3" />
                         )}
-                        {status === "in_progress" && (
-                          <Badge tone="cyan">In progress</Badge>
-                        )}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            toggleAlgorithmDone(algo.slug, algo.name);
-                          }}
-                          aria-pressed={status === "mastered"}
-                          title={status === "mastered" ? "Mark as not done" : "Mark as done"}
-                          className={cn(
-                            "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer",
-                            status === "mastered"
-                              ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
-                              : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
-                          )}
-                        >
-                          {status === "mastered" ? (
-                            <CheckCircle2 className="h-3 w-3" />
-                          ) : (
-                            <Check className="h-3 w-3" />
-                          )}
-                          <span>{status === "mastered" ? "Completed" : "Mark Done"}</span>
-                        </button>
-                      </div>
+                        <span>{status === "mastered" ? "Done" : "Mark Done"}</span>
+                      </button>
                     </div>
 
                     {/* Title & Tagline */}
@@ -345,38 +303,17 @@ export function AlgorithmsDirectory() {
                     </div>
 
                     {/* Metadata row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-lg bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                          {algo.timeAvg}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
-                          <span
-                            className="h-2 w-2 rounded-full"
-                            style={{ backgroundColor: DIFF_DOT[algo.difficulty] }}
-                          />
-                          {algo.difficulty}
-                        </span>
-                      </div>
-
-                      {/* Exam frequency flames */}
-                      <div
-                        className="flex items-center gap-0.5"
-                        title={`Exam frequency: ${algo.examFrequency}/5`}
-                        aria-label={`Exam frequency ${algo.examFrequency} out of 5`}
-                      >
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Flame
-                            key={i}
-                            className={cn(
-                              "h-3.5 w-3.5",
-                              i < algo.examFrequency
-                                ? "fill-[#FBBF24] text-[#FBBF24]"
-                                : "text-[var(--border-strong)]"
-                            )}
-                          />
-                        ))}
-                      </div>
+                    <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                      <span className="rounded-lg bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                        {algo.timeAvg}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: DIFF_DOT[algo.difficulty] }}
+                        />
+                        {algo.difficulty}
+                      </span>
                     </div>
                   </GlassCard>
                 </motion.div>

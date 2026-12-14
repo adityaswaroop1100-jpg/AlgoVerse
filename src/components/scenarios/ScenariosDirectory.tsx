@@ -147,18 +147,18 @@ export function ScenariosDirectory() {
         }
       />
 
-      {/* Search + Sort + Secondary Filters */}
-      <div className="mb-8 flex flex-col gap-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+      {/* Clean Single-Toolbar Filter Bar */}
+      <div className="mb-7 flex flex-col gap-3">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 120 scenarios by title, clue word, technique, or company..."
+              placeholder={`Search ${SCENARIOS.length} scenarios by title, clue, or technique...`}
               aria-label="Search scenarios"
-              className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
             {query && (
               <button
@@ -174,10 +174,26 @@ export function ScenariosDirectory() {
 
           <div className="flex flex-wrap items-center gap-2">
             <select
+              aria-label="Filter by topic group"
+              value={groupFilter}
+              onChange={(e) =>
+                setGroupFilter(e.target.value as "all" | ScenarioGroupId)
+              }
+              className="h-10 max-w-[200px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
+            >
+              <option value="all">All Topics ({SCENARIOS.length})</option>
+              {SCENARIO_GROUPS.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+
+            <select
               aria-label="Filter by technique"
               value={techniqueFilter}
               onChange={(e) => setTechniqueFilter(e.target.value)}
-              className="h-11 max-w-[210px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
+              className="h-10 max-w-[185px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
             >
               <option value="all">All Techniques</option>
               {allTechniques.map((t) => (
@@ -191,9 +207,9 @@ export function ScenariosDirectory() {
               aria-label="Sort scenarios"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortMode)}
-              className="h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
+              className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
             >
-              <option value="handbook">Handbook order (#1–120)</option>
+              <option value="handbook">Order (#1–{SCENARIOS.length})</option>
               <option value="level">Level (Easy → Hard)</option>
               <option value="az">Alphabetical (A–Z)</option>
             </select>
@@ -204,25 +220,17 @@ export function ScenariosDirectory() {
               aria-pressed={onlyCompanyTagged}
               title="Commonly reported in public compilations, not guaranteed."
               className={cn(
-                "inline-flex h-11 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors cursor-pointer",
+                "inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
                 onlyCompanyTagged
                   ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
-                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               )}
             >
               <Building2 className="h-3.5 w-3.5" />
-              <span>Has company tags</span>
+              <span>Company Tagged</span>
             </button>
           </div>
         </div>
-
-        {/* 11 Group Filter Chips */}
-        <FilterChips
-          label="Filter by topic group"
-          options={groupChips}
-          value={groupFilter}
-          onChange={setGroupFilter}
-        />
 
         {/* Level Chips + Count */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -233,7 +241,7 @@ export function ScenariosDirectory() {
             onChange={setLevelFilter}
           />
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            Showing {filtered.length} of {SCENARIOS.length} scenarios
+            {filtered.length} / {SCENARIOS.length} scenarios
           </span>
         </div>
       </div>

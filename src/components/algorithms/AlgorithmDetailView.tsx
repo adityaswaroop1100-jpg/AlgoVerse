@@ -486,10 +486,10 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
       <section ref={tabsRef} className="flex flex-col gap-5">
         <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
 
-        {/* TAB 1: Intuition (First-Timer Guide + YouTube Lecture + Mental Model + Analogy) */}
+        {/* TAB 1: Intuition (Clean First-Timer Guide + Video Lecture + 3 Core Steps) */}
         {activeTab === "intuition" && (
           <div className="flex flex-col gap-5">
-            {firstTimer && (
+            {firstTimer ? (
               <div className="grid gap-5 lg:grid-cols-3">
                 <GlassCard className="rounded-[22px] p-6 lg:col-span-2">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -513,13 +513,13 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                   </p>
 
                   <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                       Step-by-Step on Tiny Numbers
                     </span>
                     <ol className="mt-2 space-y-1.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
                       {firstTimer.tinyDryRun.map((line, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-[#22D3EE]">{i + 1}.</span>
+                          <span className="text-[var(--accent-cyan)]">{i + 1}.</span>
                           <span>{line}</span>
                         </li>
                       ))}
@@ -528,7 +528,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-[#22D3EE]/25 bg-[#22D3EE]/6 p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[#22D3EE]">
+                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                         Why Not Brute Force?
                       </span>
                       {firstTimer.whyNotBruteForce}
@@ -542,127 +542,120 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                   </div>
                 </GlassCard>
 
-                <GlassCard className="flex flex-col justify-between rounded-[22px] p-6">
-                  <div>
-                    <div className="mb-3 flex items-center gap-2 text-[#FB7185]">
-                      <Video className="h-5 w-5" />
-                      <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
-                        Video Lecture
-                      </h3>
-                    </div>
-                    <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
-                      {firstTimer.lecture.title}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">
-                      Channel: {firstTimer.lecture.channel}
-                    </p>
-
-                    {firstTimer.lecture.youtubeId && showVideoEmbed && (
-                      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black">
-                        <div className="aspect-video w-full">
-                          <iframe
-                            className="h-full w-full"
-                            src={`https://www.youtube-nocookie.com/embed/${firstTimer.lecture.youtubeId}`}
-                            title={firstTimer.lecture.title}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        </div>
+                <div className="flex flex-col gap-5">
+                  <GlassCard className="flex flex-col justify-between rounded-[22px] p-6">
+                    <div>
+                      <div className="mb-3 flex items-center gap-2 text-[#FB7185]">
+                        <Video className="h-5 w-5" />
+                        <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                          Video Lecture
+                        </h3>
                       </div>
-                    )}
-                  </div>
+                      <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                        {firstTimer.lecture.title}
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">
+                        Channel: {firstTimer.lecture.channel}
+                      </p>
 
-                  <div className="mt-4 flex flex-col gap-2">
-                    {firstTimer.lecture.youtubeId && (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => setShowVideoEmbed((v) => !v)}
-                        className="w-full justify-center"
-                      >
-                        <PlayCircle className="h-4 w-4" />
-                        {showVideoEmbed ? "Hide Video Player" : "Watch Lecture Here"}
-                      </Button>
-                    )}
-                    <a
-                      href={firstTimer.lecture.watchUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      {firstTimer.lecture.youtubeId
-                        ? "Open Video on YouTube"
-                        : "Find Top Lectures on YouTube"}
-                    </a>
-                    {firstTimer.lecture.playlistUrl && (
+                      {firstTimer.lecture.youtubeId && showVideoEmbed && (
+                        <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black">
+                          <div className="aspect-video w-full">
+                            <iframe
+                              className="h-full w-full"
+                              src={`https://www.youtube-nocookie.com/embed/${firstTimer.lecture.youtubeId}`}
+                              title={firstTimer.lecture.title}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-4 flex flex-col gap-2">
+                      {firstTimer.lecture.youtubeId && (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={() => setShowVideoEmbed((v) => !v)}
+                          className="w-full justify-center"
+                        >
+                          <PlayCircle className="h-4 w-4" />
+                          {showVideoEmbed ? "Hide Video Player" : "Watch Lecture Here"}
+                        </Button>
+                      )}
                       <a
-                        href={firstTimer.lecture.playlistUrl}
+                        href={firstTimer.lecture.watchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)]/70 px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
                       >
-                        <ExternalLink className="h-3 w-3" />
-                        {firstTimer.lecture.playlistTitle ?? "Full Playlist"}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        {firstTimer.lecture.youtubeId
+                          ? "Open Video on YouTube"
+                          : "Find Top Lectures on YouTube"}
                       </a>
-                    )}
+                      {firstTimer.lecture.playlistUrl && (
+                        <a
+                          href={firstTimer.lecture.playlistUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)]/70 px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          {firstTimer.lecture.playlistTitle ?? "Full Playlist"}
+                        </a>
+                      )}
+                    </div>
+                  </GlassCard>
+
+                  <GlassCard className="rounded-[22px] p-6">
+                    <div className="mb-3 flex items-center gap-2 text-[var(--accent-cyan)]">
+                      <Lightbulb className="h-4 w-4" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        Core Idea in 3 Steps
+                      </span>
+                    </div>
+                    <ol className="space-y-2 text-xs text-[var(--text-primary)] sm:text-sm">
+                      {algo.coreSteps.map((s, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/14 font-mono text-[11px] font-bold text-[var(--accent-cyan)]">
+                            {idx + 1}
+                          </span>
+                          <span className="leading-snug">{s}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </GlassCard>
+                </div>
+              </div>
+            ) : (
+              <div className="grid gap-5 md:grid-cols-2">
+                <GlassCard className="rounded-[22px] p-6">
+                  <div className="mb-3 flex items-center gap-2 text-[#22D3EE]">
+                    <Lightbulb className="h-5 w-5" />
+                    <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                      60-Second Mental Model
+                    </h3>
                   </div>
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    {algo.intuition}
+                  </p>
+                </GlassCard>
+                <GlassCard className="rounded-[22px] p-6">
+                  <div className="mb-3 flex items-center gap-2 text-[#FBBF24]">
+                    <Sparkles className="h-5 w-5" />
+                    <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                      Real-World Analogy
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    {algo.analogy}
+                  </p>
                 </GlassCard>
               </div>
             )}
-
-            <div className="grid gap-5 md:grid-cols-2">
-              <GlassCard className="rounded-[22px] p-6">
-              <div className="mb-3 flex items-center gap-2 text-[#22D3EE]">
-                <Lightbulb className="h-5 w-5" />
-                <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
-                  60-Second Mental Model
-                </h3>
-              </div>
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {algo.intuition}
-              </p>
-
-              <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  Core Idea in 3 Steps
-                </span>
-                <ol className="mt-2.5 space-y-2 text-sm text-[var(--text-primary)]">
-                  {algo.coreSteps.map((s, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/14 font-mono text-[11px] font-bold text-[var(--accent-cyan)]">
-                        {idx + 1}
-                      </span>
-                      <span className="leading-snug">{s}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </GlassCard>
-
-            <div className="flex flex-col gap-5">
-              <GlassCard className="rounded-[22px] p-6">
-                <div className="mb-3 flex items-center gap-2 text-[#FBBF24]">
-                  <Sparkles className="h-5 w-5" />
-                  <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
-                    Real-World Analogy
-                  </h3>
-                </div>
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                  {algo.analogy}
-                </p>
-              </GlassCard>
-
-              <GlassCard className="rounded-[22px] p-6">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A3E635]">
-                  Mini Worked Example
-                </span>
-                <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
-                  {algo.workedExample}
-                </p>
-              </GlassCard>
-            </div>
-            </div>
           </div>
         )}
 
