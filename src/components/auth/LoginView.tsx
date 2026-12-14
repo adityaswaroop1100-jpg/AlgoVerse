@@ -160,7 +160,7 @@ export function LoginView() {
         router.push("/");
       }
     } else {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
@@ -170,6 +170,10 @@ export function LoginView() {
       setBusy(false);
       if (error) {
         setErrorMsg(error.message);
+      } else if (data.session) {
+        setAuthMode("authenticated");
+        setHasCompletedEntry(true);
+        router.replace("/");
       } else {
         setInfoMsg("Account created! Check your email to confirm and sign in.");
       }

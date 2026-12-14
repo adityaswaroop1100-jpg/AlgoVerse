@@ -386,6 +386,9 @@ export const useAppStore = create<AppState>()(
           level: 1,
           algorithmStatus: {},
           recentActivity: [],
+          hasCompletedEntry: false,
+          authMode: "guest",
+          activeUserId: null,
         }),
     }),
     {

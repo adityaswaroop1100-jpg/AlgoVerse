@@ -65,7 +65,7 @@ export function CloudSyncCard() {
       email: email.trim(),
       options: {
         emailRedirectTo:
-          typeof window !== "undefined" ? `${window.location.origin}/profile` : undefined,
+          typeof window !== "undefined" ? `${window.location.origin}/` : undefined,
       },
     });
     setBusy(false);
