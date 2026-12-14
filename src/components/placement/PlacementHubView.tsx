@@ -230,10 +230,10 @@ export function PlacementHubView() {
               </Badge>
             </div>
 
-            <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               {activeCompany.name} Placement Blueprint
             </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2.5 max-w-3xl text-[15px] leading-[1.68] text-[var(--text-secondary)]">
               {activeCompany.overview}
             </p>
           </div>
@@ -304,16 +304,16 @@ export function PlacementHubView() {
                   <span className="absolute -left-[29px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-[var(--accent-cyan)]/40 bg-[var(--bg-surface)] font-mono text-[10px] font-bold text-[var(--accent-cyan)]">
                     {i + 1}
                   </span>
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4 sm:p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-heading text-sm font-bold text-[var(--text-primary)]">
+                      <span className="font-heading text-[15px] font-bold text-[var(--text-primary)] sm:text-base">
                         {r.round}
                       </span>
                       <span className="font-mono text-xs font-semibold text-[var(--accent-cyan)]">
                         {r.format}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-2 text-sm leading-[1.65] text-[var(--text-secondary)]">
                       {r.focus}
                     </p>
                   </div>
@@ -329,7 +329,7 @@ export function PlacementHubView() {
                 Insider Prep Tips
               </h3>
             </div>
-            <ul className="space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <ul className="space-y-3.5 text-[14.5px] leading-[1.65] text-[var(--text-secondary)]">
               {activeCompany.insiderTips.map((tip, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-rose)]" />
@@ -355,15 +355,15 @@ export function PlacementHubView() {
               {activeCompany.topTopics.map((t) => (
                 <div
                   key={t.topic}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[var(--text-primary)]">
+                    <span className="font-heading text-[15px] font-bold text-[var(--text-primary)]">
                       {t.topic}
                     </span>
                     <Badge
                       className={cn(
-                        "text-[10px]",
+                        "text-[11px]",
                         t.frequency === "Very High"
                           ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/12 text-[var(--accent-lime)]"
                           : t.frequency === "High"
@@ -374,7 +374,7 @@ export function PlacementHubView() {
                       {t.frequency}
                     </Badge>
                   </div>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-2 text-sm leading-[1.65] text-[var(--text-secondary)]">
                     {t.whyAsked}
                   </p>
                 </div>
@@ -393,17 +393,17 @@ export function PlacementHubView() {
               {activeCompany.signaturePatterns.map((p) => (
                 <div
                   key={p.problemTheme}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4"
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/75 p-4 sm:p-5"
                 >
                   <div>
-                    <p className="text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                    <p className="font-heading text-[15px] font-bold leading-snug text-[var(--text-primary)]">
                       {p.problemTheme}
                     </p>
-                    <p className="mt-1.5 font-mono text-xs font-semibold text-[var(--accent-cyan)]">
+                    <p className="mt-2 font-mono text-xs font-semibold text-[var(--accent-cyan)]">
                       → {p.pattern}
                     </p>
                   </div>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-3 text-sm leading-[1.62] text-[var(--text-secondary)]">
                     {p.note}
                   </p>
                 </div>

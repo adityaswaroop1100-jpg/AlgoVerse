@@ -299,10 +299,10 @@ export function AlgorithmsDirectory() {
 
                     {/* Title & Tagline */}
                     <div>
-                      <h3 className="font-heading text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
+                      <h3 className="font-heading text-[17px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors sm:text-lg">
                         {algo.name}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
                         {algo.tagline}
                       </p>
                     </div>

@@ -504,37 +504,39 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                     </Badge>
                   </div>
 
-                  <p className="text-base font-medium leading-relaxed text-[var(--text-primary)]">
+                  <p className="text-[16px] font-medium leading-[1.68] text-[var(--text-primary)] sm:text-[17px]">
                     {firstTimer.plainEnglish}
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Picture it: </strong>
+                  <p className="mt-3 text-[15px] leading-[1.68] text-[var(--text-secondary)]">
+                    <strong className="font-semibold text-[var(--text-primary)]">
+                      Picture it:{" "}
+                    </strong>
                     {firstTimer.mentalPicture}
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-4">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+                  <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-4 sm:p-5">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                       Step-by-Step on Tiny Numbers
                     </span>
-                    <ol className="mt-2 space-y-1.5 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                    <ol className="mt-2.5 space-y-2 font-mono text-[13px] leading-[1.72] text-[var(--text-primary)] sm:text-[13.5px]">
                       {firstTimer.tinyDryRun.map((line, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-[var(--accent-cyan)]">{i + 1}.</span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className="font-bold text-[var(--accent-cyan)]">{i + 1}.</span>
                           <span>{line}</span>
                         </li>
                       ))}
                     </ol>
                   </div>
 
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#22D3EE]/25 bg-[#22D3EE]/6 p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+                  <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+                    <div className="rounded-xl border border-[#22D3EE]/25 bg-[#22D3EE]/8 p-4 text-[13.5px] leading-[1.62] text-[var(--text-secondary)]">
+                      <span className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                         Why Not Brute Force?
                       </span>
                       {firstTimer.whyNotBruteForce}
                     </div>
-                    <div className="rounded-xl border border-[#FB7185]/25 bg-[#FB7185]/6 p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                      <span className="mb-1 block font-semibold uppercase tracking-wider text-[#FB7185]">
+                    <div className="rounded-xl border border-[#FB7185]/25 bg-[#FB7185]/8 p-4 text-[13.5px] leading-[1.62] text-[var(--text-secondary)]">
+                      <span className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FB7185]">
                         #1 Beginner Mistake
                       </span>
                       {firstTimer.beginnerMistake}

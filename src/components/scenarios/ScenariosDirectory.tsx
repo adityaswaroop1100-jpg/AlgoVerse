@@ -394,23 +394,20 @@ function ScenarioCard({
             </div>
           </div>
 
-          <h3 className="font-heading text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+          <h3 className="font-heading text-[17px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
             {scenario.title}
           </h3>
 
-          <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <p className="line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
             {scenario.story}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span
-              className="rounded-md border px-2 py-0.5 text-[11px] font-semibold"
-              style={{
-                backgroundColor: group.accentSoft,
-                borderColor: `${group.accent}35`,
-                color: group.accent,
-              }}
-            >
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--text-primary)]">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: group.accent }}
+              />
               {scenario.technique}
             </span>
             <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
