@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/brand/algoverse-banner.svg" alt="AlgoVerse Banner" width="840" />
+<img src="./public/brand/algoverse-logo.jpg" alt="AlgoVerse Heritage Bookplate Logo — Think · Visualize · Solve" width="320" />
 
 <br />
 
@@ -10,9 +10,10 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20Sync-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
-**An interactive, open-access platform where students visualize 45+ exam & placement algorithms step by step and master *which* algorithm fits *which* scenario across 120 real-world problems.**
+**Think · Visualize · Solve.**  
+An interactive, mobile-ready platform where students visualize **53 exam & placement algorithms** step by step, master **132 real-world scenarios**, and prepare with company-verified blueprints for **10 top recruiters**.
 
-[Explore Live App](https://algoverse-theta.vercel.app) · [Algorithm Library](https://algoverse-theta.vercel.app/algorithms) · [120 Scenario Trainer](https://algoverse-theta.vercel.app/scenarios) · [Practice & Mock Tests](https://algoverse-theta.vercel.app/practice)
+[Explore Live App](https://algoverse-theta.vercel.app) · [53 Algorithms](https://algoverse-theta.vercel.app/algorithms) · [132 Scenarios](https://algoverse-theta.vercel.app/scenarios) · [Placement Hub](https://algoverse-theta.vercel.app/placement) · [Progress Report](https://algoverse-theta.vercel.app/report)
 
 </div>
 
@@ -26,11 +27,13 @@
 
 ## Why AlgoVerse?
 
-Most prep platforms force you into rigid courses or dry walls of textbook code. **AlgoVerse** is built like an interactive studio:
+Most prep platforms force you into rigid courses or dry walls of textbook code. **AlgoVerse** is built like an interactive visual studio:
 
-- **See it in motion** — Every algorithm runs on a deterministic **TypeScript Generator Engine** (`yield { data, highlights, pointers, codeLine, note }`) consumed by a single shared `<StepPlayer />` with play/pause, step forward/back, timeline scrubbing, `0.25x–4x` speed control, and synchronized `Python / C++ / Java` line highlighting.
-- **Learn to choose, not guess** — The **120-Scenario Trainer** teaches clue-spotting (`Read → Decode Clues → Shortlist & Eliminate → Solve & Code → Twist Round`) so you immediately recognize why a single changed constraint flips Dijkstra into Bellman-Ford or Sliding Window into Prefix Sum.
-- **Zero gatekeeping** — Jump straight in as a **Guest** (saved locally in `localStorage`) or sign in with **Google / Email** via Supabase to sync your XP, solved scenarios, mastered algorithms, quiz history, and study plans across devices.
+- **See it in motion** — Every algorithm runs on a deterministic **TypeScript Generator Engine** (`yield { data, highlights, pointers, codeLine, note }`) consumed by a shared `<StepPlayer />` with play/pause, step forward/back, timeline scrubbing, `0.25x–4x` speed control, and synchronized `Python / C++ / Java` line highlighting.
+- **Built for first-time learners** — Every one of the **53 algorithms** includes a zero-jargon **First-Timer Guide** (*Plain-English summary, Mental Picture, Step-by-Step on Tiny Numbers, Why Not Brute Force?, #1 Beginner Mistake*) and **verified YouTube lectures** from top educators (Abdul Bari, Striver / take U forward, NeetCode, Michael Sambol, GeeksforGeeks).
+- **Learn to choose, not guess** — The **132-Scenario Trainer** teaches clue-spotting (`Read → Decode Clues → Shortlist & Eliminate → Solve & Code → Twist Round`) so you immediately recognize why a single changed constraint flips Dijkstra into Bellman-Ford or Sliding Window into Prefix Sum.
+- **Company Placement Intelligence** — Dedicated `/placement` blueprints with verified OA/interview rounds, most asked DSA topics, signature patterns, and live readiness tracking for **Google, Microsoft, Amazon, Atlassian, Adobe, LinkedIn, Goldman Sachs, Oracle, TCS (NQT Ninja/Digital/Prime), and Infosys (HackWithInfy SP/DSE)**.
+- **Zero gatekeeping** — Jump straight in as a **Guest** (saved locally in `localStorage`) or sign in with **Google / Email** via Supabase to sync your XP, streaks, mastered algorithms, solved scenarios, and quiz history across devices.
 
 ---
 
@@ -38,12 +41,13 @@ Most prep platforms force you into rigid courses or dry walls of textbook code. 
 
 | Module | What's Inside |
 |---|---|
-| **45+ Algorithm Visualizers** (`/algorithms`) | Sorting, Searching, Graphs, Trees, Dynamic Programming, Greedy, Backtracking, and Hashing/Strings — each with **7 tabs**: *Intuition, Code, Complexity, When to Use, Exam Corner, Placement Corner, Play Quiz*. |
-| **120 Placement Scenarios** (`/scenarios`) | Filterable by 11 topic groups, difficulty (`Easy / Medium / Hard`), and pattern clues, featuring an **Interactive Clue Decoder** (inline story highlights + why-it-matters cards), **8-part Teach Mode**, and **Twist Rounds**. |
+| **53 Algorithm Visualizers** (`/algorithms`) | Sorting, Searching, Graphs, Trees, Dynamic Programming, Greedy, Backtracking, Hashing/Strings, and Placement Patterns — each with **7 tabs**: *Theory & Intuition (First-Timer Guide + Video Lecture), Code, Complexity, When to Use, Exam Corner, Placement Corner, Play Quiz*. |
+| **132 Placement Scenarios** (`/scenarios`) | Filterable by 11 topic groups and difficulty (`Easy / Medium / Hard`), featuring an **Interactive Clue Decoder**, **8-part Teach Mode**, and **Twist Rounds**. |
+| **Company Placement Hub** (`/placement`) | Researched interview round timelines, high-frequency DSA topics, signature patterns, and direct algorithm & scenario roadmaps for **10 top recruiters**. |
+| **Progress Report** (`/report`) | Per-user analytics featuring a **3D Isometric Zone Skyline**, **Zone Mastery Radar**, **132-Scenario Completion Mosaic**, and one-click **Mark Done** tracking. |
 | **Practice & Arcade** (`/practice`, `/arcade`) | **Exam Mode** (dry-run & theory), **Placement Mode** (timed MCQs), **Scenario & Twist Quizzes**, **Match-the-Complexity**, and **Spot-the-Bug**. |
 | **Revision Hub** (`/revise`) | Searchable **Pattern Cheat Sheet**, **Complexity by Input Size** guide, *How to Solve Any Problem* handbook, and an interactive **"Which Algorithm?" Decision Flowchart**. |
-| **Supabase Auth & Cloud Sync** (`/login`, `/profile`) | Optional **Google OAuth**, **Email/Password**, **Magic Link**, and **Guest Mode** with Row-Level Security (RLS), per-user login history, and debounced cloud sync (`algoverse_profiles`, `algoverse_progress_snapshots`, `algoverse_login_events`, `algoverse_quiz_attempts`). |
-| **Adaptive Alpine Theme** | Photorealistic **Twilight Alpenglow** (Dark) and **Sunlit Alpine** (Light) hero backdrops paired with `Space Grotesk`, `Plus Jakarta Sans`, `Instrument Serif`, and `JetBrains Mono`. |
+| **Mobile-Ready & Adaptive Theme** | Responsive 5-tab mobile bottom navigation, zero horizontal overflow at `390px`, and **Twilight Alpenglow** (Dark) / **Sunlit Alpine** (Light) themes. |
 
 ---
 
@@ -51,14 +55,16 @@ Most prep platforms force you into rigid courses or dry walls of textbook code. 
 
 ```text
 src/
-├── app/                   # Next.js App Router pages (/, /login, /algorithms, /scenarios, /practice, /arcade, /revise, /profile, /settings)
+├── app/                   # Next.js App Router pages (/, /login, /algorithms, /scenarios, /placement, /practice, /arcade, /revise, /report, /profile, /settings)
 ├── components/
 │   ├── auth/              # LoginView (Google OAuth, Email, Guest) & CloudAutoSync
 │   ├── home/              # HeroBackdrop, HeroSortPreview, HomeContent
-│   ├── layout/            # Nav, Footer, AppShell, GlobalSearchModal
+│   ├── layout/            # Nav (desktop pill dock + 5-tab mobile bar), Footer, AppShell, CommandPalette
+│   ├── placement/         # PlacementHubView (10-company blueprints & readiness tracking)
+│   ├── report/            # ProgressReportView & ReportCharts (3D skyline, radar, 132-mosaic)
 │   ├── scenarios/         # ScenariosDirectory & 5-step ScenarioPlayer
 │   └── visualizer/        # Shared StepPlayer + Array / Graph / DP visualizers
-├── data/                  # Content registries (45+ algorithms, 120 scenarios, clue insights, patterns, quizzes)
+├── data/                  # Content registries (53 algorithms, first-timer guides + verified lectures, 132 scenarios, 10 company placements)
 ├── engine/                # Deterministic TypeScript generator runners for every algorithm family
 ├── lib/supabase/          # Safe Supabase browser client & per-user sync helpers
 └── store/                 # Zustand persisted store with cloud hydration & account-switch isolation
