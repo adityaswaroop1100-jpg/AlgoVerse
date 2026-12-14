@@ -1,0 +1,910 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  Check,
+  CheckCircle2,
+  Copy,
+  Flame,
+  Lightbulb,
+  Shuffle,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
+import {
+  ALGORITHMS,
+  getAlgorithmBySlug,
+  type AlgorithmRecord,
+} from "@/data/algorithms";
+import { VISUALIZER_REGISTRY } from "@/engine/registry";
+import { generatePresetInput, parseCustomArrayInput } from "@/engine/runner";
+import type { InputPresetId, SnapshotData, StepSnapshot } from "@/engine/types";
+import { ZONE_MAP } from "@/lib/zones";
+import { useAppStore } from "@/store/useAppStore";
+import { cn } from "@/lib/utils";
+import { Breadcrumbs } from "@/components/layout/AppShell";
+import { Tabs, type TabItem } from "@/components/shared/Tabs";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { GlassCard } from "@/components/ui/GlassCard";
+import { StepPlayer } from "@/components/visualizer/StepPlayer";
+import { ArrayVisualizer } from "@/components/visualizer/ArrayVisualizer";
+import { GraphVisualizer } from "@/components/visualizer/GraphVisualizer";
+import { DPVisualizer } from "@/components/visualizer/DPVisualizer";
+
+type DetailTab =
+  | "intuition"
+  | "code"
+  | "complexity"
+  | "when"
+  | "exam"
+  | "placement"
+  | "play";
+
+const TABS: TabItem<DetailTab>[] = [
+  { id: "intuition", label: "Theory & Intuition" },
+  { id: "code", label: "Code" },
+  { id: "complexity", label: "Complexity" },
+  { id: "when", label: "When to Use" },
+  { id: "exam", label: "Exam Corner" },
+  { id: "placement", label: "Placement Corner" },
+  { id: "play", label: "Play", badge: "Quiz" },
+];
+
+const PRESETS: { id: InputPresetId; label: string }[] = [
+  { id: "random", label: "Random" },
+  { id: "reversed", label: "Reversed" },
+  { id: "nearlySorted", label: "Nearly Sorted" },
+  { id: "duplicates", label: "Duplicates" },
+];
+
+const INITIAL_ARRAY = [64, 28, 82, 19, 53, 37, 91, 44];
+
+export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
+  const zone = ZONE_MAP[algo.family];
+  const {
+    setLastVisited,
+    setAlgorithmStatus,
+    addXp,
+    bookmarks,
+    toggleBookmark,
+    preferredCodeLang,
+    setPreferredCodeLang,
+  } = useAppStore();
+
+  const [activeTab, setActiveTab] = React.useState<DetailTab>("intuition");
+  const codeLang = preferredCodeLang;
+  const setCodeLang = setPreferredCodeLang;
+  const [copied, setCopied] = React.useState(false);
+
+  const [arrayInput, setArrayInput] = React.useState<number[]>(INITIAL_ARRAY);
+  const [customText, setCustomText] = React.useState(INITIAL_ARRAY.join(", "));
+  const [inputError, setInputError] = React.useState<string | null>(null);
+  const [sampleN, setSampleN] = React.useState(32);
+
+  const [openAnswers, setOpenAnswers] = React.useState<Record<number, boolean>>(
+    {}
+  );
+  const [placementPicked, setPlacementPicked] = React.useState<
+    Record<number, number>
+  >({});
+  const [quizAnswers, setQuizAnswers] = React.useState<Record<number, number>>(
+    {}
+  );
+  const [quizRewarded, setQuizRewarded] = React.useState(false);
+
+  const tabsRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    setLastVisited(algo.slug, algo.name);
+  }, [algo.slug, algo.name, setLastVisited]);
+
+  const currentIdx = ALGORITHMS.findIndex((a) => a.slug === algo.slug);
+  const prevAlgo =
+    currentIdx > 0
+      ? ALGORITHMS[currentIdx - 1]
+      : ALGORITHMS[ALGORITHMS.length - 1];
+  const nextAlgo =
+    currentIdx >= 0 && currentIdx < ALGORITHMS.length - 1
+      ? ALGORITHMS[currentIdx + 1]
+      : ALGORITHMS[0];
+
+  const binding =
+    VISUALIZER_REGISTRY[algo.slug] ?? VISUALIZER_REGISTRY["bubble-sort"];
+  const isBookmarked = bookmarks.includes(algo.slug);
+
+  const handlePreset = (preset: InputPresetId) => {
+    const next = generatePresetInput(preset, 8);
+    setArrayInput(next);
+    setCustomText(next.join(", "));
+    setInputError(null);
+  };
+
+  const handleApplyCustom = (e: React.FormEvent) => {
+    e.preventDefault();
+    const { values, error } = parseCustomArrayInput(customText);
+    if (error) {
+      setInputError(error);
+      return;
+    }
+    setInputError(null);
+    setArrayInput(values);
+  };
+
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(algo.code[codeLang]);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleJumpToQuiz = () => {
+    setActiveTab("play");
+    tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const quizQuestions = algo.placementQuestions;
+  const quizCorrectCount = quizQuestions.filter(
+    (q, idx) => quizAnswers[idx] === q.correctIndex
+  ).length;
+
+  React.useEffect(() => {
+    if (
+      !quizRewarded &&
+      quizQuestions.length > 0 &&
+      quizCorrectCount === quizQuestions.length
+    ) {
+      setQuizRewarded(true);
+      setAlgorithmStatus(algo.slug, "mastered");
+      addXp(25, `Mastered ${algo.name} quiz`, "algorithm");
+    }
+  }, [
+    quizCorrectCount,
+    quizQuestions.length,
+    quizRewarded,
+    algo.slug,
+    algo.name,
+    setAlgorithmStatus,
+    addXp,
+  ]);
+
+  const relatedAlgos = algo.relatedSlugs
+    .map((s) => getAlgorithmBySlug(s))
+    .filter((a): a is AlgorithmRecord => Boolean(a));
+
+  const renderSnapshotVisual = React.useCallback(
+    (snapshot: StepSnapshot<SnapshotData>) => {
+      if (snapshot.data.kind === "graph") {
+        return (
+          <GraphVisualizer
+            data={snapshot.data}
+            highlights={snapshot.highlights}
+            accentColor={zone.accent}
+          />
+        );
+      }
+      if (snapshot.data.kind === "dp") {
+        return <DPVisualizer data={snapshot.data} />;
+      }
+      return (
+        <ArrayVisualizer
+          data={snapshot.data}
+          highlights={snapshot.highlights}
+          pointers={snapshot.pointers}
+          accentColor={zone.accent}
+        />
+      );
+    },
+    [zone.accent]
+  );
+
+  const handleAnimationComplete = React.useCallback(() => {
+    addXp(25, `Completed ${algo.name} animation`, "algorithm");
+  }, [addXp, algo.name]);
+
+  return (
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-4 py-8 pb-24 sm:px-6">
+      {/* Top Header Band */}
+      <div>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Algorithms", href: "/algorithms" },
+            { label: algo.name },
+          ]}
+        />
+
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold"
+                style={{
+                  backgroundColor: zone.accentSoft,
+                  borderColor: `${zone.accent}44`,
+                  color: zone.accent,
+                }}
+              >
+                {zone.name}
+              </span>
+              <Badge tone="neutral">{algo.difficulty}</Badge>
+              <span
+                className="inline-flex items-center gap-0.5 rounded-full border border-[#FBBF24]/30 bg-[#FBBF24]/10 px-2.5 py-0.5 text-xs font-semibold text-[#FBBF24]"
+                title={`Exam frequency: ${algo.examFrequency}/5`}
+              >
+                {Array.from({ length: algo.examFrequency }).map((_, i) => (
+                  <Flame key={i} className="h-3 w-3 fill-current" />
+                ))}
+                <span className="ml-1">Exam Freq</span>
+              </span>
+            </div>
+
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              {algo.name}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <Badge tone="cyan">Best: {algo.timeBest}</Badge>
+              <Badge tone="violet">Avg: {algo.timeAvg}</Badge>
+              <Badge tone="pink">Worst: {algo.timeWorst}</Badge>
+              <Badge tone="lime">Space: {algo.space}</Badge>
+            </div>
+          </div>
+
+          {/* Bookmark + Prev / Next Navigation */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant={isBookmarked ? "primary" : "secondary"}
+              size="sm"
+              onClick={() => toggleBookmark(algo.slug)}
+              aria-pressed={isBookmarked}
+            >
+              <Bookmark
+                className={cn("h-3.5 w-3.5", isBookmarked && "fill-current")}
+              />
+              <span>{isBookmarked ? "Saved" : "Bookmark"}</span>
+            </Button>
+            <Link href={`/algorithms/${prevAlgo.slug}`}>
+              <Button variant="secondary" size="sm">
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{prevAlgo.name}</span>
+              </Button>
+            </Link>
+            <Link href={`/algorithms/${nextAlgo.slug}`}>
+              <Button variant="secondary" size="sm">
+                <span className="hidden sm:inline">{nextAlgo.name}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* First-Time Friendly Overview: Plain-English Theory Before Watching */}
+      <GlassCard className="grid gap-5 rounded-[24px] p-5 sm:p-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+            <Lightbulb className="h-4 w-4" />
+            <span>Seeing {algo.name} for the first time? Read this first</span>
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--text-primary)] sm:text-base">
+            {algo.intuition}
+          </p>
+          <p className="rounded-xl border border-[#FBBF24]/25 bg-[#FBBF24]/8 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+            <strong className="text-[#FBBF24]">Think of it like: </strong>
+            {algo.analogy}
+          </p>
+        </div>
+
+        <div className="flex flex-col justify-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/65 p-4">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            How it works in 3 simple steps
+          </span>
+          <ol className="space-y-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+            {algo.coreSteps.map((stepText, idx) => (
+              <li key={idx} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#7C5CFF]/25 font-mono text-[11px] font-bold text-[#C4B5FD]">
+                  {idx + 1}
+                </span>
+                <span>{stepText}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </GlassCard>
+
+      {/* Live Interactive Visualizer for ALL 45 Algorithms */}
+      <section className="grid gap-5 xl:grid-cols-[1fr_300px]">
+        <div className="min-w-0">
+          <StepPlayer
+            title={algo.name}
+            generator={binding.generator}
+            input={arrayInput}
+            codeLines={binding.codeLines}
+            accentColor={zone.accent}
+            renderVisual={renderSnapshotVisual}
+            onComplete={handleAnimationComplete}
+          />
+        </div>
+
+        {/* Right Panel: Custom Inputs (for array algos) OR Key Clues & Related Links */}
+        <GlassCard className="flex flex-col justify-between gap-5 rounded-[22px] p-5">
+          {binding.supportsArrayInput ? (
+            <div className="flex flex-col gap-4">
+              <div>
+                <h2 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                  Try Your Own Input
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  Test edge cases to see how comparisons and swaps react.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                {PRESETS.map((p) => (
+                  <Button
+                    key={p.id}
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => handlePreset(p.id)}
+                    className="justify-start"
+                  >
+                    {p.id === "random" && (
+                      <Shuffle className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+                    )}
+                    <span>{p.label}</span>
+                  </Button>
+                ))}
+              </div>
+
+              <form onSubmit={handleApplyCustom} className="flex flex-col gap-2">
+                <label
+                  htmlFor="algo-custom-array"
+                  className="text-xs font-semibold text-[var(--text-secondary)]"
+                >
+                  Custom numbers
+                </label>
+                <input
+                  id="algo-custom-array"
+                  type="text"
+                  value={customText}
+                  onChange={(e) => setCustomText(e.target.value)}
+                  className="h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/80 px-3 font-mono text-xs text-[var(--text-primary)]"
+                />
+                {inputError && (
+                  <p className="text-xs text-[#FB7185]">{inputError}</p>
+                )}
+                <Button type="submit" variant="primary" size="sm">
+                  Apply Input
+                </Button>
+              </form>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-4">
+              <div>
+                <h2 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                  Recognition Clues
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  Spot these words in an exam or placement question to think of{" "}
+                  {algo.name}:
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {algo.clueWords.map((clue) => (
+                  <Badge key={clue} tone="cyan">
+                    {clue}
+                  </Badge>
+                ))}
+              </div>
+
+              <div className="border-t border-[var(--border-subtle)] pt-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Related Algorithms
+                </span>
+                <div className="mt-2 flex flex-col gap-1.5">
+                  {relatedAlgos.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/algorithms/${rel.slug}`}
+                      className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-cyan)]"
+                    >
+                      <span>{rel.name}</span>
+                      <span className="font-mono text-[var(--accent-cyan)]">
+                        {rel.timeAvg} →
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Properties */}
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              At a Glance
+            </span>
+            <dl className="mt-3 space-y-2 text-xs">
+              <div className="flex justify-between">
+                <dt className="text-[var(--text-secondary)]">Average Time</dt>
+                <dd className="font-mono font-semibold text-[#22D3EE]">
+                  {algo.timeAvg}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[var(--text-secondary)]">Aux. Space</dt>
+                <dd className="font-mono font-semibold text-[#A3E635]">
+                  {algo.space}
+                </dd>
+              </div>
+              {algo.stable !== undefined && (
+                <div className="flex justify-between">
+                  <dt className="text-[var(--text-secondary)]">Stable</dt>
+                  <dd className="font-semibold text-[var(--text-primary)]">
+                    {algo.stable ? "Yes" : "No"}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </GlassCard>
+      </section>
+
+      {/* 7 Structured Learning Tabs */}
+      <section ref={tabsRef} className="flex flex-col gap-5">
+        <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
+
+        {/* TAB 1: Intuition (Mental Model + Analogy + 3 Core Steps + Mini Worked Example) */}
+        {activeTab === "intuition" && (
+          <div className="grid gap-5 md:grid-cols-2">
+            <GlassCard className="rounded-[22px] p-6">
+              <div className="mb-3 flex items-center gap-2 text-[#22D3EE]">
+                <Lightbulb className="h-5 w-5" />
+                <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                  60-Second Mental Model
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                {algo.intuition}
+              </p>
+
+              <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Core Idea in 3 Steps
+                </span>
+                <ol className="mt-2.5 space-y-2 text-sm text-[var(--text-primary)]">
+                  {algo.coreSteps.map((s, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#7C5CFF]/20 font-mono text-[11px] font-bold text-[#A78BFA]">
+                        {idx + 1}
+                      </span>
+                      <span className="leading-snug">{s}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </GlassCard>
+
+            <div className="flex flex-col gap-5">
+              <GlassCard className="rounded-[22px] p-6">
+                <div className="mb-3 flex items-center gap-2 text-[#FBBF24]">
+                  <Sparkles className="h-5 w-5" />
+                  <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                    Real-World Analogy
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  {algo.analogy}
+                </p>
+              </GlassCard>
+
+              <GlassCard className="rounded-[22px] p-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A3E635]">
+                  Mini Worked Example
+                </span>
+                <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
+                  {algo.workedExample}
+                </p>
+              </GlassCard>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: Code */}
+        {activeTab === "code" && (
+          <GlassCard className="overflow-hidden rounded-[22px] p-5 sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                {(["python", "cpp", "java"] as const).map((lang) => (
+                  <Button
+                    key={lang}
+                    variant={codeLang === lang ? "primary" : "secondary"}
+                    size="sm"
+                    onClick={() => setCodeLang(lang)}
+                  >
+                    {lang === "cpp"
+                      ? "C++"
+                      : lang === "java"
+                        ? "Java"
+                        : "Python"}
+                  </Button>
+                ))}
+              </div>
+              <Button variant="ghost" size="sm" onClick={handleCopyCode}>
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#A3E635]" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy code</span>
+                  </>
+                )}
+              </Button>
+            </div>
+            <pre className="overflow-x-auto rounded-2xl bg-[var(--code-bg)] p-5 font-mono text-xs leading-6 text-slate-100 sm:text-sm">
+              <code>{algo.code[codeLang]}</code>
+            </pre>
+          </GlassCard>
+        )}
+
+        {/* TAB 3: Complexity */}
+        {activeTab === "complexity" && (
+          <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-2 gap-4">
+                <ComplexityCard label="Best Case" value={algo.timeBest} color="#A3E635" />
+                <ComplexityCard label="Average Case" value={algo.timeAvg} color="#22D3EE" />
+                <ComplexityCard label="Worst Case" value={algo.timeWorst} color="#FB7185" />
+                <ComplexityCard label="Aux. Space" value={algo.space} color="#7C5CFF" />
+              </div>
+              <GlassCard className="rounded-[20px] p-5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Derivation / Why This Bound?
+                </span>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-primary)]">
+                  {algo.recurrenceOrProof}
+                </p>
+              </GlassCard>
+            </div>
+
+            <GlassCard className="flex flex-col gap-4 rounded-[22px] p-6">
+              <div className="flex items-center justify-between">
+                <h3 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                  Operation Growth Simulator
+                </h3>
+                <span className="font-mono text-xs font-semibold text-[#22D3EE]">
+                  n = {sampleN}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={8}
+                max={256}
+                step={8}
+                value={sampleN}
+                onChange={(e) => setSampleN(Number(e.target.value))}
+                aria-label="Input size n"
+                className="algoverse-slider w-full"
+              />
+              <div className="space-y-2.5 text-xs">
+                <GrowthBar label="O(log n)" ops={Math.round(Math.log2(sampleN))} maxOps={sampleN * sampleN} color="#A3E635" />
+                <GrowthBar label="O(n)" ops={sampleN} maxOps={sampleN * sampleN} color="#22D3EE" />
+                <GrowthBar label="O(n log n)" ops={Math.round(sampleN * Math.log2(sampleN))} maxOps={sampleN * sampleN} color="#7C5CFF" />
+                <GrowthBar label="O(n²)" ops={sampleN * sampleN} maxOps={sampleN * sampleN} color="#FB7185" />
+              </div>
+            </GlassCard>
+          </div>
+        )}
+
+        {/* TAB 4: When to Use */}
+        {activeTab === "when" && (
+          <div className="grid gap-5 md:grid-cols-2">
+            <GlassCard className="flex flex-col gap-5 rounded-[22px] p-6">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-[#A3E635]">
+                  Use {algo.name} when
+                </h3>
+                <ul className="mt-3 space-y-2.5 text-sm text-[var(--text-secondary)]">
+                  {algo.whenToUse.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A3E635]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t border-[var(--border-subtle)] pt-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Clue Words in Problem Statements
+                </span>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {algo.clueWords.map((c) => (
+                    <Badge key={c} tone="cyan">
+                      {c}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard className="flex flex-col gap-5 rounded-[22px] p-6">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-[#FB7185]">
+                  Avoid when &amp; vs Alternatives
+                </h3>
+                <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
+                  {algo.avoidWhen.map((item, i) => (
+                    <li key={i}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                <div className="mb-1 flex items-center gap-1.5 font-semibold text-[#FBBF24]">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  <span>Classic Exam / Interview Trap</span>
+                </div>
+                {algo.commonTrap}
+              </div>
+
+              <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">
+                {algo.vsAlternatives.map((alt, i) => (
+                  <div
+                    key={i}
+                    className="text-xs leading-relaxed text-[var(--text-secondary)]"
+                  >
+                    <strong className="text-[var(--text-primary)]">
+                      vs {alt.other}:{" "}
+                    </strong>
+                    {alt.difference}
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        )}
+
+        {/* TAB 5: Exam Corner */}
+        {activeTab === "exam" && (
+          <div className="flex flex-col gap-4">
+            {algo.examQuestions.map((q, idx) => {
+              const revealed = !!openAnswers[idx];
+              return (
+                <GlassCard key={idx} className="rounded-[22px] p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge tone="violet">{q.type}</Badge>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() =>
+                        setOpenAnswers((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                      }
+                    >
+                      {revealed ? "Hide Answer" : "Reveal Model Answer"}
+                    </Button>
+                  </div>
+                  <p className="mt-3 font-heading text-base font-semibold text-[var(--text-primary)]">
+                    {q.prompt}
+                  </p>
+                  {revealed && (
+                    <div className="mt-4 rounded-xl border border-[#A3E635]/35 bg-[#A3E635]/10 p-4 text-sm text-[var(--text-primary)]">
+                      {q.answer}
+                    </div>
+                  )}
+                </GlassCard>
+              );
+            })}
+          </div>
+        )}
+
+        {/* TAB 6: Placement Corner */}
+        {activeTab === "placement" && (
+          <div className="flex flex-col gap-4">
+            {algo.placementQuestions.map((pq, qIdx) => {
+              const picked = placementPicked[qIdx];
+              return (
+                <GlassCard key={qIdx} className="rounded-[22px] p-6">
+                  <div className="mb-3 flex flex-wrap gap-1.5">
+                    {pq.companies.map((c) => (
+                      <Badge key={c} tone="cyan">
+                        {c}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="font-heading text-base font-semibold text-[var(--text-primary)]">
+                    {pq.question}
+                  </p>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {pq.options.map((opt, oIdx) => {
+                      const isSelected = picked === oIdx;
+                      const isCorrect = oIdx === pq.correctIndex;
+                      const showResult = picked !== undefined;
+                      return (
+                        <button
+                          key={oIdx}
+                          type="button"
+                          onClick={() =>
+                            setPlacementPicked((prev) => ({
+                              ...prev,
+                              [qIdx]: oIdx,
+                            }))
+                          }
+                          className={cn(
+                            "rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all cursor-pointer",
+                            showResult && isCorrect
+                              ? "border-[#A3E635]/70 bg-[#A3E635]/15 text-[var(--text-primary)]"
+                              : showResult && isSelected && !isCorrect
+                                ? "border-[#FB7185]/70 bg-[#FB7185]/15 text-[var(--text-primary)]"
+                                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                          )}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {picked !== undefined && (
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <strong className="text-[var(--text-primary)]">
+                        Explanation:{" "}
+                      </strong>
+                      {pq.explanation}
+                    </p>
+                  )}
+                </GlassCard>
+              );
+            })}
+          </div>
+        )}
+
+        {/* TAB 7: Play (Multi-Question Mastery Quiz) */}
+        {activeTab === "play" && (
+          <GlassCard elevated className="flex flex-col gap-6 rounded-[24px] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Trophy className="h-5 w-5 text-[#FBBF24]" />
+                <h3 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+                  {algo.name} Mastery Check
+                </h3>
+              </div>
+              <Badge tone={quizRewarded ? "lime" : "violet"}>
+                {quizRewarded
+                  ? "Mastered · +25 XP"
+                  : `Score ${quizCorrectCount} / ${quizQuestions.length}`}
+              </Badge>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              {quizQuestions.map((q, qIdx) => {
+                const picked = quizAnswers[qIdx];
+                return (
+                  <div
+                    key={qIdx}
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 p-5"
+                  >
+                    <p className="font-heading text-base font-semibold text-[var(--text-primary)]">
+                      Q{qIdx + 1}. {q.question}
+                    </p>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {q.options.map((opt, oIdx) => {
+                        const isPicked = picked === oIdx;
+                        const isRight = oIdx === q.correctIndex;
+                        return (
+                          <button
+                            key={oIdx}
+                            type="button"
+                            onClick={() =>
+                              setQuizAnswers((prev) => ({
+                                ...prev,
+                                [qIdx]: oIdx,
+                              }))
+                            }
+                            className={cn(
+                              "rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all cursor-pointer",
+                              picked !== undefined && isRight
+                                ? "border-[#A3E635] bg-[#A3E635]/15 text-[var(--text-primary)]"
+                                : isPicked && !isRight
+                                  ? "border-[#FB7185] bg-[#FB7185]/15 text-[var(--text-primary)]"
+                                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]"
+                            )}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {picked !== undefined && (
+                      <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {q.explanation}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </GlassCard>
+        )}
+      </section>
+
+      {/* Sticky Bottom Action Bar */}
+      <div className="fixed inset-x-0 bottom-14 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl md:bottom-0">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <Button variant="secondary" size="sm" onClick={handleJumpToQuiz}>
+            <Trophy className="h-4 w-4 text-[#FBBF24]" />
+            <span>Take the quiz</span>
+          </Button>
+          <Link href={`/algorithms/${nextAlgo.slug}`}>
+            <Button variant="primary" size="sm">
+              <span>Next: {nextAlgo.name}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComplexityCard({
+  label,
+  value,
+  color,
+}: {
+  label: string;
+  value: string;
+  color: string;
+}) {
+  return (
+    <GlassCard className="flex flex-col justify-between gap-2 rounded-[20px] p-5">
+      <span className="text-xs font-medium text-[var(--text-muted)]">
+        {label}
+      </span>
+      <span className="font-mono text-xl font-bold" style={{ color }}>
+        {value}
+      </span>
+    </GlassCard>
+  );
+}
+
+function GrowthBar({
+  label,
+  ops,
+  maxOps,
+  color,
+}: {
+  label: string;
+  ops: number;
+  maxOps: number;
+  color: string;
+}) {
+  const pct = Math.max(4, Math.min(100, Math.round((ops / maxOps) * 100)));
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex justify-between font-mono">
+        <span className="text-[var(--text-secondary)]">{label}</span>
+        <span className="font-semibold text-[var(--text-primary)]">
+          {ops.toLocaleString()} ops
+        </span>
+      </div>
+      <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+        <div
+          className="h-full rounded-full transition-all duration-300"
+          style={{ width: `${pct}%`, backgroundColor: color }}
+        />
+      </div>
+    </div>
+  );
+}

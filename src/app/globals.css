@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   AlgoVerse Design System — Twilight Horizon (Midnight Slate & Sunset Amber)
+   ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #090d16;        /* Deep obsidian night sky */
+  --bg-surface: #101624;       /* Crisp alpine slate card */
+  --bg-elevated: #172033;      /* Elevated slate */
+  --bg-band: rgba(12, 18, 32, 0.72); /* Full-bleed section band */
+  --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(30, 58, 118, 0.30) 0%, rgba(224, 122, 47, 0.06) 48%, transparent 100%);
+  --bg-glass: rgba(16, 22, 36, 0.78);
+  --bg-glass-strong: rgba(9, 13, 22, 0.88);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  --text-primary: #f4f7fb;
+  --text-secondary: #c2cde0;
+  --text-muted: #8b9bb5;
+
+  /* Warm Copper-Amber Primary + Alpine Sky & Emerald Accents */
+  --accent-primary: #e07a2f;       /* Warm Copper Amber */
+  --accent-primary-hover: #ea8c44;
+  --accent-cyan: #38bdf8;          /* Alpine Sky */
+  --accent-lime: #34d399;          /* Pine Emerald */
+  --accent-amber: #fbbf24;         /* Horizon Gold */
+  --accent-pink: #fb7185;          /* Coral Rose */
+
+  --shadow-card: 0 4px 20px rgba(2, 6, 23, 0.45);
+  --shadow-elevated: 0 12px 36px rgba(2, 6, 23, 0.65);
+  --glow-primary: 0 4px 18px rgba(224, 122, 47, 0.18);
+  --glow-cyan: 0 4px 18px rgba(56, 189, 248, 0.14);
+  --glow-lime: 0 4px 18px rgba(52, 211, 153, 0.14);
+  --glow-pink: 0 4px 18px rgba(251, 113, 133, 0.14);
+
+  --code-bg: #080c15;
+  --code-line-active: rgba(224, 122, 47, 0.18);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f8f9fc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-band: rgba(238, 244, 251, 0.72);
+  --bg-atmosphere: radial-gradient(ellipse 85% 440px at 50% -60px, rgba(186, 214, 247, 0.45) 0%, rgba(224, 242, 254, 0.22) 52%, transparent 100%);
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --bg-glass-strong: rgba(248, 249, 252, 0.92);
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52637a;
+
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-cyan: #0284c7;
+  --accent-lime: #16a34a;
+  --accent-amber: #d97706;
+  --accent-pink: #e11d48;
+
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --glow-primary: 0 4px 14px rgba(234, 88, 12, 0.18);
+  --glow-cyan: 0 2px 8px rgba(2, 132, 199, 0.14);
+  --glow-lime: 0 2px 8px rgba(22, 163, 74, 0.14);
+  --glow-pink: 0 2px 8px rgba(225, 29, 72, 0.14);
+
+  --code-bg: #0f172a;
+  --code-line-active: rgba(234, 88, 12, 0.24);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-violet: var(--accent-primary);
+  --color-cyan: var(--accent-cyan);
+  --color-lime: var(--accent-lime);
+  --color-amber: var(--accent-amber);
+  --color-pink: var(--accent-pink);
+
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-atmosphere);
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(224, 122, 47, 0.28);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Crisp translucent twilight cards */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-panel-strong {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+input[type="range"].algoverse-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].algoverse-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].algoverse-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid #ffffff;
+  margin-top: -5.5px;
+  box-shadow: 0 2px 8px rgba(224, 122, 47, 0.38);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].algoverse-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
