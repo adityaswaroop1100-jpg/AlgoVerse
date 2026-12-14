@@ -15,8 +15,12 @@ import {
   Sparkles,
   Target,
   Trophy,
+  UserCheck,
+  User as UserIcon,
   Zap,
 } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
+import { getSupabaseClient } from "@/lib/supabase/client";
 import { ALGORITHMS } from "@/data/algorithms";
 import { SCENARIOS } from "@/data/scenarios";
 import { SCENARIO_GROUPS } from "@/data/scenarioGroups";
@@ -27,6 +31,11 @@ import { PageHeader } from "@/components/layout/AppShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
+import {
+  ConcentricReadinessRings,
+  ScenarioMosaicMatrix,
+  ZoneMasteryRadar,
+} from "./ReportCharts";
 
 type ChecklistTab = "algorithms" | "scenarios";
 type StatusFilter = "all" | "done" | "remaining";
@@ -41,6 +50,7 @@ export function ProgressReportView() {
     quizHistory,
     studyPlanChecks,
     authMode,
+    activeUserId,
     toggleAlgorithmDone,
     toggleScenarioSolved,
   } = useAppStore();
@@ -48,6 +58,30 @@ export function ProgressReportView() {
   const [tab, setTab] = React.useState<ChecklistTab>("algorithms");
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>("all");
   const [query, setQuery] = React.useState("");
+  const [authUser, setAuthUser] = React.useState<User | null>(null);
+
+  React.useEffect(() => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => {
+      setAuthUser(data.user ?? null);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      setAuthUser(session?.user ?? null);
+    });
+    return () => {
+      sub.subscription.unsubscribe();
+    };
+  }, []);
+
+  const displayName =
+    (authUser?.user_metadata?.full_name as string | undefined) ??
+    (authUser?.user_metadata?.name as string | undefined) ??
+    authUser?.email?.split("@")[0] ??
+    "Guest Explorer";
+  const displayProvider =
+    (authUser?.app_metadata?.provider as string | undefined) ?? "guest";
+  const accountIdShort = (authUser?.id ?? activeUserId)?.slice(0, 8);
 
   const totalAlgos = ALGORITHMS.length;
   const completedAlgosCount = ALGORITHMS.filter(
@@ -176,6 +210,53 @@ export function ProgressReportView() {
         }
       />
 
+      {/* 0. Per-User Identity Banner */}
+      <GlassCard className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 sm:px-6">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#38BDF8] to-[#1D4ED8] font-heading text-base font-bold text-white shadow-sm">
+            {displayName.charAt(0).toUpperCase()}
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-heading text-base font-bold text-[var(--text-primary)]">
+                {displayName}&apos;s Study Report
+              </span>
+              <Badge tone={authUser ? "lime" : "neutral"}>
+                {authUser ? (
+                  <span className="inline-flex items-center gap-1 capitalize">
+                    <UserCheck className="h-3 w-3" />
+                    {displayProvider} Account
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1">
+                    <UserIcon className="h-3 w-3" />
+                    Guest Session
+                  </span>
+                )}
+              </Badge>
+              {accountIdShort && (
+                <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                  ID: {accountIdShort}
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              {authUser
+                ? `Synced to ${authUser.email} — every algorithm & scenario marked done is saved to your personal account.`
+                : "Progress is saved privately in this browser. Sign in anytime to sync this report across devices."}
+            </p>
+          </div>
+        </div>
+        {!authUser && (
+          <Link href="/login" className="print:hidden">
+            <Button variant="secondary" size="sm">
+              <span>Sign In to Sync</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        )}
+      </GlassCard>
+
       {/* 1. Top 4 KPI Summary Cards */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <GlassCard className="flex flex-col justify-between gap-3 rounded-2xl p-5">
@@ -275,6 +356,72 @@ export function ProgressReportView() {
           </div>
         </GlassCard>
       </div>
+
+      {/* 1.5 Unique Interactive Visual Graphs (Concentric Rings + 8-Axis Zone Radar) */}
+      <div className="mb-8 grid gap-6 lg:grid-cols-2">
+        <GlassCard elevated className="flex flex-col justify-between gap-4 rounded-2xl p-6">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+              Mastery Rings
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Dual progress rings tracking your algorithm mastery and scenario solving together
+            </p>
+          </div>
+          <ConcentricReadinessRings
+            algoPct={algoPct}
+            algoDone={completedAlgosCount}
+            algoTotal={totalAlgos}
+            scenarioPct={scenarioPct}
+            scenarioDone={completedScenariosCount}
+            scenarioTotal={totalScenarios}
+            overallPct={overallPct}
+          />
+        </GlassCard>
+
+        <GlassCard elevated className="flex flex-col justify-between gap-3 rounded-2xl p-6">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+              Zone Mastery Radar
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Your completion balance across all 8 algorithm families
+            </p>
+          </div>
+          <ZoneMasteryRadar
+            zones={zoneBreakdown.map((z) => ({
+              id: z.zone.id,
+              label: z.zone.name.split(" ")[0],
+              done: z.done,
+              total: z.total,
+              pct: z.pct,
+              accent: z.zone.accent,
+            }))}
+          />
+        </GlassCard>
+      </div>
+
+      {/* 1.8 Interactive 120-Scenario Completion Mosaic */}
+      <GlassCard className="mb-8 rounded-2xl p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-[var(--text-primary)]">
+              120-Scenario Completion Mosaic
+            </h2>
+            <p className="text-xs text-[var(--text-muted)]">
+              Each tile (#1–#120) lights up in its pattern group color as you complete it
+            </p>
+          </div>
+          <Badge tone="amber">
+            {completedScenariosCount} / {totalScenarios} Solved
+          </Badge>
+        </div>
+        <ScenarioMosaicMatrix
+          scenarios={SCENARIOS}
+          solvedSlugs={solvedScenarios}
+          onToggle={toggleScenarioSolved}
+        />
+      </GlassCard>
 
       {/* 2. Smart Next-Step Recommendations */}
       <div className="mb-8 grid gap-4 md:grid-cols-2 print:hidden">

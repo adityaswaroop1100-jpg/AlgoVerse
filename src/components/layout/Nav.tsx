@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BarChart3,
   BookOpen,
   ClipboardCheck,
   Code2,
@@ -34,6 +35,7 @@ export const NAV_ITEMS = [
   { href: "/practice", label: "Practice", icon: ClipboardCheck },
   { href: "/arcade", label: "Arcade", icon: Gamepad2 },
   { href: "/revise", label: "Revise", icon: BookOpen },
+  { href: "/report", label: "Report", icon: BarChart3 },
 ] as const;
 
 export function Nav() {
@@ -101,7 +103,7 @@ export function Nav() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150",
+                      "whitespace-nowrap rounded-full px-2.5 xl:px-3 py-1.5 text-sm font-medium transition-all duration-150",
                       active
                         ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold shadow-xs"
                         : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/65 hover:text-[var(--text-primary)]"
