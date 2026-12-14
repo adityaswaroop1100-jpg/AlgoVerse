@@ -33,7 +33,6 @@ export const NAV_ITEMS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/algorithms", label: "Algorithms", icon: Layers },
   { href: "/scenarios", label: "Scenarios", icon: Compass },
-  { href: "/practice", label: "Practice", icon: ClipboardCheck },
   { href: "/placement", label: "Placement", icon: Briefcase },
   { href: "/arcade", label: "Arcade", icon: Gamepad2 },
   { href: "/revise", label: "Revise", icon: BookOpen },
@@ -84,9 +83,9 @@ export function Nav() {
 
       {/* Sticky Top Navigation — guaranteed zero overflow from 360px up */}
       <header className="sticky top-0 z-40 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-3 sm:px-5 lg:px-6">
-          {/* Left: Brand + 6 Nav Links (>= 1024px) */}
-          <div className="flex min-w-0 items-center gap-3 xl:gap-6">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-3 sm:px-5 lg:px-6">
+          {/* Left: Brand + 7 Nav Links (>= 1024px) */}
+          <div className="flex min-w-0 items-center gap-3 xl:gap-5">
             <Link
               href="/"
               className="group flex shrink-0 items-center rounded-xl focus-visible:outline-2"
