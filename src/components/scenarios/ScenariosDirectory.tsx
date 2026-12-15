@@ -147,9 +147,9 @@ export function ScenariosDirectory() {
         }
       />
 
-      {/* Clean Single-Toolbar Filter Bar */}
-      <div className="mb-7 flex flex-col gap-3">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+      {/* Unified Frosted Filter Bar */}
+      <GlassCard className="mb-8 rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
@@ -233,7 +233,7 @@ export function ScenariosDirectory() {
         </div>
 
         {/* Level Chips + Count */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
           <FilterChips
             label="Filter by difficulty level"
             options={LEVEL_OPTIONS}
@@ -241,10 +241,10 @@ export function ScenariosDirectory() {
             onChange={setLevelFilter}
           />
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            {filtered.length} / {SCENARIOS.length} scenarios
+            {filtered.length} of {SCENARIOS.length} scenarios
           </span>
         </div>
-      </div>
+      </GlassCard>
 
       {/* Empty State */}
       {filtered.length === 0 ? (
@@ -328,7 +328,7 @@ export function ScenariosDirectory() {
                 </div>
 
                 {!collapsed && (
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     {items.map((scenario) => (
                       <ScenarioCard
                         key={scenario.id}
@@ -344,7 +344,7 @@ export function ScenariosDirectory() {
         </div>
       ) : (
         /* Flat Sorted / Searched Grid */
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((scenario) => (
             <ScenarioCard
               key={scenario.id}
@@ -371,24 +371,15 @@ function ScenarioCard({
   return (
     <Link href={`/scenarios/${scenario.slug}`} className="group">
       <GlassCard
-        className="flex h-full flex-col justify-between gap-4 rounded-2xl p-5 transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--accent-primary)]"
-        style={{ borderTopColor: `${group.accent}55` }}
+        className="flex h-full flex-col justify-between gap-5 rounded-[22px] p-6 transition-all group-hover:-translate-y-0.5 group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-elevated)]"
+        style={{ borderTopColor: `${group.accent}66` }}
       >
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
-              #{scenario.id}
-            </span>
-            <div className="flex items-center gap-2">
-              {solved && (
-                <span
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-lime)]"
-                  title="Marked solved locally"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Solved
-                </span>
-              )}
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
+                #{scenario.id}
+              </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
                 <span
                   className="h-2 w-2 rounded-full"
@@ -398,46 +389,7 @@ function ScenarioCard({
                 {scenario.level}
               </span>
             </div>
-          </div>
 
-          <h3 className="font-heading text-[17px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-            {scenario.title}
-          </h3>
-
-          <p className="min-h-[2.75rem] line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
-            {scenario.story}
-          </p>
-
-          <div className="flex items-center gap-2 pt-0.5 min-w-0">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--text-primary)]">
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: group.accent }}
-              />
-              {scenario.technique}
-            </span>
-            <span className="truncate font-mono text-[11px] text-[var(--text-muted)]">
-              {scenario.cost}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[11px]">
-          {scenario.seenIn.length > 0 ? (
-            <span
-              title="Commonly reported in public compilations, not guaranteed."
-              className="inline-flex items-center gap-1 truncate text-[var(--text-muted)]"
-            >
-              <Building2 className="h-3 w-3 shrink-0" />
-              <span className="truncate">
-                Seen in: {scenario.seenIn.slice(0, 3).join(", ")}
-                {scenario.seenIn.length > 3 ? ` +${scenario.seenIn.length - 3}` : ""}
-              </span>
-            </span>
-          ) : (
-            <span className="text-[var(--text-muted)]">{group.name}</span>
-          )}
-          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={(e) => {
@@ -446,22 +398,43 @@ function ScenarioCard({
                 toggleScenarioSolved(scenario.slug, scenario.title);
               }}
               aria-pressed={solved}
+              title={solved ? "Solved — click to undo" : "Mark as solved"}
               className={cn(
-                "inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold transition-colors cursor-pointer",
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer",
                 solved
-                  ? "border-[var(--accent-lime)]/45 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
-                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent-lime)]/50 bg-[var(--accent-lime)]/18 text-[var(--accent-lime)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
               )}
             >
               {solved ? (
-                <CheckCircle2 className="h-3 w-3" />
+                <CheckCircle2 className="h-4 w-4" />
               ) : (
-                <Check className="h-3 w-3" />
+                <Check className="h-3.5 w-3.5" />
               )}
-              <span>{solved ? "Done" : "Mark Done"}</span>
             </button>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]" />
           </div>
+
+          <h3 className="font-heading text-lg font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+            {scenario.title}
+          </h3>
+
+          <p className="min-h-[2.85rem] line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+            {scenario.story}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 text-xs">
+          <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-medium text-[var(--text-primary)]">
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: group.accent }}
+            />
+            <span className="truncate">{scenario.technique}</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-primary)]">
+            <span>Solve</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
         </div>
       </GlassCard>
     </Link>

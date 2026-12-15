@@ -142,9 +142,9 @@ export function AlgorithmsDirectory() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Algorithms" }]}
       />
 
-      {/* Compact Search + Sort + Must-Know Toggle */}
-      <div className="mb-6 flex flex-col gap-3">
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+      {/* Unified Frosted Filter Bar */}
+      <GlassCard className="mb-8 rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
@@ -199,7 +199,7 @@ export function AlgorithmsDirectory() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
           <FilterChips
             label="Filter by algorithm family"
             options={familyOptions}
@@ -207,10 +207,10 @@ export function AlgorithmsDirectory() {
             onChange={setFamily}
           />
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            {filtered.length} / {ALGORITHMS.length}
+            {filtered.length} of {ALGORITHMS.length}
           </span>
         </div>
-      </div>
+      </GlassCard>
 
       {/* Empty state */}
       {filtered.length === 0 ? (
@@ -235,26 +235,27 @@ export function AlgorithmsDirectory() {
           </Button>
         </GlassCard>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((algo) => {
             const zone = ZONE_MAP[algo.family];
             const Icon = ZONE_ICONS[zone.icon];
             const status = algorithmStatus[algo.slug] ?? "new";
+            const isDone = status === "mastered";
 
             return (
               <Link key={algo.slug} href={`/algorithms/${algo.slug}`} className="group">
                 <motion.div
-                  whileHover={{ y: -4 }}
+                  whileHover={{ y: -3 }}
                   transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   className="h-full"
                 >
                   <GlassCard
-                    className="relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-[22px] p-5 transition-all group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--glow-primary)]"
+                    className="relative flex h-full flex-col justify-between gap-5 overflow-hidden rounded-[22px] p-6 transition-all group-hover:border-[var(--border-strong)] group-hover:shadow-[var(--shadow-elevated)]"
                     style={{
-                      borderTopColor: `${zone.accent}55`,
+                      borderTopColor: `${zone.accent}66`,
                     }}
                   >
-                    {/* Top row: Family + Single Done Toggle */}
+                    {/* Top row: Icon + Family label + Subtle Check Button */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
@@ -279,37 +280,36 @@ export function AlgorithmsDirectory() {
                           e.stopPropagation();
                           toggleAlgorithmDone(algo.slug, algo.name);
                         }}
-                        aria-pressed={status === "mastered"}
-                        title={status === "mastered" ? "Mark as not done" : "Mark as done"}
+                        aria-pressed={isDone}
+                        title={isDone ? "Completed — click to undo" : "Mark as done"}
                         className={cn(
-                          "inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer",
-                          status === "mastered"
-                            ? "border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/14 text-[var(--accent-lime)]"
+                          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer",
+                          isDone
+                            ? "border-[var(--accent-lime)]/50 bg-[var(--accent-lime)]/18 text-[var(--accent-lime)]"
                             : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
                         )}
                       >
-                        {status === "mastered" ? (
-                          <CheckCircle2 className="h-3 w-3" />
+                        {isDone ? (
+                          <CheckCircle2 className="h-4 w-4" />
                         ) : (
-                          <Check className="h-3 w-3" />
+                          <Check className="h-3.5 w-3.5" />
                         )}
-                        <span>{status === "mastered" ? "Done" : "Mark Done"}</span>
                       </button>
                     </div>
 
                     {/* Title & Tagline */}
                     <div>
-                      <h3 className="font-heading text-[17px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors sm:text-lg">
+                      <h3 className="font-heading text-lg font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
                         {algo.name}
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-[1.58] text-[var(--text-secondary)]">
+                      <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
                         {algo.tagline}
                       </p>
                     </div>
 
-                    {/* Metadata row */}
-                    <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                      <span className="rounded-lg bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                    {/* Clean Footer */}
+                    <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5 text-xs">
+                      <span className="font-mono text-xs font-semibold text-[var(--accent-cyan)]">
                         {algo.timeAvg}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
