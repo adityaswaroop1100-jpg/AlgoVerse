@@ -3,17 +3,18 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   BarChart3,
   CheckCircle2,
-  Code2,
   Eye,
   EyeOff,
   Lock,
   Mail,
   Moon,
   Play,
+  Sparkles,
   Sun,
   Trophy,
   User as UserIcon,
@@ -55,16 +56,19 @@ const HIGHLIGHTS = [
     icon: Play,
     title: "Interactive Visualizations",
     subtitle: "See sorting, graphs, and DP step by step",
+    accent: "from-[#E07A2F]/25 to-[#FBBF24]/10 text-[#E07A2F] border-[#E07A2F]/35 [html[data-theme='light']_&]:from-[#EA580C]/15 [html[data-theme='light']_&]:to-[#F59E0B]/10 [html[data-theme='light']_&]:text-[#EA580C] [html[data-theme='light']_&]:border-[#EA580C]/25",
   },
   {
     icon: BarChart3,
     title: "Real-world Scenarios",
     subtitle: "132 placement & exam clue-spotting stories",
+    accent: "from-[#38BDF8]/25 to-[#0284C7]/10 text-[#38BDF8] border-[#38BDF8]/35 [html[data-theme='light']_&]:from-[#0284C7]/15 [html[data-theme='light']_&]:to-[#38BDF8]/10 [html[data-theme='light']_&]:text-[#0284C7] [html[data-theme='light']_&]:border-[#0284C7]/25",
   },
   {
     icon: Trophy,
     title: "Track Your Progress",
     subtitle: "Optional XP, streaks, and cloud sync",
+    accent: "from-[#34D399]/25 to-[#059669]/10 text-[#34D399] border-[#34D399]/35 [html[data-theme='light']_&]:from-[#16A34A]/15 [html[data-theme='light']_&]:to-[#34D399]/10 [html[data-theme='light']_&]:text-[#16A34A] [html[data-theme='light']_&]:border-[#16A34A]/25",
   },
 ];
 
@@ -211,40 +215,82 @@ export function LoginView() {
     <div className="relative flex min-h-screen w-full items-center overflow-hidden">
       <HeroBackdrop />
 
+      {/* Architectural dot-matrix & breathing aurora layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      >
+        <div
+          className="bg-dot-grid absolute inset-0 opacity-70"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 80% at 50% 45%, black 20%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 80% at 50% 45%, black 20%, transparent 100%)",
+          }}
+        />
+        <div
+          className="animate-aurora absolute -right-24 top-12 h-[460px] w-[460px] rounded-full blur-[120px] [html[data-theme='light']_&]:opacity-65"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 70%)",
+          }}
+        />
+        <div
+          className="animate-aurora absolute -left-24 bottom-8 h-[420px] w-[420px] rounded-full blur-[120px] [html[data-theme='light']_&]:opacity-55"
+          style={{
+            animationDelay: "-9s",
+            background:
+              "radial-gradient(circle, rgba(224, 122, 47, 0.16) 0%, rgba(224, 122, 47, 0) 70%)",
+          }}
+        />
+      </div>
+
       {/* Clean top-right theme toggle on full-screen entry */}
       <div className="absolute top-5 right-5 z-20">
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+          className="glass-panel-strong inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-transform hover:scale-105 cursor-pointer"
         >
           {theme === "dark" ? (
             <Sun className="h-4 w-4 text-[#FBBF24]" />
           ) : (
-            <Moon className="h-4 w-4 text-[#6366F1]" />
+            <Moon className="h-4 w-4 text-[#0284C7]" />
           )}
         </button>
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1140px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
         {/* Left: Editorial Intro & Highlights */}
-        <div className="flex flex-col items-start gap-6">
-          <Link
-            href="/"
-            className="group inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3 py-1.5 backdrop-blur-md"
-          >
-            <AlgoVerseLogo size="sm" />
-          </Link>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-start gap-6"
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/"
+              className="glass-panel group inline-flex items-center rounded-full px-3.5 py-1.5"
+            >
+              <AlgoVerseLogo size="sm" />
+            </Link>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[var(--text-secondary)] backdrop-blur-md">
+              <Sparkles className="h-3 w-3 text-[var(--accent-primary)]" />
+              <span>53 Algos · 132 Scenarios</span>
+            </span>
+          </div>
 
           <div className="space-y-3">
-            <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] [text-shadow:0_2px_20px_rgba(9,13,22,0.45)] [html[data-theme='light']_&]:[text-shadow:0_1px_14px_rgba(255,255,255,0.7)] sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] [text-shadow:0_2px_20px_rgba(9,13,22,0.45)] [html[data-theme='light']_&]:[text-shadow:0_1px_14px_rgba(255,255,255,0.75)] sm:text-5xl">
               Step Into{" "}
               <span className="font-editorial bg-gradient-to-r from-[#F59E0B] via-[#EA8C44] to-[#FBBF24] bg-clip-text pr-1 text-[1.06em] text-transparent [html[data-theme='light']_&]:from-[#C2410C] [html[data-theme='light']_&]:via-[#EA580C] [html[data-theme='light']_&]:to-[#D97706]">
                 AlgoVerse
               </span>
             </h1>
-            <p className="max-w-md text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="max-w-md text-base leading-relaxed text-[var(--text-secondary)] [text-shadow:0_1px_12px_rgba(9,13,22,0.35)] [html[data-theme='light']_&]:[text-shadow:0_1px_10px_rgba(255,255,255,0.85)]">
               Learn, visualize, and master exam &amp; placement algorithms with
               interactive step-by-step practice.
             </p>
@@ -256,9 +302,11 @@ export function LoginView() {
               return (
                 <div
                   key={item.title}
-                  className="flex items-center gap-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-3.5 backdrop-blur-md"
+                  className="glass-panel group flex items-center gap-3.5 rounded-2xl p-3.5 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-elevated)]"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E07A2F]/30 bg-[#E07A2F]/12 text-[var(--accent-primary)]">
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br shadow-xs ${item.accent}`}
+                  >
                     <Icon className="h-4.5 w-4.5" />
                   </div>
                   <div>
@@ -273,16 +321,41 @@ export function LoginView() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Right: Frosted Glass Auth Card */}
-        <div className="w-full max-w-[440px] justify-self-center lg:justify-self-end">
-          <div className="rounded-2xl border border-white/15 border-t-white/25 bg-[#0B101B]/84 p-6 shadow-[0_24px_64px_rgba(2,6,23,0.68)] backdrop-blur-xl sm:p-8 [html[data-theme='light']_&]:border-[var(--border-strong)] [html[data-theme='light']_&]:bg-white/94 [html[data-theme='light']_&]:shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+        {/* Right: Frosted Glass Auth Card with Ambient Halo */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full max-w-[440px] justify-self-center lg:justify-self-end"
+        >
+          {/* Ambient jewel halo behind card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-5 rounded-[32px] opacity-60 blur-2xl [html[data-theme='light']_&]:opacity-45"
+            style={{
+              background:
+                "radial-gradient(circle at 25% 20%, rgba(224, 122, 47, 0.24), transparent 55%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.22), transparent 58%)",
+            }}
+          />
+
+          <div className="relative overflow-hidden rounded-[24px] border border-white/15 border-t-white/30 bg-[#0B1221]/82 p-6 shadow-[0_28px_68px_rgba(2,6,23,0.68),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl sm:p-8 [html[data-theme='light']_&]:border-slate-900/10 [html[data-theme='light']_&]:border-t-white [html[data-theme='light']_&]:bg-white/88 [html[data-theme='light']_&]:shadow-[0_24px_56px_rgba(15,23,42,0.13),inset_0_1px_0_rgba(255,255,255,0.96)]">
+            {/* Luminous top accent hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-90"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, var(--accent-primary) 35%, var(--accent-cyan) 70%, transparent 100%)",
+              }}
+            />
+
             <div className="mb-6 flex flex-col items-center text-center">
               <div className="mb-3">
                 <AlgoVerseLogo size="md" />
               </div>
-              <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 {mode === "login" ? "Welcome Back" : "Create Your Account"}
               </h2>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -297,7 +370,7 @@ export function LoginView() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={busy}
-              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm transition-all hover:bg-slate-50 active:scale-[0.99] cursor-pointer disabled:opacity-60"
+              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md active:scale-[0.99] cursor-pointer disabled:opacity-60"
             >
               <GoogleGlyph />
               <span>Continue with Google</span>
@@ -306,7 +379,7 @@ export function LoginView() {
             {/* Divider */}
             <div className="my-5 flex items-center gap-3">
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
-              <span className="text-xs font-medium text-[var(--text-muted)]">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
                 or
               </span>
               <div className="h-px flex-1 bg-[var(--border-subtle)]" />
@@ -323,7 +396,7 @@ export function LoginView() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
                   aria-label="Email address"
-                  className="h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 pr-3.5 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+                  className="h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 pr-3.5 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20 focus:outline-none [html[data-theme='light']_&]:bg-slate-50/90"
                 />
               </div>
 
@@ -336,7 +409,7 @@ export function LoginView() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
                   aria-label="Password"
-                  className="h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 pr-10 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+                  className="h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 pr-10 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20 focus:outline-none [html[data-theme='light']_&]:bg-slate-50/90"
                 />
                 <button
                   type="button"
@@ -448,7 +521,7 @@ export function LoginView() {
               )}
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
