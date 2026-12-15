@@ -9,12 +9,16 @@ export const N_QUEENS_CODE: CodeLine[] = [
   { line: 5, text: "    remove Queen(row, col) // backtrack!" },
 ];
 
-export function* nQueensGenerator(): Generator<
+export function* nQueensGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const N = 4;
+  const N = Math.max(4, Math.min(6, input?.length ?? 4));
+  const rowLabels = Array.from({ length: N }, (_, i) => `R${i}`);
+  const colLabels = Array.from({ length: N }, (_, i) => `C${i}`);
   const board: (string | null)[][] = Array.from({ length: N }, () =>
     Array(N).fill(null)
   );
@@ -26,15 +30,15 @@ export function* nQueensGenerator(): Generator<
   yield {
     data: {
       kind: "dp",
-      rowLabels: ["R0", "R1", "R2", "R3"],
-      colLabels: ["C0", "C1", "C2", "C3"],
+      rowLabels,
+      colLabels,
       table: board.map((r) => [...r]),
     },
     highlights: {},
     pointers: [],
     codeLine: 1,
-    note: "Start with an empty 4×4 chessboard. Goal: place 4 queens with no shared row, column, or diagonal.",
-    detail: "We place exactly one queen per row (from R0 down to R3) and track occupied columns and both diagonals in O(1) sets.",
+    note: `Start with an empty ${N}×${N} chessboard. Goal: place ${N} queens with no shared row, column, or diagonal.`,
+    detail: `We place exactly one queen per row (from R0 down to R${N - 1}) and track occupied columns and both diagonals in O(1) sets.`,
     metrics: { comparisons: 0, swaps: 0 },
   };
 
@@ -55,8 +59,8 @@ export function* nQueensGenerator(): Generator<
         yield {
           data: {
             kind: "dp",
-            rowLabels: ["R0", "R1", "R2", "R3"],
-            colLabels: ["C0", "C1", "C2", "C3"],
+            rowLabels,
+            colLabels,
             table: board.map((r) => [...r]),
             activeCell: [row, c],
           },
@@ -75,8 +79,8 @@ export function* nQueensGenerator(): Generator<
         yield {
           data: {
             kind: "dp",
-            rowLabels: ["R0", "R1", "R2", "R3"],
-            colLabels: ["C0", "C1", "C2", "C3"],
+            rowLabels,
+            colLabels,
             table: board.map((r) => [...r]),
             activeCell: [row, c],
           },
@@ -102,15 +106,15 @@ export function* nQueensGenerator(): Generator<
   yield {
     data: {
       kind: "dp",
-      rowLabels: ["R0", "R1", "R2", "R3"],
-      colLabels: ["C0", "C1", "C2", "C3"],
+      rowLabels,
+      colLabels,
       table: board.map((r) => [...r]),
     },
     highlights: {},
     pointers: [],
     codeLine: 2,
-    note: "4-Queens Solved! All 4 rows have a queen with zero conflicts.",
-    detail: "Base case `row == 4` returns true, unwinding the recursion stack with the valid solution preserved on the board.",
+    note: `${N}-Queens Solved! All ${N} rows have a queen with zero conflicts.`,
+    detail: `Base case \`row == ${N}\` returns true, unwinding the recursion stack with the valid solution preserved on the board.`,
     metrics: { comparisons: steps, swaps: 0 },
   };
 }

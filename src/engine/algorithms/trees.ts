@@ -35,12 +35,22 @@ export const TREE_TRAVERSAL_CODE: CodeLine[] = [
   { line: 5, text: "  inorder(node.right)" },
 ];
 
-export function* treeTraversalsGenerator(): Generator<
+export function* treeTraversalsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const order = ["20", "30", "40", "50", "60", "70", "80"];
+  const count = Math.max(3, Math.min(BST_NODES.length, input?.length ?? 7));
+  const activeNodes = BST_NODES.slice(0, count);
+  const idSet = new Set(activeNodes.map((n) => n.id));
+  const activeEdges = BST_EDGES.filter(
+    (e) => idSet.has(e.from) && idSet.has(e.to)
+  );
+  const order = ["20", "30", "40", "50", "60", "70", "80"].filter((id) =>
+    idSet.has(id)
+  );
   const visited: string[] = [];
 
   for (const id of order) {
@@ -52,8 +62,8 @@ export function* treeTraversalsGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        nodes: BST_NODES.map((n) => ({ ...n })),
-        edges: BST_EDGES.map((e) => ({
+        nodes: activeNodes.map((n) => ({ ...n })),
+        edges: activeEdges.map((e) => ({
           ...e,
           state: visited.includes(e.to) ? "visited" : "idle",
         })),

@@ -346,20 +346,18 @@ export const UNION_FIND_CODE: CodeLine[] = [
   { line: 6, text: "  if ra != rb: parent[rb] = ra" },
 ];
 
-export function* unionFindGenerator(): Generator<
-  StepSnapshot<ArraySnapshotData>,
-  void,
-  unknown
-> {
-  const parent = [0, 1, 2, 3, 4, 5, 6];
-  const opsList: [number, number][] = [
-    [0, 1],
-    [1, 2],
-    [3, 4],
-    [5, 6],
-    [4, 5],
-    [2, 6],
-  ];
+export function* unionFindGenerator(
+  input?: number[]
+): Generator<StepSnapshot<ArraySnapshotData>, void, unknown> {
+  const n = Math.max(4, Math.min(12, input?.length ?? 7));
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const opsList: [number, number][] = [];
+  for (let i = 0; i + 1 < n; i += 2) {
+    opsList.push([i, i + 1]);
+  }
+  for (let i = 1; i + 2 < n; i += 2) {
+    opsList.push([i, i + 2]);
+  }
 
   const find = (x: number): number => {
     if (parent[x] !== x) parent[x] = find(parent[x]);

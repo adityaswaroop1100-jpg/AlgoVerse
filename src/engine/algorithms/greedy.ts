@@ -12,18 +12,25 @@ export const ACTIVITY_CODE: CodeLine[] = [
   { line: 3, text: "for act in rest: if act.start >= lastEnd: select(act)" },
 ];
 
-export function* activitySelectionGenerator(): Generator<
+export function* activitySelectionGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const acts = [
+  const allActs = [
     { id: "A1", s: 1, e: 3 },
     { id: "A2", s: 2, e: 5 },
     { id: "A3", s: 4, e: 6 },
     { id: "A4", s: 5, e: 8 },
     { id: "A5", s: 7, e: 9 },
+    { id: "A6", s: 8, e: 11 },
+    { id: "A7", s: 10, e: 12 },
+    { id: "A8", s: 11, e: 14 },
   ];
+  const count = Math.max(3, Math.min(allActs.length, input?.length ?? 5));
+  const acts = allActs.slice(0, count);
   const status: (string | null)[] = acts.map(() => "?");
   let lastEnd = -1;
 

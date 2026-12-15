@@ -7,12 +7,14 @@ export const FIB_DP_CODE: CodeLine[] = [
   { line: 3, text: "  dp[i] = dp[i - 1] + dp[i - 2]" },
 ];
 
-export function* fibonacciDpGenerator(): Generator<
+export function* fibonacciDpGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const n = 7;
+  const n = Math.max(4, Math.min(12, input?.length ?? 7));
   const dp: (number | null)[] = Array(n + 1).fill(null);
   dp[0] = 0;
   dp[1] = 1;
@@ -60,16 +62,23 @@ export const KNAPSACK_CODE: CodeLine[] = [
   { line: 5, text: "    dp[i][w] = max(skip, take)" },
 ];
 
-export function* knapsack01Generator(): Generator<
+export function* knapsack01Generator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const items = [
+  const allItems = [
     { name: "Item1 (w=1,v=15)", wt: 1, val: 15 },
     { name: "Item2 (w=3,v=40)", wt: 3, val: 40 },
     { name: "Item3 (w=4,v=50)", wt: 4, val: 50 },
+    { name: "Item4 (w=2,v=25)", wt: 2, val: 25 },
+    { name: "Item5 (w=5,v=65)", wt: 5, val: 65 },
+    { name: "Item6 (w=2,v=30)", wt: 2, val: 30 },
   ];
+  const count = Math.max(3, Math.min(allItems.length, input?.length ?? 3));
+  const items = allItems.slice(0, count);
   const W = 5;
   const rows = ["0 items", ...items.map((x) => x.name)];
   const cols = Array.from({ length: W + 1 }, (_, w) => `W=${w}`);
@@ -196,12 +205,17 @@ export const LIS_CODE: CodeLine[] = [
   { line: 3, text: "  if arr[j] < arr[i]: dp[i] = max(dp[i], dp[j] + 1)" },
 ];
 
-export function* lisGenerator(): Generator<
+export function* lisGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const arr = [10, 9, 2, 5, 3, 7, 101];
+  const arr =
+    input && input.length >= 3
+      ? input.slice(0, 10)
+      : [10, 9, 2, 5, 3, 7, 101];
   const dp = arr.map(() => 1);
   let cmp = 0;
 
@@ -343,14 +357,18 @@ export const COIN_CHANGE_CODE: CodeLine[] = [
   { line: 3, text: "  if coin <= amt: dp[amt] = min(dp[amt], 1 + dp[amt - coin])" },
 ];
 
-export function* coinChangeGenerator(): Generator<
+export function* coinChangeGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
   const coins = [1, 3, 4];
-  const target = 6;
-  const dp: (number | null)[] = [0, null, null, null, null, null, null];
+  const target = Math.max(4, Math.min(11, input?.length ?? 6));
+  const dp: (number | null)[] = Array.from({ length: target + 1 }, (_, i) =>
+    i === 0 ? 0 : null
+  );
   const cols = Array.from({ length: target + 1 }, (_, i) => `amt=${i}`);
   let ops = 0;
 

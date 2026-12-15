@@ -61,6 +61,47 @@ const PRESETS: { id: InputPresetId; label: string }[] = [
 
 const INITIAL_ARRAY = [64, 28, 82, 19, 53, 37, 91, 44];
 
+function getVisualizerSizeConfig(
+  slug: string,
+  supportsArrayInput: boolean
+): { min: number; max: number; defaultSize: number; label: string; supportsResize: boolean } {
+  if (supportsArrayInput) {
+    return { min: 3, max: 16, defaultSize: 8, label: "Elements", supportsResize: true };
+  }
+  switch (slug) {
+    case "bfs":
+    case "dfs":
+    case "dijkstra":
+    case "bellman-ford":
+    case "prim":
+    case "kruskal":
+    case "topological-sort":
+      return { min: 4, max: 8, defaultSize: 6, label: "Graph Nodes", supportsResize: true };
+    case "floyd-warshall":
+      return { min: 3, max: 6, defaultSize: 4, label: "Matrix Nodes", supportsResize: true };
+    case "union-find":
+      return { min: 4, max: 12, defaultSize: 7, label: "Elements", supportsResize: true };
+    case "tree-traversals":
+      return { min: 3, max: 7, defaultSize: 7, label: "Tree Nodes", supportsResize: true };
+    case "fibonacci-dp":
+      return { min: 4, max: 12, defaultSize: 7, label: "Terms (n)", supportsResize: true };
+    case "knapsack-01":
+      return { min: 3, max: 6, defaultSize: 3, label: "Items", supportsResize: true };
+    case "lis":
+      return { min: 3, max: 10, defaultSize: 7, label: "Elements", supportsResize: true };
+    case "coin-change":
+      return { min: 4, max: 11, defaultSize: 6, label: "Target Amount", supportsResize: true };
+    case "activity-selection":
+      return { min: 3, max: 8, defaultSize: 5, label: "Activities", supportsResize: true };
+    case "n-queens":
+      return { min: 4, max: 6, defaultSize: 4, label: "Queens (N×N)", supportsResize: true };
+    case "hash-tables":
+      return { min: 3, max: 10, defaultSize: 6, label: "Keys", supportsResize: true };
+    default:
+      return { min: 4, max: 8, defaultSize: 6, label: "Elements", supportsResize: false };
+  }
+}
+
 export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const zone = ZONE_MAP[algo.family];
   const {
@@ -82,9 +123,27 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const [showVideoEmbed, setShowVideoEmbed] = React.useState(false);
   const firstTimer = FIRST_TIMER_GUIDES[algo.slug];
 
-  const [arrayInput, setArrayInput] = React.useState<number[]>(INITIAL_ARRAY);
+  const binding =
+    VISUALIZER_REGISTRY[algo.slug] ?? VISUALIZER_REGISTRY["bubble-sort"];
+  const sizeConfig = React.useMemo(
+    () => getVisualizerSizeConfig(algo.slug, binding.supportsArrayInput),
+    [algo.slug, binding.supportsArrayInput]
+  );
+
+  const [arrayInput, setArrayInput] = React.useState<number[]>(() =>
+    generatePresetInput("random", sizeConfig.defaultSize).length === 8 && binding.supportsArrayInput
+      ? INITIAL_ARRAY
+      : INITIAL_ARRAY.slice(0, sizeConfig.defaultSize).length === sizeConfig.defaultSize
+        ? INITIAL_ARRAY.slice(0, sizeConfig.defaultSize)
+        : generatePresetInput("random", sizeConfig.defaultSize)
+  );
   const [activePreset, setActivePreset] = React.useState<InputPresetId>("random");
-  const [customText, setCustomText] = React.useState(INITIAL_ARRAY.join(", "));
+  const [customText, setCustomText] = React.useState(() =>
+    (binding.supportsArrayInput
+      ? INITIAL_ARRAY
+      : generatePresetInput("random", sizeConfig.defaultSize)
+    ).join(", ")
+  );
   const [inputError, setInputError] = React.useState<string | null>(null);
   const [sampleN, setSampleN] = React.useState(32);
 
@@ -115,8 +174,6 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
       ? ALGORITHMS[currentIdx + 1]
       : ALGORITHMS[0];
 
-  const binding =
-    VISUALIZER_REGISTRY[algo.slug] ?? VISUALIZER_REGISTRY["bubble-sort"];
   const isBookmarked = bookmarks.includes(algo.slug);
   const isDone = algorithmStatus[algo.slug] === "mastered";
 
@@ -129,7 +186,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   };
 
   const handleResizeArray = (targetSize: number) => {
-    const clamped = Math.max(3, Math.min(16, targetSize));
+    const clamped = Math.max(sizeConfig.min, Math.min(sizeConfig.max, targetSize));
     if (clamped === arrayInput.length) return;
     let next: number[];
     if (clamped < arrayInput.length) {
@@ -393,6 +450,52 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
           </GlassCard>
 
           <GlassCard className="flex flex-1 flex-col justify-between gap-4 rounded-[22px] p-5">
+            {sizeConfig.supportsResize && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    {sizeConfig.label}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleResizeArray(arrayInput.length - 1)}
+                      disabled={arrayInput.length <= sizeConfig.min}
+                      aria-label="Decrease number of elements"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
+                    >
+                      <Minus className="h-3 w-3" />
+                    </button>
+                    <span className="min-w-[44px] text-center font-mono text-xs font-bold text-[var(--accent-cyan)]">
+                      n = {arrayInput.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleResizeArray(arrayInput.length + 1)}
+                      disabled={arrayInput.length >= sizeConfig.max}
+                      aria-label="Increase number of elements"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={sizeConfig.min}
+                  max={sizeConfig.max}
+                  step={1}
+                  value={arrayInput.length}
+                  onChange={(e) => handleResizeArray(Number(e.target.value))}
+                  aria-label="Number of elements"
+                  className="algoverse-slider w-full"
+                />
+                <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                  Visual &amp; explanations update live as you change {sizeConfig.label.toLowerCase()}.
+                </p>
+              </div>
+            )}
+
             {binding.supportsArrayInput ? (
               <div className="flex flex-col gap-4">
                 <div>
@@ -400,50 +503,8 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                     Try Your Own Input
                   </h2>
                   <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                    Change element count or values — steps &amp; explanations update live.
+                    Pick a preset or enter custom numbers.
                   </p>
-                </div>
-
-                {/* Element Count Stepper & Slider (3 to 16) */}
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                      Elements
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleResizeArray(arrayInput.length - 1)}
-                        disabled={arrayInput.length <= 3}
-                        aria-label="Decrease number of elements"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
-                      >
-                        <Minus className="h-3 w-3" />
-                      </button>
-                      <span className="min-w-[44px] text-center font-mono text-xs font-bold text-[var(--accent-cyan)]">
-                        n = {arrayInput.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleResizeArray(arrayInput.length + 1)}
-                        disabled={arrayInput.length >= 16}
-                        aria-label="Increase number of elements"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
-                      >
-                        <Plus className="h-3 w-3" />
-                      </button>
-                    </div>
-                  </div>
-                  <input
-                    type="range"
-                    min={3}
-                    max={16}
-                    step={1}
-                    value={arrayInput.length}
-                    onChange={(e) => handleResizeArray(Number(e.target.value))}
-                    aria-label="Number of array elements"
-                    className="algoverse-slider w-full"
-                  />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">

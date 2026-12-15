@@ -11,12 +11,17 @@ export const HASH_TABLE_CODE: CodeLine[] = [
   { line: 3, text: "  table[bucket].append(key) // O(1) avg" },
 ];
 
-export function* hashTablesGenerator(): Generator<
+export function* hashTablesGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const keys = [15, 22, 8, 30, 17, 29];
+  const keys =
+    input && input.length >= 3
+      ? input.slice(0, 10)
+      : [15, 22, 8, 30, 17, 29];
   const slots: (string | null)[] = Array(7).fill(null);
 
   yield {

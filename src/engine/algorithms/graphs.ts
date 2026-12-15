@@ -9,12 +9,14 @@ import type {
 } from "../types";
 
 const BASE_NODES: GraphNodeData[] = [
-  { id: "A", label: "A", x: 80, y: 150 },
-  { id: "B", label: "B", x: 200, y: 65 },
-  { id: "C", label: "C", x: 200, y: 235 },
-  { id: "D", label: "D", x: 340, y: 65 },
-  { id: "E", label: "E", x: 340, y: 235 },
-  { id: "F", label: "F", x: 450, y: 150 },
+  { id: "A", label: "A", x: 65, y: 150 },
+  { id: "B", label: "B", x: 165, y: 65 },
+  { id: "C", label: "C", x: 165, y: 235 },
+  { id: "D", label: "D", x: 280, y: 65 },
+  { id: "E", label: "E", x: 280, y: 235 },
+  { id: "F", label: "F", x: 385, y: 150 },
+  { id: "G", label: "G", x: 470, y: 65 },
+  { id: "H", label: "H", x: 470, y: 235 },
 ];
 
 const WEIGHTED_EDGES: GraphEdgeData[] = [
@@ -26,7 +28,28 @@ const WEIGHTED_EDGES: GraphEdgeData[] = [
   { from: "C", to: "D", weight: 3 },
   { from: "D", to: "F", weight: 2 },
   { from: "E", to: "F", weight: 1 },
+  { from: "D", to: "G", weight: 6 },
+  { from: "F", to: "G", weight: 3 },
+  { from: "E", to: "H", weight: 4 },
+  { from: "F", to: "H", weight: 2 },
+  { from: "G", to: "H", weight: 5 },
 ];
+
+function getGraphSubset(input?: number[]) {
+  const count = Math.max(4, Math.min(BASE_NODES.length, input?.length ?? 6));
+  const nodes = BASE_NODES.slice(0, count);
+  const idSet = new Set(nodes.map((n) => n.id));
+  const edges = WEIGHTED_EDGES.filter(
+    (e) => idSet.has(e.from) && idSet.has(e.to)
+  );
+  const adj: Record<string, string[]> = {};
+  for (const n of nodes) adj[n.id] = [];
+  for (const e of edges) {
+    adj[e.from].push(e.to);
+    adj[e.to].push(e.from);
+  }
+  return { nodes, edges, adj, count };
+}
 
 function cloneGraph(
   nodes: GraphNodeData[],
@@ -51,36 +74,25 @@ export const BFS_CODE: CodeLine[] = [
   { line: 5, text: "    if v not in visited: visited.add(v); queue.push(v)" },
 ];
 
-export function* bfsGenerator(): Generator<
+export function* bfsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const adj: Record<string, string[]> = {
-    A: ["B", "C"],
-    B: ["A", "C", "D"],
-    C: ["A", "B", "D", "E"],
-    D: ["B", "C", "F"],
-    E: ["C", "F"],
-    F: ["D", "E"],
-  };
+  const { nodes: graphNodes, edges: rawEdges, adj } = getGraphSubset(input);
   const queue = ["A"];
   const visited = new Set(["A"]);
-  const dist: Record<string, number | string> = {
-    A: 0,
-    B: "∞",
-    C: "∞",
-    D: "∞",
-    E: "∞",
-    F: "∞",
-  };
-  const edges = WEIGHTED_EDGES.map((e) => ({ from: e.from, to: e.to, state: "idle" as GraphEdgeData["state"] }));
+  const dist: Record<string, number | string> = {};
+  for (const n of graphNodes) dist[n.id] = n.id === "A" ? 0 : "∞";
+  const edges = rawEdges.map((e) => ({ from: e.from, to: e.to, state: "idle" as GraphEdgeData["state"] }));
   let visits = 0;
 
   yield {
     data: {
       kind: "graph",
-      ...cloneGraph(BASE_NODES, edges, dist),
+      ...cloneGraph(graphNodes, edges, dist),
       structureName: "Queue",
       structureItems: [...queue],
     },
@@ -103,7 +115,7 @@ export function* bfsGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges, dist),
+        ...cloneGraph(graphNodes, edges, dist),
         structureName: "Queue",
         structureItems: [...queue],
       },
@@ -128,7 +140,7 @@ export function* bfsGenerator(): Generator<
         yield {
           data: {
             kind: "graph",
-            ...cloneGraph(BASE_NODES, edges, dist),
+            ...cloneGraph(graphNodes, edges, dist),
             structureName: "Queue",
             structureItems: [...queue],
           },
@@ -144,18 +156,18 @@ export function* bfsGenerator(): Generator<
   }
 
   const doneHl: Record<string, HighlightKind> = {};
-  BASE_NODES.forEach((n) => (doneHl[n.id] = "sorted"));
+  graphNodes.forEach((n) => (doneHl[n.id] = "sorted"));
   yield {
     data: {
       kind: "graph",
-      ...cloneGraph(BASE_NODES, edges, dist),
+      ...cloneGraph(graphNodes, edges, dist),
       structureName: "Queue",
       structureItems: [],
     },
     highlights: doneHl,
     pointers: [],
     codeLine: 2,
-    note: "BFS complete! Shortest unweighted hop counts computed for all reachable nodes.",
+    note: `BFS complete across ${graphNodes.length} nodes! Shortest unweighted hop counts computed for all reachable nodes.`,
     metrics: { comparisons: visits, swaps: 0, visits },
   };
 }
@@ -168,22 +180,17 @@ export const DFS_CODE: CodeLine[] = [
   { line: 4, text: "  if u not in visited: mark u, push neighbors" },
 ];
 
-export function* dfsGenerator(): Generator<
+export function* dfsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const adj: Record<string, string[]> = {
-    A: ["C", "B"],
-    B: ["D", "C"],
-    C: ["E", "D"],
-    D: ["F"],
-    E: ["F"],
-    F: [],
-  };
+  const { nodes: graphNodes, edges: rawEdges, adj } = getGraphSubset(input);
   const stack = ["A"];
   const visited = new Set<string>();
-  const edges = WEIGHTED_EDGES.map((e) => ({ from: e.from, to: e.to, state: "idle" as GraphEdgeData["state"] }));
+  const edges = rawEdges.map((e) => ({ from: e.from, to: e.to, state: "idle" as GraphEdgeData["state"] }));
   let step = 0;
 
   while (stack.length > 0) {
@@ -212,7 +219,7 @@ export function* dfsGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges),
+        ...cloneGraph(graphNodes, edges),
         structureName: "Stack",
         structureItems: [...stack].reverse(),
       },
@@ -230,7 +237,7 @@ export function* dfsGenerator(): Generator<
   yield {
     data: {
       kind: "graph",
-      ...cloneGraph(BASE_NODES, edges),
+      ...cloneGraph(graphNodes, edges),
       structureName: "Stack",
       structureItems: [],
     },
@@ -251,21 +258,18 @@ export const DIJKSTRA_CODE: CodeLine[] = [
   { line: 5, text: "    if d + w < dist[v]: dist[v] = d + w; pq.push((dist[v], v))" },
 ];
 
-export function* dijkstraGenerator(): Generator<
+export function* dijkstraGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const dist: Record<string, number> = {
-    A: 0,
-    B: Infinity,
-    C: Infinity,
-    D: Infinity,
-    E: Infinity,
-    F: Infinity,
-  };
+  const { nodes: graphNodes, edges: rawEdges } = getGraphSubset(input);
+  const dist: Record<string, number> = {};
+  for (const n of graphNodes) dist[n.id] = n.id === "A" ? 0 : Infinity;
   const settled = new Set<string>();
-  const edges = WEIGHTED_EDGES.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
+  const edges = rawEdges.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
   const fmtDist = () =>
     Object.fromEntries(
       Object.entries(dist).map(([k, v]) => [k, v === Infinity ? "∞" : v])
@@ -273,9 +277,9 @@ export function* dijkstraGenerator(): Generator<
 
   let relaxations = 0;
 
-  while (settled.size < BASE_NODES.length) {
+  while (settled.size < graphNodes.length) {
     let u: string | null = null;
-    for (const n of BASE_NODES) {
+    for (const n of graphNodes) {
       if (!settled.has(n.id) && (u === null || dist[n.id] < dist[u])) {
         u = n.id;
       }
@@ -287,14 +291,14 @@ export function* dijkstraGenerator(): Generator<
     settled.forEach((x) => (hl[x] = "sorted"));
     hl[u] = "active";
 
-    const pqView = BASE_NODES.filter((n) => !settled.has(n.id) && dist[n.id] < Infinity)
+    const pqView = graphNodes.filter((n) => !settled.has(n.id) && dist[n.id] < Infinity)
       .sort((a, b) => dist[a.id] - dist[b.id])
       .map((n) => `${n.id}: d=${dist[n.id]}`);
 
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges, fmtDist()),
+        ...cloneGraph(graphNodes, edges, fmtDist()),
         structureName: "Priority Queue",
         structureItems: pqView,
       },
@@ -314,14 +318,14 @@ export function* dijkstraGenerator(): Generator<
       if (cand < dist[neighbor]) {
         dist[neighbor] = cand;
         e.state = "path";
-        const nextPq = BASE_NODES.filter((n) => !settled.has(n.id) && dist[n.id] < Infinity)
+        const nextPq = graphNodes.filter((n) => !settled.has(n.id) && dist[n.id] < Infinity)
           .sort((a, b) => dist[a.id] - dist[b.id])
           .map((n) => `${n.id}: d=${dist[n.id]}`);
 
         yield {
           data: {
             kind: "graph",
-            ...cloneGraph(BASE_NODES, edges, fmtDist()),
+            ...cloneGraph(graphNodes, edges, fmtDist()),
             structureName: "Priority Queue",
             structureItems: nextPq,
           },
@@ -336,18 +340,19 @@ export function* dijkstraGenerator(): Generator<
   }
 
   const finalHl: Record<string, HighlightKind> = {};
-  BASE_NODES.forEach((n) => (finalHl[n.id] = "sorted"));
+  graphNodes.forEach((n) => (finalHl[n.id] = "sorted"));
+  const lastId = graphNodes[graphNodes.length - 1].id;
   yield {
     data: {
       kind: "graph",
-      ...cloneGraph(BASE_NODES, edges, fmtDist()),
+      ...cloneGraph(graphNodes, edges, fmtDist()),
       structureName: "Priority Queue",
       structureItems: [],
     },
     highlights: finalHl,
     pointers: [],
     codeLine: 2,
-    note: `Dijkstra complete! Shortest distance from A to F is ${dist.F}.`,
+    note: `Dijkstra complete across ${graphNodes.length} nodes! Shortest distance from A to ${lastId} is ${dist[lastId]}.`,
     metrics: { comparisons: relaxations, swaps: 0, visits: settled.size },
   };
 }
@@ -361,12 +366,16 @@ export const BELLMAN_FORD_CODE: CodeLine[] = [
   { line: 5, text: "check one extra pass for negative cycles" },
 ];
 
-export function* bellmanFordGenerator(): Generator<
+export function* bellmanFordGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const bfEdges: GraphEdgeData[] = [
+  const { nodes: graphNodes } = getGraphSubset(input);
+  const idSet = new Set(graphNodes.map((n) => n.id));
+  const allBfEdges: GraphEdgeData[] = [
     { from: "A", to: "B", weight: 4, directed: true, state: "idle" },
     { from: "A", to: "C", weight: 5, directed: true, state: "idle" },
     { from: "C", to: "B", weight: -2, directed: true, state: "idle" },
@@ -374,12 +383,18 @@ export function* bellmanFordGenerator(): Generator<
     { from: "D", to: "F", weight: 2, directed: true, state: "idle" },
     { from: "C", to: "E", weight: 4, directed: true, state: "idle" },
     { from: "E", to: "F", weight: -1, directed: true, state: "idle" },
+    { from: "D", to: "G", weight: 5, directed: true, state: "idle" },
+    { from: "F", to: "G", weight: -1, directed: true, state: "idle" },
+    { from: "E", to: "H", weight: 3, directed: true, state: "idle" },
+    { from: "G", to: "H", weight: 2, directed: true, state: "idle" },
   ];
-  const dist: Record<string, number> = { A: 0, B: Infinity, C: Infinity, D: Infinity, E: Infinity, F: Infinity };
+  const bfEdges = allBfEdges.filter((e) => idSet.has(e.from) && idSet.has(e.to));
+  const dist: Record<string, number> = {};
+  for (const n of graphNodes) dist[n.id] = n.id === "A" ? 0 : Infinity;
   const fmt = () => Object.fromEntries(Object.entries(dist).map(([k, v]) => [k, v === Infinity ? "∞" : v]));
   let checks = 0;
 
-  for (let pass = 1; pass <= 3; pass++) {
+  for (let pass = 1; pass <= graphNodes.length - 1; pass++) {
     let changed = false;
     for (const e of bfEdges) {
       checks++;
@@ -390,7 +405,7 @@ export function* bellmanFordGenerator(): Generator<
         yield {
           data: {
             kind: "graph",
-            ...cloneGraph(BASE_NODES, bfEdges, fmt()),
+            ...cloneGraph(graphNodes, bfEdges, fmt()),
             structureName: "Queue",
             structureItems: [`Pass ${pass}`, `${e.from}→${e.to} (w=${e.weight})`],
           },
@@ -410,11 +425,11 @@ export function* bellmanFordGenerator(): Generator<
   }
 
   const done: Record<string, HighlightKind> = {};
-  BASE_NODES.forEach((n) => (done[n.id] = "sorted"));
+  graphNodes.forEach((n) => (done[n.id] = "sorted"));
   yield {
     data: {
       kind: "graph",
-      ...cloneGraph(BASE_NODES, bfEdges, fmt()),
+      ...cloneGraph(graphNodes, bfEdges, fmt()),
       structureName: "Queue",
       structureItems: ["No negative cycle"],
     },
@@ -434,19 +449,25 @@ export const FLOYD_CODE: CodeLine[] = [
   { line: 4, text: "      dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])" },
 ];
 
-export function* floydWarshallGenerator(): Generator<
+export function* floydWarshallGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const labels = ["A", "B", "C", "D"];
+  const n = Math.max(3, Math.min(6, input?.length ?? 4));
+  const labels = ["A", "B", "C", "D", "E", "F"].slice(0, n);
   const INF = 99;
-  const d = [
-    [0, 3, INF, 7],
-    [8, 0, 2, INF],
-    [5, INF, 0, 1],
-    [2, INF, INF, 0],
+  const baseMatrix = [
+    [0, 3, INF, 7, INF, INF],
+    [8, 0, 2, INF, 5, INF],
+    [5, INF, 0, 1, 4, INF],
+    [2, INF, INF, 0, INF, 2],
+    [INF, 6, INF, 3, 0, 1],
+    [INF, INF, 4, INF, 2, 0],
   ];
+  const d = baseMatrix.slice(0, n).map((r) => r.slice(0, n));
   const view = () => d.map((r) => r.map((v) => (v >= INF ? "∞" : v)));
   let updates = 0;
 
@@ -455,14 +476,14 @@ export function* floydWarshallGenerator(): Generator<
     highlights: {},
     pointers: [],
     codeLine: 1,
-    note: "Initial All-Pairs Distance Matrix (direct edges only).",
+    note: `Initial ${n}×${n} All-Pairs Distance Matrix (direct edges only).`,
     detail: "Floyd-Warshall tries every vertex k as a stepping stone between every pair (i, j).",
     metrics: { comparisons: 0, swaps: 0 },
   };
 
-  for (let k = 0; k < 4; k++) {
-    for (let i = 0; i < 4; i++) {
-      for (let j = 0; j < 4; j++) {
+  for (let k = 0; k < n; k++) {
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
         if (d[i][k] + d[k][j] < d[i][j]) {
           d[i][j] = d[i][k] + d[k][j];
           updates++;
@@ -498,16 +519,19 @@ export const PRIM_CODE: CodeLine[] = [
   { line: 4, text: "  add edge to MST and mark v inMST" },
 ];
 
-export function* primGenerator(): Generator<
+export function* primGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
+  const { nodes: graphNodes, edges: rawEdges } = getGraphSubset(input);
   const inMST = new Set(["A"]);
-  const edges = WEIGHTED_EDGES.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
+  const edges = rawEdges.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
   let totalCost = 0;
 
-  while (inMST.size < BASE_NODES.length) {
+  while (inMST.size < graphNodes.length) {
     let best: GraphEdgeData | null = null;
     for (const e of edges) {
       const crosses =
@@ -530,7 +554,7 @@ export function* primGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges),
+        ...cloneGraph(graphNodes, edges),
         structureName: "Priority Queue",
         structureItems: [`Added ${best.from}-${best.to} (w=${best.weight})`, `MST Cost = ${totalCost}`],
       },
@@ -549,15 +573,18 @@ export const KRUSKAL_CODE: CodeLine[] = [
   { line: 3, text: "  if find(u) != find(v): union(u, v); add edge to MST" },
 ];
 
-export function* kruskalGenerator(): Generator<
+export function* kruskalGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const edges = WEIGHTED_EDGES.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
+  const { nodes: graphNodes, edges: rawEdges } = getGraphSubset(input);
+  const edges = rawEdges.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
   const sorted = [...edges].sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
   const parent: Record<string, string> = {};
-  BASE_NODES.forEach((n) => (parent[n.id] = n.id));
+  graphNodes.forEach((n) => (parent[n.id] = n.id));
   const find = (x: string): string => (parent[x] === x ? x : (parent[x] = find(parent[x])));
   let total = 0;
 
@@ -576,7 +603,7 @@ export function* kruskalGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges),
+        ...cloneGraph(graphNodes, edges),
         structureName: "Priority Queue",
         structureItems: [`Edge ${e.from}-${e.to} (w=${e.weight})`, `MST Cost = ${total}`],
       },
@@ -604,12 +631,16 @@ export const TOPO_CODE: CodeLine[] = [
   { line: 3, text: "while queue: pop u, append to order, decrement neighbors" },
 ];
 
-export function* topologicalSortGenerator(): Generator<
+export function* topologicalSortGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const dagEdges: GraphEdgeData[] = [
+  const { nodes: graphNodes } = getGraphSubset(input);
+  const idSet = new Set(graphNodes.map((n) => n.id));
+  const allDagEdges: GraphEdgeData[] = [
     { from: "A", to: "B", directed: true, state: "idle" },
     { from: "A", to: "C", directed: true, state: "idle" },
     { from: "B", to: "D", directed: true, state: "idle" },
@@ -617,9 +648,16 @@ export function* topologicalSortGenerator(): Generator<
     { from: "C", to: "E", directed: true, state: "idle" },
     { from: "D", to: "F", directed: true, state: "idle" },
     { from: "E", to: "F", directed: true, state: "idle" },
+    { from: "D", to: "G", directed: true, state: "idle" },
+    { from: "F", to: "G", directed: true, state: "idle" },
+    { from: "E", to: "H", directed: true, state: "idle" },
+    { from: "G", to: "H", directed: true, state: "idle" },
   ];
-  const indeg: Record<string, number> = { A: 0, B: 1, C: 1, D: 2, E: 1, F: 2 };
-  const queue = ["A"];
+  const dagEdges = allDagEdges.filter((e) => idSet.has(e.from) && idSet.has(e.to));
+  const indeg: Record<string, number> = {};
+  for (const n of graphNodes) indeg[n.id] = 0;
+  for (const e of dagEdges) indeg[e.to]++;
+  const queue = graphNodes.filter((n) => indeg[n.id] === 0).map((n) => n.id);
   const order: string[] = [];
 
   while (queue.length > 0) {
@@ -640,7 +678,7 @@ export function* topologicalSortGenerator(): Generator<
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, dagEdges, indeg),
+        ...cloneGraph(graphNodes, dagEdges, indeg),
         structureName: "Queue",
         structureItems: [`Order: ${order.join(" → ")}`, ...queue.map((q) => `Ready: ${q}`)],
       },
