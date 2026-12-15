@@ -112,4 +112,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 <div align="center">
   Built with Next.js, TypeScript, Tailwind CSS, Framer Motion, Zustand &amp; Supabase.
+  <br />
+  <sub>© 2026 <strong>AlgoVerse</strong> · Created by Aditya Swaroop. All rights reserved. See <a href="./LICENSE">LICENSE</a>.</sub>
 </div>

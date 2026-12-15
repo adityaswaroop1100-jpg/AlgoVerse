@@ -32,8 +32,8 @@ export function Footer() {
             <AlgoVerseLogo size="sm" />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
-            Learn it. See it. Play it. An open visual toolkit for university
-            exams and technical placements — no login, no gates.
+            Learn it. See it. Play it. An interactive visual platform for
+            university exams and technical placements.
           </p>
         </div>
 
@@ -44,7 +44,13 @@ export function Footer() {
 
       <div className="border-t border-[var(--border-subtle)]">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[var(--text-muted)] sm:px-6">
-          <span>AlgoVerse · Built for clarity &amp; recognition</span>
+          <span>
+            © {new Date().getFullYear()} AlgoVerse by{" "}
+            <strong className="font-semibold text-[var(--text-secondary)]">
+              Aditya Swaroop
+            </strong>
+            . All rights reserved.
+          </span>
           <span className="font-mono">Press / anywhere to search</span>
         </div>
       </div>

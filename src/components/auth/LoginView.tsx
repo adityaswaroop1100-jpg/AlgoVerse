@@ -538,6 +538,9 @@ export function LoginView() {
                 </>
               )}
             </p>
+            <p className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-center text-[11px] text-[var(--text-muted)]">
+              © 2026 AlgoVerse · Created by Aditya Swaroop. All rights reserved.
+            </p>
           </div>
         </motion.div>
       </div>
