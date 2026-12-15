@@ -1,5 +1,6 @@
 import type { ZoneId } from "@/lib/zones";
 import { ALGORITHM_ENRICHMENTS } from "./algorithmEnrichments";
+import { COMPLETE_ALGO_CODE } from "./algorithmCompleteCode";
 
 export type AlgoTier = "must-know" | "important" | "good-to-know";
 export type AlgoDifficulty = "Easy" | "Medium" | "Hard";
@@ -1349,7 +1350,7 @@ function hydrateAlgorithm(seed: RawAlgoSeed): AlgorithmRecord {
         difference: `${seed.name} improves structure or asymptotic efficiency (${seed.timeAvg}) over naive enumeration.`,
       },
     ],
-    code: rich?.code ?? seed.code ?? {
+    code: COMPLETE_ALGO_CODE[seed.slug] ?? rich?.code ?? seed.code ?? {
       python: `# ${seed.name} (${seed.timeAvg} time, ${seed.space} space)
 def ${seed.slug.replace(/-/g, "_")}(data):
     # 1. Initialize state

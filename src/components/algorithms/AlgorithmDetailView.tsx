@@ -636,6 +636,48 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                 </GlassCard>
               </div>
             )}
+
+            {/* Easy-to-Learn 10-Second Summary Card */}
+            <GlassCard className="rounded-[22px] p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[var(--accent-primary)]">
+                  <Lightbulb className="h-4.5 w-4.5" />
+                  <h3 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                    Quick Summary — Remember {algo.name} in 10 Seconds
+                  </h3>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+                  Avg {algo.timeAvg} · Space {algo.space}
+                </span>
+              </div>
+
+              <div className="grid gap-3.5 sm:grid-cols-3">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+                    One-Line Rule
+                  </span>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                    {algo.tagline}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
+                    Use It When
+                  </span>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    {algo.whenToUse[0]}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FB7185]">
+                    Watch Out For
+                  </span>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    {algo.avoidWhen[0] ?? algo.commonTrap}
+                  </p>
+                </div>
+              </div>
+            </GlassCard>
           </div>
         )}
 
@@ -643,6 +685,16 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
         {activeTab === "code" && (
           <div className="flex flex-col gap-5">
             <GlassCard className="overflow-hidden rounded-[22px] p-5 sm:p-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                <div>
+                  <h3 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                    Complete Runnable Implementation
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Full working code with sample input &amp; output — ready to copy and run in Python, C++, or Java.
+                  </p>
+                </div>
+              </div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   {(["python", "cpp", "java"] as const).map((lang) => (
