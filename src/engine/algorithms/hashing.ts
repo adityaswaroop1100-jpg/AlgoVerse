@@ -72,12 +72,17 @@ export const COLLISION_CODE: CodeLine[] = [
   { line: 4, text: "  table[idx] = key" },
 ];
 
-export function* collisionHandlingGenerator(): Generator<
+export function* collisionHandlingGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const keys = [14, 21, 28, 15, 22];
+  const keys =
+    input && input.length >= 3
+      ? input.slice(0, 7)
+      : [14, 21, 28, 15, 22];
   const slots: (number | null)[] = Array(7).fill(null);
   let probes = 0;
 
@@ -131,12 +136,15 @@ export const KMP_CODE: CodeLine[] = [
   { line: 5, text: "  else: i++" },
 ];
 
-export function* kmpGenerator(): Generator<
+export function* kmpGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const text = "ABABDABACDABABCABAB".slice(0, 10); // ABABDABACD
+  const tLen = Math.max(7, Math.min(14, input?.length ?? 10));
+  const text = "ABABDABACDABABCABAB".slice(0, tLen);
   const pat = "ABABC";
   const lps = [0, 0, 1, 2, 0];
   let i = 0;
@@ -194,12 +202,15 @@ export const RABIN_KARP_CODE: CodeLine[] = [
   { line: 4, text: "  winHash = rollHash(winHash, outChar, inChar)" },
 ];
 
-export function* rabinKarpGenerator(): Generator<
+export function* rabinKarpGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const text = "ALGO_VERSE";
+  const tLen = Math.max(6, Math.min(14, input?.length ?? 10));
+  const text = "ALGO_VERSE_DSA".slice(0, tLen);
   const pat = "VER";
   const hashOf = (s: string) =>
     s.split("").reduce((acc, ch) => acc + ch.charCodeAt(0) - 64, 0);

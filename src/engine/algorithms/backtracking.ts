@@ -189,13 +189,18 @@ export const SUBSET_SUM_CODE: CodeLine[] = [
   { line: 4, text: "  try include nums[idx], then exclude nums[idx]" },
 ];
 
-export function* subsetSumGenerator(): Generator<
+export function* subsetSumGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const nums = [3, 5, 2, 6];
-  const target = 8;
+  const nums =
+    input && input.length >= 3
+      ? input.slice(0, 6)
+      : [3, 5, 2, 6];
+  const target = nums.length >= 2 ? nums[0] + nums[1] : 8;
 
   yield {
     data: {

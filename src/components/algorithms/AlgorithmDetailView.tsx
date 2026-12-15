@@ -76,29 +76,57 @@ function getVisualizerSizeConfig(
     case "prim":
     case "kruskal":
     case "topological-sort":
+    case "a-star":
       return { min: 4, max: 8, defaultSize: 6, label: "Graph Nodes", supportsResize: true };
     case "floyd-warshall":
       return { min: 3, max: 6, defaultSize: 4, label: "Matrix Nodes", supportsResize: true };
     case "union-find":
       return { min: 4, max: 12, defaultSize: 7, label: "Elements", supportsResize: true };
     case "tree-traversals":
+    case "bst-ops":
       return { min: 3, max: 7, defaultSize: 7, label: "Tree Nodes", supportsResize: true };
+    case "avl-rotations":
+      return { min: 3, max: 7, defaultSize: 3, label: "AVL Nodes", supportsResize: true };
+    case "binary-heap":
+      return { min: 4, max: 7, defaultSize: 4, label: "Heap Nodes", supportsResize: true };
+    case "trie":
+      return { min: 3, max: 6, defaultSize: 3, label: "Characters", supportsResize: true };
     case "fibonacci-dp":
       return { min: 4, max: 12, defaultSize: 7, label: "Terms (n)", supportsResize: true };
     case "knapsack-01":
+    case "fractional-knapsack":
       return { min: 3, max: 6, defaultSize: 3, label: "Items", supportsResize: true };
+    case "lcs":
+    case "edit-distance":
+      return { min: 3, max: 6, defaultSize: 3, label: "String Length", supportsResize: true };
+    case "matrix-chain":
+      return { min: 3, max: 5, defaultSize: 3, label: "Matrices", supportsResize: true };
     case "lis":
       return { min: 3, max: 10, defaultSize: 7, label: "Elements", supportsResize: true };
     case "coin-change":
       return { min: 4, max: 11, defaultSize: 6, label: "Target Amount", supportsResize: true };
     case "activity-selection":
       return { min: 3, max: 8, defaultSize: 5, label: "Activities", supportsResize: true };
+    case "job-sequencing":
+      return { min: 3, max: 6, defaultSize: 4, label: "Jobs", supportsResize: true };
+    case "huffman-coding":
+      return { min: 3, max: 6, defaultSize: 4, label: "Symbols", supportsResize: true };
     case "n-queens":
       return { min: 4, max: 6, defaultSize: 4, label: "Queens (N×N)", supportsResize: true };
+    case "subset-sum":
+      return { min: 3, max: 6, defaultSize: 4, label: "Numbers", supportsResize: true };
+    case "sudoku-solver":
+    case "rat-in-a-maze":
+      return { min: 4, max: 6, defaultSize: 4, label: "Grid Size", supportsResize: true };
     case "hash-tables":
       return { min: 3, max: 10, defaultSize: 6, label: "Keys", supportsResize: true };
+    case "collision-handling":
+      return { min: 3, max: 7, defaultSize: 5, label: "Keys", supportsResize: true };
+    case "kmp":
+    case "rabin-karp":
+      return { min: 6, max: 14, defaultSize: 10, label: "Text Length", supportsResize: true };
     default:
-      return { min: 4, max: 8, defaultSize: 6, label: "Elements", supportsResize: false };
+      return { min: 4, max: 8, defaultSize: 6, label: "Elements", supportsResize: true };
   }
 }
 

@@ -155,19 +155,26 @@ export const FRAC_KNAP_CODE: CodeLine[] = [
   { line: 2, text: "for item in items: take full item if it fits, else take fraction" },
 ];
 
-export function* fractionalKnapsackGenerator(): Generator<
+export function* fractionalKnapsackGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const items = [
+  const allItems = [
     { name: "Gold", w: 10, v: 60, ratio: 6 },
     { name: "Silver", w: 20, v: 100, ratio: 5 },
     { name: "Bronze", w: 30, v: 120, ratio: 4 },
+    { name: "Copper", w: 15, v: 45, ratio: 3 },
+    { name: "Iron", w: 25, v: 50, ratio: 2 },
+    { name: "Tin", w: 10, v: 10, ratio: 1 },
   ];
+  const count = Math.max(3, Math.min(allItems.length, input?.length ?? 3));
+  const items = allItems.slice(0, count);
   let rem = 50;
   let total = 0;
-  const taken: (string | null)[] = [null, null, null];
+  const taken: (string | null)[] = items.map(() => null);
 
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
@@ -210,17 +217,23 @@ export const JOB_SEQ_CODE: CodeLine[] = [
   { line: 2, text: "for job in jobs: place in latest free slot <= job.deadline" },
 ];
 
-export function* jobSequencingGenerator(): Generator<
+export function* jobSequencingGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const jobs = [
+  const allJobs = [
     { id: "J1", profit: 100, dead: 2 },
     { id: "J2", profit: 60, dead: 1 },
     { id: "J3", profit: 40, dead: 2 },
     { id: "J4", profit: 20, dead: 3 },
+    { id: "J5", profit: 15, dead: 3 },
+    { id: "J6", profit: 10, dead: 2 },
   ];
+  const count = Math.max(3, Math.min(allJobs.length, input?.length ?? 4));
+  const jobs = allJobs.slice(0, count);
   const slots: (string | null)[] = [null, null, null];
   let profit = 0;
 

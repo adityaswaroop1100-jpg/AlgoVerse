@@ -88,43 +88,57 @@ export const BST_OPS_CODE: CodeLine[] = [
   { line: 4, text: "  else: go right" },
 ];
 
-export function* bstOpsGenerator(): Generator<
+export function* bstOpsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const path = ["50", "70", "60"];
-  const notes = [
-    "At root 50: target 60 > 50 -> steer RIGHT (eliminating entire left subtree!).",
-    "At node 70: target 60 < 70 -> steer LEFT.",
-    "Found 60 in just 3 comparisons — O(h) = O(log n)!",
-  ];
+  const count = Math.max(3, Math.min(BST_NODES.length, input?.length ?? 7));
+  const activeNodes = BST_NODES.slice(0, count);
+  const idSet = new Set(activeNodes.map((n) => n.id));
+  const activeEdges = BST_EDGES.filter((e) => idSet.has(e.from) && idSet.has(e.to));
+  const targetId = count >= 6 ? "60" : count >= 5 ? "40" : "70";
+  const path =
+    targetId === "60"
+      ? ["50", "70", "60"]
+      : targetId === "40"
+        ? ["50", "30", "40"]
+        : ["50", "70"];
 
   for (let i = 0; i < path.length; i++) {
     const curr = path[i];
+    const isLast = i === path.length - 1;
     const hl: Record<string, HighlightKind> = {};
     for (let k = 0; k < i; k++) hl[path[k]] = "visited";
-    hl[curr] = i === path.length - 1 ? "found" : "active";
+    hl[curr] = isLast ? "found" : "active";
+
+    const note = isLast
+      ? `Found ${targetId} in ${i + 1} comparisons across ${count} BST nodes — O(h) = O(log n)!`
+      : Number(targetId) > Number(curr)
+        ? `At node ${curr}: target ${targetId} > ${curr} -> steer RIGHT (eliminating left subtree!).`
+        : `At node ${curr}: target ${targetId} < ${curr} -> steer LEFT.`;
 
     yield {
       data: {
         kind: "graph",
-        nodes: BST_NODES.map((n) => ({ ...n })),
-        edges: BST_EDGES.map((e) => ({
+        nodes: activeNodes.map((n) => ({ ...n })),
+        edges: activeEdges.map((e) => ({
           ...e,
           state:
-            (e.from === "50" && e.to === "70" && i >= 1) ||
-            (e.from === "70" && e.to === "60" && i >= 2)
+            (i >= 1 && e.from === path[0] && e.to === path[1]) ||
+            (i >= 2 && e.from === path[1] && e.to === path[2])
               ? "path"
               : "idle",
         })),
         structureName: "Stack",
-        structureItems: [`Target: 60`, ...path.slice(0, i + 1).map((x) => `Visited ${x}`)],
+        structureItems: [`Target: ${targetId}`, ...path.slice(0, i + 1).map((x) => `Visited ${x}`)],
       },
       highlights: hl,
       pointers: [],
-      codeLine: i === 2 ? 2 : i === 0 ? 4 : 3,
-      note: notes[i],
+      codeLine: isLast ? 2 : Number(targetId) > Number(curr) ? 4 : 3,
+      note,
       metrics: { comparisons: i + 1, swaps: 0 },
     };
   }
@@ -137,11 +151,15 @@ export const AVL_CODE: CodeLine[] = [
   { line: 3, text: "rightRotate(30) -> 20 becomes balanced root" },
 ];
 
-export function* avlRotationsGenerator(): Generator<
+export function* avlRotationsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
+  const count = Math.max(3, Math.min(7, input?.length ?? 3));
+
   yield {
     data: {
       kind: "graph",
@@ -151,7 +169,7 @@ export function* avlRotationsGenerator(): Generator<
       ],
       edges: [{ from: "30", to: "20", state: "idle" }],
       structureName: "Stack",
-      structureItems: ["Balanced AVL", "Next: insert(10)"],
+      structureItems: [`Target nodes: ${count}`, "Next: insert(10)"],
     },
     highlights: { "30": "sorted", "20": "sorted" },
     pointers: [],
@@ -202,9 +220,125 @@ export function* avlRotationsGenerator(): Generator<
     highlights: { "20": "sorted", "10": "sorted", "30": "sorted" },
     pointers: [],
     codeLine: 3,
-    note: "Right Rotation lifts 20 to root and drops 30 as its right child — tree is balanced in O(1)!",
+    note: "Right Rotation lifts 20 to root and drops 30 as its right child — 3-node tree balanced in O(1)!",
     metrics: { comparisons: 2, swaps: 1 },
   };
+
+  if (count >= 4) {
+    yield {
+      data: {
+        kind: "graph",
+        nodes: [
+          { id: "20", label: "20", x: 260, y: 55, distance: "bf:-1" },
+          { id: "10", label: "10", x: 150, y: 145, distance: "bf:0" },
+          { id: "30", label: "30", x: 370, y: 145, distance: "bf:-1" },
+          { id: "40", label: "40", x: 430, y: 235, distance: "bf:0" },
+        ],
+        edges: [
+          { from: "20", to: "10", state: "idle" },
+          { from: "20", to: "30", state: "idle" },
+          { from: "30", to: "40", state: "visited" },
+        ],
+        structureName: "Stack",
+        structureItems: ["insert(40)", "bf(20) = -1 (Valid)"],
+      },
+      highlights: { "20": "sorted", "10": "sorted", "30": "sorted", "40": "active" },
+      pointers: [],
+      codeLine: 1,
+      note: "Insert 40 -> goes right of 30. All balance factors remain in [-1, +1]!",
+      metrics: { comparisons: 3, swaps: 1 },
+    };
+  }
+
+  if (count >= 5) {
+    yield {
+      data: {
+        kind: "graph",
+        nodes: [
+          { id: "20", label: "20", x: 240, y: 50, distance: "bf:-2" },
+          { id: "10", label: "10", x: 130, y: 130, distance: "bf:0" },
+          { id: "30", label: "30", x: 340, y: 130, distance: "bf:-2" },
+          { id: "40", label: "40", x: 400, y: 205, distance: "bf:-1" },
+          { id: "50", label: "50", x: 455, y: 270, distance: "bf:0" },
+        ],
+        edges: [
+          { from: "20", to: "10", state: "idle" },
+          { from: "20", to: "30", state: "idle" },
+          { from: "30", to: "40", state: "active" },
+          { from: "40", to: "50", state: "active" },
+        ],
+        structureName: "Stack",
+        structureItems: ["RR Imbalance at 30", "leftRotate(30)"],
+      },
+      highlights: { "30": "swap", "40": "frontier", "50": "active" },
+      pointers: [],
+      codeLine: 2,
+      note: "Insert 50 -> node 30 hits balance factor -2 (Right-Right imbalance!).",
+      metrics: { comparisons: 4, swaps: 1 },
+    };
+
+    yield {
+      data: {
+        kind: "graph",
+        nodes: [
+          { id: "20", label: "20", x: 250, y: 55, distance: "bf:-1" },
+          { id: "10", label: "10", x: 140, y: 150, distance: "bf:0" },
+          { id: "40", label: "40", x: 365, y: 150, distance: "bf:0" },
+          { id: "30", label: "30", x: 305, y: 240, distance: "bf:0" },
+          { id: "50", label: "50", x: 425, y: 240, distance: "bf:0" },
+        ],
+        edges: [
+          { from: "20", to: "10", state: "idle" },
+          { from: "20", to: "40", state: "path" },
+          { from: "40", to: "30", state: "path" },
+          { from: "40", to: "50", state: "path" },
+        ],
+        structureName: "Stack",
+        structureItems: ["Left Rotation Done", "5 nodes balanced"],
+      },
+      highlights: { "20": "sorted", "10": "sorted", "40": "sorted", "30": "sorted", "50": "sorted" },
+      pointers: [],
+      codeLine: 3,
+      note: "Left Rotation at 30 lifts 40 as parent of (30, 50) — 5-node AVL tree balanced!",
+      metrics: { comparisons: 4, swaps: 2 },
+    };
+  }
+
+  if (count >= 6) {
+    yield {
+      data: {
+        kind: "graph",
+        nodes: [
+          { id: "40", label: "40", x: 260, y: 50, distance: "bf:0" },
+          { id: "20", label: "20", x: 150, y: 135, distance: "bf:0" },
+          { id: "50", label: "50", x: 370, y: 135, distance: count >= 7 ? "bf:0" : "bf:-1" },
+          { id: "10", label: "10", x: 95, y: 230, distance: "bf:0" },
+          { id: "30", label: "30", x: 205, y: 230, distance: "bf:0" },
+          ...(count >= 7
+            ? [
+                { id: "45", label: "45", x: 315, y: 230, distance: "bf:0" },
+                { id: "60", label: "60", x: 425, y: 230, distance: "bf:0" },
+              ]
+            : [{ id: "60", label: "60", x: 425, y: 230, distance: "bf:0" }]),
+        ],
+        edges: [
+          { from: "40", to: "20", state: "path" },
+          { from: "40", to: "50", state: "path" },
+          { from: "20", to: "10", state: "idle" },
+          { from: "20", to: "30", state: "idle" },
+          ...(count >= 7 ? [{ from: "50", to: "45", state: "path" as const }] : []),
+          { from: "50", to: "60", state: "path" },
+        ],
+        structureName: "Stack",
+        structureItems: [`${count} nodes balanced`, "Height = O(log n)"],
+      },
+      highlights: { "40": "sorted", "20": "sorted", "50": "sorted", "10": "sorted", "30": "sorted", "60": "sorted", "45": "sorted" },
+      pointers: [],
+      codeLine: 3,
+      note: `Inserted ${count >= 7 ? "60 & 45" : "60"} -> Left Rotation lifts 40 to root! All ${count} nodes stay height-balanced.`,
+      metrics: { comparisons: count, swaps: 3 },
+    };
+  }
 }
 
 // ===================== BINARY HEAP =====================
@@ -213,54 +347,72 @@ export const HEAP_CODE: CodeLine[] = [
   { line: 2, text: "while child > parent: swap(child, parent) // bubble up" },
 ];
 
-export function* binaryHeapGenerator(): Generator<
+export function* binaryHeapGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const states: { vals: [string, string, string, string]; active: string; note: string }[] = [
-    {
-      vals: ["80", "55", "65", "95"],
-      active: "n3",
-      note: "Insert 95 at next complete-tree leaf slot (index 3).",
-    },
-    {
-      vals: ["80", "95", "65", "55"],
-      active: "n1",
-      note: "95 > parent 55 -> bubble 95 up to index 1!",
-    },
-    {
-      vals: ["95", "80", "65", "55"],
-      active: "n0",
-      note: "95 > root 80 -> bubble 95 to root! Max-Heap restored in O(log n).",
-    },
+  const count = Math.max(4, Math.min(7, input?.length ?? 4));
+  const seed = input && input.length >= 4 ? input.slice(0, count) : [80, 55, 65, 95, 42, 70, 99].slice(0, count);
+  const coords = [
+    { x: 260, y: 55 },
+    { x: 155, y: 145 },
+    { x: 365, y: 145 },
+    { x: 95, y: 235 },
+    { x: 215, y: 235 },
+    { x: 305, y: 235 },
+    { x: 425, y: 235 },
   ];
+  const heap: number[] = [];
+  let swaps = 0;
+  let cmp = 0;
 
-  for (let i = 0; i < states.length; i++) {
-    const s = states[i];
-    yield {
+  const buildSnapshot = (activeIdx: number, note: string, codeLine: number): StepSnapshot<GraphSnapshotData> => {
+    const nodes: GraphNodeData[] = heap.map((v, i) => ({
+      id: `n${i}`,
+      label: String(v),
+      x: coords[i].x,
+      y: coords[i].y,
+    }));
+    const edges: GraphEdgeData[] = [];
+    for (let i = 1; i < heap.length; i++) {
+      const p = Math.floor((i - 1) / 2);
+      edges.push({ from: `n${p}`, to: `n${i}`, state: i === activeIdx ? "path" : "idle" });
+    }
+    return {
       data: {
         kind: "graph",
-        nodes: [
-          { id: "n0", label: s.vals[0], x: 260, y: 60 },
-          { id: "n1", label: s.vals[1], x: 160, y: 155 },
-          { id: "n2", label: s.vals[2], x: 360, y: 155 },
-          { id: "n3", label: s.vals[3], x: 110, y: 245 },
-        ],
-        edges: [
-          { from: "n0", to: "n1", state: i === 2 ? "path" : "idle" },
-          { from: "n0", to: "n2", state: "idle" },
-          { from: "n1", to: "n3", state: i === 1 ? "path" : "idle" },
-        ],
+        nodes,
+        edges,
         structureName: "Priority Queue",
-        structureItems: [`Array: [${s.vals.join(", ")}]`],
+        structureItems: [`Array (${heap.length}/${count}): [${heap.join(", ")}]`],
       },
-      highlights: { [s.active]: i === 2 ? "sorted" : "active" },
+      highlights: { [`n${activeIdx}`]: codeLine === 1 ? "active" : "sorted" },
       pointers: [],
-      codeLine: i === 0 ? 1 : 2,
-      note: s.note,
-      metrics: { comparisons: i + 1, swaps: i },
+      codeLine,
+      note,
+      metrics: { comparisons: cmp, swaps },
     };
+  };
+
+  for (const val of seed) {
+    heap.push(val);
+    let idx = heap.length - 1;
+    yield buildSnapshot(idx, `Push ${val} at leaf index ${idx}.`, 1);
+    while (idx > 0) {
+      const p = Math.floor((idx - 1) / 2);
+      cmp++;
+      if (heap[idx] > heap[p]) {
+        [heap[idx], heap[p]] = [heap[p], heap[idx]];
+        swaps++;
+        idx = p;
+        yield buildSnapshot(idx, `Bubble ${val} up: swapped with parent -> now at index ${idx}!`, 2);
+      } else {
+        break;
+      }
+    }
   }
 }
 
@@ -271,18 +423,22 @@ export const TRIE_CODE: CodeLine[] = [
   { line: 3, text: "mark curr.isEnd = true // O(L) lookup!" },
 ];
 
-export function* trieGenerator(): Generator<
+export function* trieGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
+  const len = Math.max(3, Math.min(6, input?.length ?? 3));
+  const word = "ALGOVE".slice(0, len);
   const nodes: GraphNodeData[] = [
-    { id: "root", label: "•", x: 260, y: 45 },
-    { id: "A", label: "A", x: 180, y: 120 },
-    { id: "B", label: "B", x: 340, y: 120 },
-    { id: "L", label: "L", x: 180, y: 195 },
-    { id: "G", label: "G*", x: 180, y: 265 },
-    { id: "F", label: "F", x: 340, y: 195 },
+    { id: "root", label: "•", x: 260, y: 40 },
+    { id: "A", label: "A", x: 170, y: 100 },
+    { id: "B", label: "B", x: 360, y: 100 },
+    { id: "L", label: "L", x: 170, y: 155 },
+    { id: "G", label: len === 3 ? "G*" : "G", x: 170, y: 210 },
+    { id: "F", label: "F", x: 360, y: 155 },
   ];
   const edges: GraphEdgeData[] = [
     { from: "root", to: "A", state: "idle" },
@@ -291,7 +447,17 @@ export function* trieGenerator(): Generator<
     { from: "L", to: "G", state: "idle" },
     { from: "B", to: "F", state: "idle" },
   ];
-  const walk = ["root", "A", "L", "G"];
+  const extraCoords = [
+    { id: "O", x: 170, y: 260, prev: "G" },
+    { id: "V", x: 260, y: 260, prev: "O" },
+    { id: "E", x: 350, y: 260, prev: "V" },
+  ];
+  for (let i = 3; i < len; i++) {
+    const c = extraCoords[i - 3];
+    nodes.push({ id: c.id, label: i === len - 1 ? `${c.id}*` : c.id, x: c.x, y: c.y });
+    edges.push({ from: c.prev, to: c.id, state: "idle" });
+  }
+  const walk = ["root", ...word.split("")];
 
   for (let i = 0; i < walk.length; i++) {
     const curr = walk[i];
@@ -301,7 +467,7 @@ export function* trieGenerator(): Generator<
     }
     const hl: Record<string, HighlightKind> = {};
     for (let k = 0; k < i; k++) hl[walk[k]] = "visited";
-    hl[curr] = curr === "G" ? "found" : "active";
+    hl[curr] = i === walk.length - 1 ? "found" : "active";
 
     yield {
       data: {
@@ -309,7 +475,7 @@ export function* trieGenerator(): Generator<
         nodes: nodes.map((n) => ({ ...n })),
         edges: edges.map((e) => ({ ...e })),
         structureName: "Queue",
-        structureItems: [`Prefix: "${walk.slice(1, i + 1).join("")}"`],
+        structureItems: [`Word: "${word}"`, `Prefix: "${walk.slice(1, i + 1).join("")}"`],
       },
       highlights: hl,
       pointers: [],

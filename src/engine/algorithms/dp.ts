@@ -141,13 +141,16 @@ export const LCS_CODE: CodeLine[] = [
   { line: 2, text: "else: dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])" },
 ];
 
-export function* lcsGenerator(): Generator<
+export function* lcsGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const s1 = "ACE";
-  const s2 = "ABCDE";
+  const len = Math.max(3, Math.min(6, input?.length ?? 3));
+  const s1 = "ACEBDF".slice(0, len);
+  const s2 = "ABCDEFFG".slice(0, len + 2);
   const rows = ["∅", ...s1.split("")];
   const cols = ["∅", ...s2.split("")];
   const dp: (number | null)[][] = rows.map((_, r) =>
@@ -255,13 +258,16 @@ export const EDIT_DIST_CODE: CodeLine[] = [
   { line: 2, text: "else: dp[i][j] = 1 + min(insert, delete, replace)" },
 ];
 
-export function* editDistanceGenerator(): Generator<
+export function* editDistanceGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const a = "CAT";
-  const b = "CUT";
+  const len = Math.max(3, Math.min(6, input?.length ?? 3));
+  const a = "CATALY".slice(0, len);
+  const b = "CUTELY".slice(0, len);
   const rows = ["∅", ...a.split("")];
   const cols = ["∅", ...b.split("")];
   const dp: (number | null)[][] = rows.map((_, r) =>
@@ -304,19 +310,51 @@ export const MATRIX_CHAIN_CODE: CodeLine[] = [
   { line: 3, text: "    dp[i][j] = min(dp[i][k] + dp[k+1][j] + p[i-1]*p[k]*p[j])" },
 ];
 
-export function* matrixChainGenerator(): Generator<
+export function* matrixChainGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<DPSnapshotData>,
   void,
   unknown
 > {
-  const p = [10, 30, 5, 60]; // 3 matrices: 10x30, 30x5, 5x60
-  const labels = ["M1", "M2", "M3"];
-  const dp: (number | null)[][] = [
-    [0, null, null],
-    [null, 0, null],
-    [null, null, 0],
-  ];
+  const mCount = Math.max(3, Math.min(5, input?.length ?? 3));
+  const p = [10, 30, 5, 60, 20, 40].slice(0, mCount + 1);
+  const labels = Array.from({ length: mCount }, (_, i) => `M${i + 1}`);
+  const dp: (number | null)[][] = Array.from({ length: mCount }, (_, r) =>
+    Array.from({ length: mCount }, (_, c) => (r === c ? 0 : null))
+  );
 
+  for (let len = 2; len <= mCount; len++) {
+    for (let i = 0; i <= mCount - len; i++) {
+      const j = i + len - 1;
+      let best = Infinity;
+      let bestK = i;
+      for (let k = i; k < j; k++) {
+        const cost = (dp[i][k] as number) + (dp[k + 1][j] as number) + p[i] * p[k + 1] * p[j + 1];
+        if (cost < best) {
+          best = cost;
+          bestK = k;
+        }
+      }
+      dp[i][j] = best;
+      yield {
+        data: {
+          kind: "dp",
+          rowLabels: labels,
+          colLabels: labels,
+          table: dp.map((r) => [...r]),
+          activeCell: [i, j],
+          dependencies: [[i, bestK], [bestK + 1, j]],
+        },
+        highlights: {},
+        pointers: [],
+        codeLine: 3,
+        note: `Best split for M${i + 1}..M${j + 1} is at k=${bestK + 1}: cost = ${best.toLocaleString()}.`,
+        metrics: { comparisons: j - i, swaps: 0 },
+      };
+    }
+  }
+  return;
   const steps: { i: number; j: number; val: number; deps: [number, number][]; note: string }[] = [
     { i: 0, j: 1, val: 10 * 30 * 5, deps: [[0, 0], [1, 1]], note: "Cost(M1×M2) = 10×30×5 = 1,500." },
     { i: 1, j: 2, val: 30 * 5 * 60, deps: [[1, 1], [2, 2]], note: "Cost(M2×M3) = 30×5×60 = 9,000." },

@@ -700,35 +700,50 @@ export const A_STAR_CODE: CodeLine[] = [
   { line: 4, text: "  relax neighbors with f(v) = g(v) + h(v)" },
 ];
 
-export function* aStarGenerator(): Generator<
+export function* aStarGenerator(
+  input?: number[]
+): Generator<
   StepSnapshot<GraphSnapshotData>,
   void,
   unknown
 > {
-  const h: Record<string, number> = { A: 7, B: 5, C: 5, D: 2, E: 1, F: 0 };
-  const pathOrder = ["A", "C", "D", "F"];
-  const g: Record<string, number | string> = { A: "0+7", B: "4+5", C: "2+5", D: "5+2", E: "10+1", F: "7+0" };
-  const edges = WEIGHTED_EDGES.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
+  const { nodes: graphNodes, edges: rawEdges } = getGraphSubset(input);
+  const goalId = graphNodes[graphNodes.length - 1].id;
+  const h: Record<string, number> = { A: 7, B: 5, C: 5, D: 2, E: 1, F: 0, G: 2, H: 0 };
+  const fullPath =
+    graphNodes.length >= 8
+      ? ["A", "C", "D", "F", "H"]
+      : graphNodes.length >= 7
+        ? ["A", "C", "D", "F", "G"]
+        : graphNodes.length >= 6
+          ? ["A", "C", "D", "F"]
+          : graphNodes.length >= 5
+            ? ["A", "C", "E"]
+            : ["A", "C", "D"];
+  const g: Record<string, number | string> = {
+    A: "0+7", B: "4+5", C: "2+5", D: "5+2", E: "10+1", F: "7+0", G: "10+2", H: "9+0",
+  };
+  const edges = rawEdges.map((e) => ({ ...e, state: "idle" as GraphEdgeData["state"] }));
 
-  for (let i = 0; i < pathOrder.length; i++) {
-    const curr = pathOrder[i];
+  for (let i = 0; i < fullPath.length; i++) {
+    const curr = fullPath[i];
     if (i > 0) {
-      const prev = pathOrder[i - 1];
+      const prev = fullPath[i - 1];
       const e = edges.find(
         (x) => (x.from === prev && x.to === curr) || (x.from === curr && x.to === prev)
       );
       if (e) e.state = "path";
     }
     const hl: Record<string, HighlightKind> = {};
-    for (let k = 0; k < i; k++) hl[pathOrder[k]] = "sorted";
-    hl[curr] = curr === "F" ? "found" : "active";
+    for (let k = 0; k < i; k++) hl[fullPath[k]] = "sorted";
+    hl[curr] = curr === goalId ? "found" : "active";
 
     yield {
       data: {
         kind: "graph",
-        ...cloneGraph(BASE_NODES, edges, g),
+        ...cloneGraph(graphNodes, edges, g),
         structureName: "Priority Queue",
-        structureItems: [`Goal: F`, `Current: ${curr} (h=${h[curr]})`],
+        structureItems: [`Goal: ${goalId}`, `Current: ${curr} (h=${h[curr] ?? 0})`],
       },
       highlights: hl,
       pointers: [],
