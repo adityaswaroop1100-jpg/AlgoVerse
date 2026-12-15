@@ -175,6 +175,15 @@ function AmbientAestheticLayer() {
             "radial-gradient(circle, rgba(224, 122, 47, 0.13) 0%, rgba(224, 122, 47, 0) 70%)",
         }}
       />
+      {/* Breathing aurora orb — center indigo depth */}
+      <div
+        className="animate-aurora absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px] [html[data-theme='light']_&]:opacity-45"
+        style={{
+          animationDelay: "-4s",
+          background:
+            "radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0) 70%)",
+        }}
+      />
     </div>
   );
 }

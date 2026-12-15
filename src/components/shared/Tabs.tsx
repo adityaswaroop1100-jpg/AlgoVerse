@@ -40,7 +40,7 @@ export function Tabs<T extends string = string>({
             className={cn(
               "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-all cursor-pointer",
               active
-                ? "bg-[var(--accent-primary)] text-white shadow-[var(--glow-primary)]"
+                ? "bg-gradient-to-r from-[#E07A2F] to-[#D97706] text-white shadow-[0_4px_14px_rgba(224,122,47,0.32),inset_0_1px_0_rgba(255,255,255,0.25)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
             )}
           >

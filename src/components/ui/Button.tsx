@@ -11,7 +11,7 @@ export interface ButtonProps extends Omit<HTMLMotionProps<"button">, "ref"> {
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-gradient-to-r from-[#E07A2F] to-[#C2410C] hover:brightness-110 text-white shadow-[var(--glow-primary)] border border-[#FBBF24]/30",
+    "bg-gradient-to-r from-[#E07A2F] via-[#EA580C] to-[#D97706] hover:brightness-110 text-white shadow-[0_6px_20px_rgba(224,122,47,0.3),inset_0_1px_0_rgba(255,255,255,0.28)] border border-[#FBBF24]/35",
   secondary:
     "bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-xs",
   outline:

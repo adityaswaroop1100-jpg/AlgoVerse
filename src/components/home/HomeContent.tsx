@@ -40,24 +40,28 @@ const HERO_STATS = [
     title: `${ALGORITHMS.length} Algorithms`,
     sub: "Visualizers, guides & lectures",
     href: "/algorithms",
+    accent: "border-[#E07A2F]/35 bg-gradient-to-br from-[#E07A2F]/22 to-[#FBBF24]/10 text-[#E07A2F] [html[data-theme='light']_&]:border-[#EA580C]/25 [html[data-theme='light']_&]:from-[#EA580C]/15 [html[data-theme='light']_&]:to-[#F59E0B]/10 [html[data-theme='light']_&]:text-[#EA580C]",
   },
   {
     icon: Layers,
     title: `${SCENARIOS.length} Scenarios`,
     sub: "Real exam & placement cases",
     href: "/scenarios",
+    accent: "border-[#38BDF8]/35 bg-gradient-to-br from-[#38BDF8]/22 to-[#0284C7]/10 text-[#38BDF8] [html[data-theme='light']_&]:border-[#0284C7]/25 [html[data-theme='light']_&]:from-[#0284C7]/15 [html[data-theme='light']_&]:to-[#38BDF8]/10 [html[data-theme='light']_&]:text-[#0284C7]",
   },
   {
     icon: Briefcase,
     title: `${COMPANY_PLACEMENTS.length} Top Companies`,
     sub: "Verified rounds & DSA roadmaps",
     href: "/placement",
+    accent: "border-[#34D399]/35 bg-gradient-to-br from-[#34D399]/22 to-[#059669]/10 text-[#34D399] [html[data-theme='light']_&]:border-[#16A34A]/25 [html[data-theme='light']_&]:from-[#16A34A]/15 [html[data-theme='light']_&]:to-[#34D399]/10 [html[data-theme='light']_&]:text-[#16A34A]",
   },
   {
     icon: Trophy,
     title: "Progress Report",
     sub: "Track mastery, XP & streaks",
     href: "/report",
+    accent: "border-[#FBBF24]/35 bg-gradient-to-br from-[#FBBF24]/22 to-[#F59E0B]/10 text-[#FBBF24] [html[data-theme='light']_&]:border-[#D97706]/25 [html[data-theme='light']_&]:from-[#D97706]/15 [html[data-theme='light']_&]:to-[#FBBF24]/10 [html[data-theme='light']_&]:text-[#D97706]",
   },
 ] as const;
 
@@ -435,7 +439,7 @@ export function HomeContent() {
                 className="glass-panel group flex items-center justify-between gap-3 rounded-xl p-3.5 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/45 hover:shadow-[var(--shadow-elevated)]"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E07A2F]/25 bg-[#E07A2F]/12 text-[var(--accent-primary)]">
+                  <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-xs transition-transform group-hover:scale-105", stat.accent)}>
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
