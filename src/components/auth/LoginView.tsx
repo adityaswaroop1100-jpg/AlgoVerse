@@ -82,6 +82,7 @@ export function LoginView() {
   const [password, setPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
+  const [resetCooldownUntil, setResetCooldownUntil] = React.useState<number>(0);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [infoMsg, setInfoMsg] = React.useState<string | null>(null);
 
@@ -164,6 +165,11 @@ export function LoginView() {
         router.push("/");
       }
     } else {
+      if (password.length < 8) {
+        setBusy(false);
+        setErrorMsg("Password must be at least 8 characters long.");
+        return;
+      }
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
@@ -187,6 +193,11 @@ export function LoginView() {
   const handleForgotPassword = async () => {
     setErrorMsg(null);
     setInfoMsg(null);
+    if (Date.now() < resetCooldownUntil) {
+      const secs = Math.ceil((resetCooldownUntil - Date.now()) / 1000);
+      setErrorMsg(`Please wait ${secs}s before requesting another reset email.`);
+      return;
+    }
     if (!email.trim()) {
       setErrorMsg("Enter your email address above first to receive a reset link.");
       return;
@@ -201,8 +212,12 @@ export function LoginView() {
       redirectTo: `${window.location.origin}/`,
     });
     setBusy(false);
-    if (error) setErrorMsg(error.message);
-    else setInfoMsg("Password reset email sent. Check your inbox.");
+    if (error) {
+      setErrorMsg(error.message);
+    } else {
+      setResetCooldownUntil(Date.now() + 60_000);
+      setInfoMsg("Password reset email sent. Check your inbox.");
+    }
   };
 
   const handleGuestContinue = () => {
@@ -392,6 +407,7 @@ export function LoginView() {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
@@ -405,6 +421,8 @@ export function LoginView() {
                 <input
                   type={showPassword ? "text" : "password"}
                   required
+                  minLength={mode === "signup" ? 8 : undefined}
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"

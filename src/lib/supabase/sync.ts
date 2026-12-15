@@ -33,18 +33,34 @@ export interface LoginEventRow {
   logged_in_at: string;
 }
 
+function sanitizeSafeUrl(raw: string | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function clampNonNegInt(value: number, fallback = 0): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.max(0, Math.floor(value));
+}
+
 function extractUserMeta(user: User) {
   const provider =
     (user.app_metadata?.provider as string | undefined) ?? "email";
-  const fullName =
+  const rawName =
     (user.user_metadata?.full_name as string | undefined) ??
     (user.user_metadata?.name as string | undefined) ??
     user.email?.split("@")[0] ??
     "Learner";
-  const avatarUrl =
+  const fullName = rawName.trim().slice(0, 120) || "Learner";
+  const avatarUrl = sanitizeSafeUrl(
     (user.user_metadata?.avatar_url as string | undefined) ??
-    (user.user_metadata?.picture as string | undefined) ??
-    null;
+      (user.user_metadata?.picture as string | undefined)
+  );
 
   return { provider, fullName, avatarUrl };
 }
@@ -116,6 +132,16 @@ export async function pushProgressToSupabase(
     (s) => s === "mastered"
   ).length;
 
+  const safeXp = clampNonNegInt(data.xp, 0);
+  const safeStreak = clampNonNegInt(data.streak, 0);
+  const safeLevel = Math.max(1, clampNonNegInt(data.level, 1));
+  const safeSolvedScenarios = data.solvedScenarios.slice(0, 500);
+  const safeBookmarks = data.bookmarks.slice(0, 500);
+  const safeWeakTopics = data.weakTopics.slice(0, 200);
+  const safeQuizHistory = data.quizHistory.slice(0, 300);
+  const safeStudyPlanChecks = data.studyPlanChecks.slice(0, 300);
+  const safeRecentActivity = data.recentActivity.slice(0, 100);
+
   const { error: profileErr } = await supabase
     .from("algoverse_profiles")
     .upsert(
@@ -125,19 +151,19 @@ export async function pushProgressToSupabase(
         full_name: fullName,
         avatar_url: avatarUrl,
         auth_provider: provider,
-        xp: data.xp,
-        streak: data.streak,
-        level: data.level,
+        xp: safeXp,
+        streak: safeStreak,
+        level: safeLevel,
         learning_path: data.learningPath,
         preferred_code_lang: data.preferredCodeLang,
-        last_visited_slug: data.lastVisitedSlug,
-        last_visited_name: data.lastVisitedName,
+        last_visited_slug: data.lastVisitedSlug.slice(0, 120),
+        last_visited_name: data.lastVisitedName.slice(0, 160),
         daily_challenge_solved_date: data.dailyChallengeSolvedDate,
         algorithms_started_count: algorithmsStartedCount,
         algorithms_mastered_count: algorithmsMasteredCount,
-        scenarios_solved_count: data.solvedScenarios.length,
-        quizzes_completed_count: data.quizHistory.length,
-        study_plan_completed_count: data.studyPlanChecks.length,
+        scenarios_solved_count: safeSolvedScenarios.length,
+        quizzes_completed_count: safeQuizHistory.length,
+        study_plan_completed_count: safeStudyPlanChecks.length,
         updated_at: now,
       },
       { onConflict: "user_id" }
@@ -151,13 +177,13 @@ export async function pushProgressToSupabase(
       {
         user_id: user.id,
         algorithm_status: data.algorithmStatus,
-        solved_scenarios: data.solvedScenarios,
-        bookmarks: data.bookmarks,
-        weak_topics: data.weakTopics,
-        quiz_history: data.quizHistory,
+        solved_scenarios: safeSolvedScenarios,
+        bookmarks: safeBookmarks,
+        weak_topics: safeWeakTopics,
+        quiz_history: safeQuizHistory,
         arcade_high_scores: data.arcadeHighScores,
-        study_plan_checks: data.studyPlanChecks,
-        recent_activity: data.recentActivity,
+        study_plan_checks: safeStudyPlanChecks,
+        recent_activity: safeRecentActivity,
         updated_at: now,
       },
       { onConflict: "user_id" }

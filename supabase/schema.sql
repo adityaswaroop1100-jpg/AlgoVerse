@@ -11,20 +11,20 @@ create table if not exists public.algoverse_profiles (
   avatar_url text,
   auth_provider text default 'email',
   last_login_at timestamptz not null default now(),
-  login_count integer not null default 1,
-  xp integer not null default 0,
-  streak integer not null default 0,
-  level integer not null default 1,
+  login_count integer not null default 1 check (login_count >= 1),
+  xp integer not null default 0 check (xp >= 0),
+  streak integer not null default 0 check (streak >= 0),
+  level integer not null default 1 check (level >= 1),
   learning_path text not null default 'exam',
   preferred_code_lang text not null default 'python',
   last_visited_slug text default 'bubble-sort',
   last_visited_name text default 'Bubble Sort',
   daily_challenge_solved_date text,
-  algorithms_started_count integer not null default 0,
-  algorithms_mastered_count integer not null default 0,
-  scenarios_solved_count integer not null default 0,
-  quizzes_completed_count integer not null default 0,
-  study_plan_completed_count integer not null default 0,
+  algorithms_started_count integer not null default 0 check (algorithms_started_count >= 0),
+  algorithms_mastered_count integer not null default 0 check (algorithms_mastered_count >= 0),
+  scenarios_solved_count integer not null default 0 check (scenarios_solved_count >= 0),
+  quizzes_completed_count integer not null default 0 check (quizzes_completed_count >= 0),
+  study_plan_completed_count integer not null default 0 check (study_plan_completed_count >= 0),
   updated_at timestamptz not null default now()
 );
 
@@ -59,9 +59,9 @@ create table if not exists public.algoverse_quiz_attempts (
   quiz_id text not null,
   title text not null,
   mode text not null check (mode in ('exam', 'placement', 'mock')),
-  score integer not null,
-  total integer not null,
-  xp_earned integer not null default 0,
+  score integer not null check (score >= 0),
+  total integer not null check (total > 0 and score <= total),
+  xp_earned integer not null default 0 check (xp_earned >= 0),
   created_at timestamptz not null default now()
 );
 
@@ -70,6 +70,12 @@ alter table public.algoverse_profiles enable row level security;
 alter table public.algoverse_login_events enable row level security;
 alter table public.algoverse_progress_snapshots enable row level security;
 alter table public.algoverse_quiz_attempts enable row level security;
+
+-- Lock down anonymous role access explicitly
+revoke all on public.algoverse_profiles from anon;
+revoke all on public.algoverse_login_events from anon;
+revoke all on public.algoverse_progress_snapshots from anon;
+revoke all on public.algoverse_quiz_attempts from anon;
 
 -- Users can only read and write their own rows
 create policy "Users manage own profile"
