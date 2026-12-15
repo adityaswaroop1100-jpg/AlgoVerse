@@ -1,9 +1,66 @@
 import type { ScenarioItem } from "./scenariosTypes";
+import { COMPLETE_ALGO_CODE } from "./algorithmCompleteCode";
 
 export interface ScenarioCodeBundle {
   python: string;
   cpp: string;
   java: string;
+}
+
+export function resolveScenarioAlgoSlug(scenario: ScenarioItem): string {
+  const hay = `${scenario.technique} ${scenario.title} ${scenario.clues.join(" ")}`.toLowerCase();
+  if (hay.includes("sliding window")) return "sliding-window";
+  if (hay.includes("two pointer")) return "two-pointers";
+  if (hay.includes("kadane") || hay.includes("maximum subarray")) return "kadanes-algorithm";
+  if (hay.includes("dutch") || hay.includes("3-way") || hay.includes("sort colors")) return "dutch-national-flag";
+  if (hay.includes("quickselect") || hay.includes("kth")) return "quickselect";
+  if (hay.includes("binary search") || hay.includes("rotated") || hay.includes("peak")) return "binary-search";
+  if (hay.includes("monotonic stack") || hay.includes("next greater") || hay.includes("histogram")) return "monotonic-stack";
+  if (hay.includes("heap") || hay.includes("priority queue")) return "binary-heap";
+  if (hay.includes("trie") || hay.includes("prefix tree")) return "trie";
+  if (hay.includes("dijkstra")) return "dijkstra";
+  if (hay.includes("bellman")) return "bellman-ford";
+  if (hay.includes("floyd")) return "floyd-warshall";
+  if (hay.includes("topological") || hay.includes("kahn") || hay.includes("course")) return "topological-sort";
+  if (hay.includes("kruskal")) return "kruskal";
+  if (hay.includes("prim")) return "prim";
+  if (hay.includes("union") || hay.includes("disjoint")) return "union-find";
+  if (hay.includes("bfs") || hay.includes("level order") || hay.includes("shortest")) return "bfs";
+  if (hay.includes("dfs") || hay.includes("island") || hay.includes("cycle")) return "dfs";
+  if (hay.includes("knapsack")) return "knapsack-01";
+  if (hay.includes("coin")) return "coin-change";
+  if (hay.includes("common subsequence") || hay.includes("lcs")) return "lcs";
+  if (hay.includes("increasing subsequence") || hay.includes("lis")) return "lis";
+  if (hay.includes("edit distance") || hay.includes("levenshtein")) return "edit-distance";
+  if (hay.includes("matrix chain")) return "matrix-chain";
+  if (hay.includes("fibonacci") || hay.includes("climb") || hay.includes("robber")) return "fibonacci-dp";
+  if (hay.includes("queen")) return "n-queens";
+  if (hay.includes("sudoku")) return "sudoku-solver";
+  if (hay.includes("maze")) return "rat-in-a-maze";
+  if (hay.includes("subset") || hay.includes("combination") || hay.includes("permutation") || hay.includes("backtrack")) return "subset-sum";
+  if (hay.includes("kmp")) return "kmp";
+  if (hay.includes("rabin")) return "rabin-karp";
+  if (hay.includes("xor") || hay.includes("bit")) return "bit-manipulation";
+  if (hay.includes("bst")) return "bst-ops";
+  if (hay.includes("avl")) return "avl-rotations";
+  if (hay.includes("tree") || hay.includes("inorder") || hay.includes("preorder")) return "tree-traversals";
+  if (hay.includes("interval") || hay.includes("meeting") || hay.includes("activity")) return "activity-selection";
+  if (hay.includes("huffman")) return "huffman-coding";
+  if (hay.includes("job")) return "job-sequencing";
+
+  switch (scenario.group) {
+    case "arrays-and-hashing": return "hash-tables";
+    case "strings": return "sliding-window";
+    case "linked-lists": return "two-pointers";
+    case "stack-queue-heap": return "monotonic-stack";
+    case "trees": return "tree-traversals";
+    case "graphs": return "bfs";
+    case "dynamic-programming": return "knapsack-01";
+    case "greedy-and-intervals": return "activity-selection";
+    case "backtracking": return "subset-sum";
+    case "searching-math-bits": return "binary-search";
+    default: return "merge-sort";
+  }
 }
 
 const HANDCRAFTED_CODE: Record<number, ScenarioCodeBundle> = {
@@ -501,6 +558,18 @@ def network_delay_time(adj, n, src):
 export function getScenarioCode(scenario: ScenarioItem): ScenarioCodeBundle {
   if (HANDCRAFTED_CODE[scenario.id]) {
     return HANDCRAFTED_CODE[scenario.id];
+  }
+
+  const matchedSlug = resolveScenarioAlgoSlug(scenario);
+  const complete = COMPLETE_ALGO_CODE[matchedSlug];
+  if (complete) {
+    const pyHeader = `# Scenario #${scenario.id}: ${scenario.title}\n# Pattern: ${scenario.technique} | Target Cost: ${scenario.cost}\n# Watch out: ${scenario.watchOut}\n\n`;
+    const cHeader = `// Scenario #${scenario.id}: ${scenario.title}\n// Pattern: ${scenario.technique} | Target Cost: ${scenario.cost}\n// Watch out: ${scenario.watchOut}\n\n`;
+    return {
+      python: `${pyHeader}${complete.python}`,
+      cpp: `${cHeader}${complete.cpp}`,
+      java: `${cHeader}${complete.java}`,
+    };
   }
 
   const fnName = scenario.slug.replace(/-/g, "_");

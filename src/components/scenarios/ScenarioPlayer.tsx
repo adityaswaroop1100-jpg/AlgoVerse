@@ -16,13 +16,23 @@ import {
   Eye,
   GraduationCap,
   Lightbulb,
+  Minus,
   PlayCircle,
+  Plus,
   Shuffle,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { getAlgorithmBySlug } from "@/data/algorithms";
 import { PATTERN_CHEAT_SHEET } from "@/data/patterns";
-import { getScenarioCode } from "@/data/scenarioCode";
+import { getScenarioCode, resolveScenarioAlgoSlug } from "@/data/scenarioCode";
+import { VISUALIZER_REGISTRY } from "@/engine/registry";
+import { generatePresetInput } from "@/engine/runner";
+import type { SnapshotData, StepSnapshot } from "@/engine/types";
+import { StepPlayer } from "@/components/visualizer/StepPlayer";
+import { ArrayVisualizer } from "@/components/visualizer/ArrayVisualizer";
+import { GraphVisualizer } from "@/components/visualizer/GraphVisualizer";
+import { DPVisualizer } from "@/components/visualizer/DPVisualizer";
 import {
   buildProblemBreakdown,
   decodeScenarioClues,
@@ -148,6 +158,43 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
 
   const shortlist = React.useMemo(() => buildShortlist(scenario), [scenario]);
   const codeBundle = React.useMemo(() => getScenarioCode(scenario), [scenario]);
+  const matchedAlgoSlug = React.useMemo(
+    () => resolveScenarioAlgoSlug(scenario),
+    [scenario]
+  );
+  const vizBinding =
+    VISUALIZER_REGISTRY[matchedAlgoSlug] ?? VISUALIZER_REGISTRY["bubble-sort"];
+  const [vizCount, setVizCount] = React.useState(6);
+  const [vizOpen, setVizOpen] = React.useState(false);
+  const vizInput = React.useMemo(
+    () => generatePresetInput("random", vizCount),
+    [vizCount]
+  );
+  const renderVizSnapshot = React.useCallback(
+    (snapshot: StepSnapshot<SnapshotData>) => {
+      if (snapshot.data.kind === "graph") {
+        return (
+          <GraphVisualizer
+            data={snapshot.data}
+            highlights={snapshot.highlights}
+            accentColor={group.accent}
+          />
+        );
+      }
+      if (snapshot.data.kind === "dp") {
+        return <DPVisualizer data={snapshot.data} />;
+      }
+      return (
+        <ArrayVisualizer
+          data={snapshot.data}
+          highlights={snapshot.highlights}
+          pointers={snapshot.pointers}
+          accentColor={group.accent}
+        />
+      );
+    },
+    [group.accent]
+  );
   const isSolved = solvedScenarios.includes(scenario.slug);
 
   const groupScenarios = React.useMemo(
@@ -206,9 +253,9 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[980px] flex-col gap-6 px-4 py-10 sm:px-6">
-      {/* Header Band */}
-      <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-6">
+    <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-4 py-10 sm:px-6">
+      {/* Studio Header Card */}
+      <div>
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
@@ -217,82 +264,95 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
           ]}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold"
-              style={{
-                backgroundColor: group.accentSoft,
-                borderColor: `${group.accent}35`,
-                color: group.accent,
-              }}
-            >
-              {group.name}
-            </span>
-            <Badge
-              tone={
-                scenario.level === "Easy"
-                  ? "lime"
-                  : scenario.level === "Medium"
-                    ? "amber"
-                    : "pink"
-              }
-            >
-              {scenario.level}
-            </Badge>
-            <Badge tone="neutral">{scenario.cost}</Badge>
-            {scenario.seenIn.length > 0 && (
-              <span
-                title="Commonly reported in public compilations, not guaranteed."
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
-              >
-                <Building2 className="h-3 w-3" />
-                <span>Seen in: {scenario.seenIn.join(", ")}</span>
-              </span>
-            )}
-          </div>
+        <div className="glass-panel-strong relative mt-3 overflow-hidden rounded-3xl p-5 sm:p-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-85"
+            style={{
+              background:
+                "linear-gradient(90deg, transparent 0%, var(--accent-primary) 35%, var(--accent-cyan) 70%, transparent 100%)",
+            }}
+          />
 
-          {/* Mode Toggle + Random + Optional Solved */}
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant={mode === "teach" ? "primary" : "secondary"}
-              size="sm"
-              onClick={() => setMode((m) => (m === "solve" ? "teach" : "solve"))}
-              aria-pressed={mode === "teach"}
-            >
-              <GraduationCap className="h-3.5 w-3.5" />
-              <span>{mode === "teach" ? "Exit Teach Mode" : "Teach Mode"}</span>
-            </Button>
-
-            <Button
-              variant={isSolved ? "secondary" : "primary"}
-              size="sm"
-              onClick={() =>
-                useAppStore
-                  .getState()
-                  .toggleScenarioSolved(scenario.slug, scenario.title)
-              }
-              aria-pressed={isSolved}
-            >
-              <CheckCircle2
-                className={cn(
-                  "h-3.5 w-3.5",
-                  isSolved && "text-[var(--accent-lime)]"
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold"
+                  style={{
+                    backgroundColor: group.accentSoft,
+                    borderColor: `${group.accent}35`,
+                    color: group.accent,
+                  }}
+                >
+                  {group.name}
+                </span>
+                <Badge
+                  tone={
+                    scenario.level === "Easy"
+                      ? "lime"
+                      : scenario.level === "Medium"
+                        ? "amber"
+                        : "pink"
+                  }
+                >
+                  {scenario.level}
+                </Badge>
+                <Badge tone="neutral">{scenario.cost}</Badge>
+                {scenario.seenIn.length > 0 && (
+                  <span
+                    title="Commonly reported in public compilations, not guaranteed."
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                  >
+                    <Building2 className="h-3 w-3" />
+                    <span>Seen in: {scenario.seenIn.join(", ")}</span>
+                  </span>
                 )}
-              />
-              <span>{isSolved ? "Done" : "Mark Done"}</span>
-            </Button>
+              </div>
 
-            <Button variant="ghost" size="sm" onClick={handleRandomScenario}>
-              <Shuffle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Random</span>
-            </Button>
+              {/* Mode Toggle + Random + Optional Solved */}
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  variant={mode === "teach" ? "primary" : "secondary"}
+                  size="sm"
+                  onClick={() => setMode((m) => (m === "solve" ? "teach" : "solve"))}
+                  aria-pressed={mode === "teach"}
+                >
+                  <GraduationCap className="h-3.5 w-3.5" />
+                  <span>{mode === "teach" ? "Exit Teach Mode" : "Teach Mode"}</span>
+                </Button>
+
+                <Button
+                  variant={isSolved ? "secondary" : "primary"}
+                  size="sm"
+                  onClick={() =>
+                    useAppStore
+                      .getState()
+                      .toggleScenarioSolved(scenario.slug, scenario.title)
+                  }
+                  aria-pressed={isSolved}
+                >
+                  <CheckCircle2
+                    className={cn(
+                      "h-3.5 w-3.5",
+                      isSolved && "text-[var(--accent-lime)]"
+                    )}
+                  />
+                  <span>{isSolved ? "Done" : "Mark Done"}</span>
+                </Button>
+
+                <Button variant="ghost" size="sm" onClick={handleRandomScenario}>
+                  <Shuffle className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Random</span>
+                </Button>
+              </div>
+            </div>
+
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              #{scenario.id}. {scenario.title}
+            </h1>
           </div>
         </div>
-
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-          #{scenario.id}. {scenario.title}
-        </h1>
       </div>
 
       {/* ==================== TEACH MODE (8-PART LESSON RAIL) ==================== */}
@@ -1062,6 +1122,131 @@ export function ScenarioPlayer({ scenario }: { scenario: ScenarioItem }) {
           </div>
         </>
       )}
+
+      {/* Interactive Visual Pattern + 10-Second Quick Summary */}
+      <GlassCard className="rounded-[22px] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4.5 w-4.5 text-[var(--accent-cyan)]" />
+            <div>
+              <h2 className="font-heading text-base font-bold text-[var(--text-primary)]">
+                Visual Pattern Explorer ({scenario.technique})
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                See the underlying algorithm step-by-step and adjust the number of elements live.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/algorithms/${matchedAlgoSlug}`}>
+              <Button variant="ghost" size="sm">
+                <span>Full Algorithm Page</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+            <Button
+              variant={vizOpen ? "secondary" : "primary"}
+              size="sm"
+              onClick={() => setVizOpen((v) => !v)}
+            >
+              <PlayCircle className="h-4 w-4" />
+              <span>{vizOpen ? "Hide Visualizer" : "Open Live Visualizer"}</span>
+            </Button>
+          </div>
+        </div>
+
+        {vizOpen && (
+          <div className="mt-5 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-2.5">
+              <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                Elements / Size: <span className="font-mono text-[var(--accent-cyan)]">n = {vizCount}</span>
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setVizCount((c) => Math.max(3, c - 1))}
+                  disabled={vizCount <= 3}
+                  aria-label="Decrease scenario elements"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <input
+                  type="range"
+                  min={3}
+                  max={14}
+                  step={1}
+                  value={vizCount}
+                  onChange={(e) => setVizCount(Number(e.target.value))}
+                  aria-label="Scenario visualizer element count"
+                  className="algoverse-slider w-28 sm:w-40"
+                />
+                <button
+                  type="button"
+                  onClick={() => setVizCount((c) => Math.min(14, c + 1))}
+                  disabled={vizCount >= 14}
+                  aria-label="Increase scenario elements"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <StepPlayer
+              title={scenario.technique}
+              generator={vizBinding.generator}
+              input={vizInput}
+              codeLines={vizBinding.codeLines}
+              accentColor={group.accent}
+              renderVisual={renderVizSnapshot}
+            />
+          </div>
+        )}
+      </GlassCard>
+
+      {/* 10-Second Quick Summary Card */}
+      <GlassCard className="rounded-[22px] p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[var(--accent-primary)]">
+            <Lightbulb className="h-4.5 w-4.5" />
+            <h2 className="font-heading text-base font-bold text-[var(--text-primary)]">
+              Quick Summary — Remember #{scenario.id} in 10 Seconds
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+            {scenario.cost}
+          </span>
+        </div>
+
+        <div className="grid gap-3.5 sm:grid-cols-3">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+              Winning Pattern
+            </span>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+              {scenario.technique}
+            </p>
+          </div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
+              Clues to Spot
+            </span>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+              {scenario.clues.join(" · ")}
+            </p>
+          </div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FB7185]">
+              Watch Out For
+            </span>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+              {scenario.watchOut}
+            </p>
+          </div>
+        </div>
+      </GlassCard>
 
       {/* Prev / Next Within Group Footer Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs">
