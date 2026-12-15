@@ -99,10 +99,10 @@ export function ArrayVisualizer({
           Array State ({items.length} elements)
         </span>
         <div className="flex flex-wrap items-center gap-3">
-          <LegendDot color="#22D3EE" label="Comparing" />
+          <LegendDot color="#FB923C" label="Comparing" />
           <LegendDot color="#FB7185" label="Swapping" />
-          <LegendDot color="#7C5CFF" label="Active" />
-          <LegendDot color="#A3E635" label="Sorted" />
+          <LegendDot color="#818CF8" label="Active" />
+          <LegendDot color="#22C55E" label="Sorted" />
         </div>
       </div>
 
@@ -175,7 +175,9 @@ export function ArrayVisualizer({
                     styleDef?.bg ??
                     `linear-gradient(180deg, ${accentColor}CC 0%, ${accentColor}55 100%)`,
                   borderColor: styleDef?.border ?? `${accentColor}77`,
-                  boxShadow: styleDef?.glow ?? "none",
+                  boxShadow: styleDef?.glow
+                    ? `${styleDef.glow}, inset 0 1px 0 rgba(255,255,255,0.35)`
+                    : "inset 0 1px 0 rgba(255,255,255,0.28)",
                 }}
               />
 
