@@ -245,10 +245,10 @@ export function HeroSortPreview() {
 
       {/* Caption + Stepper Buttons */}
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="line-clamp-1 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-2.5 py-1.5 font-mono text-[11.5px] text-[var(--text-secondary)]">
-          <span className="mr-1.5 font-bold text-[var(--accent-primary)]">&gt;</span>
-          {snap.note}
-        </p>
+        <div className="flex min-w-0 flex-1 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-2.5 py-1.5 font-mono text-[11.5px] text-[var(--text-secondary)]">
+          <span className="mr-1.5 shrink-0 font-bold text-[var(--accent-primary)]">&gt;</span>
+          <span className="truncate">{snap.note}</span>
+        </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button
