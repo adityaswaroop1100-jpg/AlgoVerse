@@ -408,8 +408,20 @@ export function HomeContent() {
             </div>
           </div>
 
-          {/* Right: Sunset-bordered Bubble Sort Card */}
-          <HeroSortPreview />
+          {/* Right: Sunset-bordered Bubble Sort Card with subtle ambient halo */}
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-3xl opacity-55 blur-2xl [html[data-theme='light']_&]:opacity-40"
+              style={{
+                background:
+                  "radial-gradient(circle at 30% 25%, rgba(224, 122, 47, 0.22), transparent 58%), radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.2), transparent 60%)",
+              }}
+            />
+            <div className="relative">
+              <HeroSortPreview />
+            </div>
+          </div>
         </div>
 
         {/* 4 Clickable Feature Highlights Strip */}
@@ -420,7 +432,7 @@ export function HomeContent() {
               <Link
                 key={stat.title}
                 href={stat.href}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-3.5 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/50"
+                className="glass-panel group flex items-center justify-between gap-3 rounded-xl p-3.5 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/45 hover:shadow-[var(--shadow-elevated)]"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E07A2F]/25 bg-[#E07A2F]/12 text-[var(--accent-primary)]">

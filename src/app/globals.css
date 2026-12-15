@@ -162,28 +162,67 @@ pre,
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
-  border-top-color: rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border-top-color: rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .glass-panel-strong {
-  background: var(--bg-glass);
+  background: var(--bg-glass-strong);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--border-strong);
-  border-top-color: rgba(255, 255, 255, 0.22);
-  box-shadow: var(--shadow-elevated), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 [data-theme="light"] .glass-panel {
-  border-top-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-top-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 [data-theme="light"] .glass-panel-strong {
   border-top-color: rgba(255, 255, 255, 1);
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 1);
+  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Architectural dot-matrix backdrop for studio depth */
+.bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+[data-theme="light"] .bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Editorial gradient accent text */
+.gradient-text-brand {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-amber) 55%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .gradient-text-brand {
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 48%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(24px, -16px, 0) scale(1.06);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite alternate;
 }
 
 :focus-visible {
@@ -198,7 +237,9 @@ body {
 }
 
 select {
-  line-height: normal;
+  line-height: 1.5;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .no-scrollbar::-webkit-scrollbar {

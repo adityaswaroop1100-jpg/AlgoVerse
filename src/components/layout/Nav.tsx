@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   BarChart3,
   BookOpen,
@@ -52,6 +52,12 @@ export function Nav() {
   const { theme, toggleTheme, xp, streak, showGamification, authMode } = useAppStore();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   React.useEffect(() => {
     setMenuOpen(false);
@@ -209,6 +215,17 @@ export function Nav() {
             </Button>
           </div>
         </div>
+
+        {/* Sleek top-bar scroll progress indicator */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-85"
+          style={{
+            scaleX,
+            background:
+              "linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-amber) 50%, var(--accent-cyan) 100%)",
+          }}
+        />
 
         {/* Collapsible Drawer under 1024px */}
         <AnimatePresence>
