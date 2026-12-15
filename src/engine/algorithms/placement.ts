@@ -19,11 +19,10 @@ export const KADANE_CODE: CodeLine[] = [
 export function* kadanesGenerator(
   input: number[]
 ): Generator<StepSnapshot<ArraySnapshotData>, void, unknown> {
-  // Include negative dips so Kadane's reset behavior is visually obvious
-  const raw =
-    input.length >= 6 && input.some((v) => v < 0)
-      ? input
-      : [4, -6, 3, 5, -2, 7, -8, 2];
+  // Include negative dips so Kadane's reset behavior is visually obvious while respecting input.length
+  const raw = input.some((v) => v < 0)
+    ? input
+    : input.map((v, i) => (i % 3 === 1 ? -Math.max(2, v % 12) : Math.max(1, v % 15)));
   const items = createArrayItems(raw);
   let curr = items[0].value;
   let best = items[0].value;
