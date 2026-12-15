@@ -8,13 +8,21 @@ import type {
 } from "../types";
 
 const BST_NODES: GraphNodeData[] = [
-  { id: "50", label: "50", x: 260, y: 50 },
-  { id: "30", label: "30", x: 150, y: 130 },
-  { id: "70", label: "70", x: 370, y: 130 },
-  { id: "20", label: "20", x: 95, y: 225 },
-  { id: "40", label: "40", x: 205, y: 225 },
-  { id: "60", label: "60", x: 315, y: 225 },
-  { id: "80", label: "80", x: 425, y: 225 },
+  { id: "50", label: "50", x: 260, y: 40 },
+  { id: "30", label: "30", x: 145, y: 105 },
+  { id: "70", label: "70", x: 375, y: 105 },
+  { id: "20", label: "20", x: 85, y: 175 },
+  { id: "40", label: "40", x: 205, y: 175 },
+  { id: "60", label: "60", x: 315, y: 175 },
+  { id: "80", label: "80", x: 435, y: 175 },
+  { id: "10", label: "10", x: 55, y: 250 },
+  { id: "25", label: "25", x: 115, y: 250 },
+  { id: "35", label: "35", x: 175, y: 250 },
+  { id: "45", label: "45", x: 235, y: 250 },
+  { id: "55", label: "55", x: 285, y: 250 },
+  { id: "65", label: "65", x: 345, y: 250 },
+  { id: "75", label: "75", x: 405, y: 250 },
+  { id: "85", label: "85", x: 465, y: 250 },
 ];
 
 const BST_EDGES: GraphEdgeData[] = [
@@ -24,6 +32,14 @@ const BST_EDGES: GraphEdgeData[] = [
   { from: "30", to: "40", state: "idle" },
   { from: "70", to: "60", state: "idle" },
   { from: "70", to: "80", state: "idle" },
+  { from: "20", to: "10", state: "idle" },
+  { from: "20", to: "25", state: "idle" },
+  { from: "40", to: "35", state: "idle" },
+  { from: "40", to: "45", state: "idle" },
+  { from: "60", to: "55", state: "idle" },
+  { from: "60", to: "65", state: "idle" },
+  { from: "80", to: "75", state: "idle" },
+  { from: "80", to: "85", state: "idle" },
 ];
 
 // ===================== TREE TRAVERSALS (INORDER) =====================
@@ -48,9 +64,14 @@ export function* treeTraversalsGenerator(
   const activeEdges = BST_EDGES.filter(
     (e) => idSet.has(e.from) && idSet.has(e.to)
   );
-  const order = ["20", "30", "40", "50", "60", "70", "80"].filter((id) =>
-    idSet.has(id)
-  );
+  const order: string[] = [];
+  const walkInorder = (idx: number) => {
+    if (idx >= activeNodes.length) return;
+    walkInorder(2 * idx + 1);
+    order.push(activeNodes[idx].id);
+    walkInorder(2 * idx + 2);
+  };
+  walkInorder(0);
   const visited: string[] = [];
 
   for (const id of order) {
@@ -354,28 +375,28 @@ export function* binaryHeapGenerator(
   void,
   unknown
 > {
-  const count = Math.max(4, Math.min(7, input?.length ?? 4));
-  const seed = input && input.length >= 4 ? input.slice(0, count) : [80, 55, 65, 95, 42, 70, 99].slice(0, count);
-  const coords = [
-    { x: 260, y: 55 },
-    { x: 155, y: 145 },
-    { x: 365, y: 145 },
-    { x: 95, y: 235 },
-    { x: 215, y: 235 },
-    { x: 305, y: 235 },
-    { x: 425, y: 235 },
-  ];
+  const count = Math.max(4, Math.min(15, input?.length ?? 6));
+  const fallback = [80, 55, 65, 95, 42, 70, 99, 31, 60, 88, 12, 75, 50, 91, 64];
+  const seed = input && input.length >= 4 ? input.slice(0, count) : fallback.slice(0, count);
+  const getHeapCoord = (i: number) => {
+    const depth = Math.floor(Math.log2(i + 1));
+    const levelStart = (1 << depth) - 1;
+    const col = i - levelStart;
+    const colsInLevel = 1 << depth;
+    return {
+      x: Math.round((520 / (colsInLevel * 2)) * (2 * col + 1)),
+      y: 40 + depth * 68,
+    };
+  };
   const heap: number[] = [];
   let swaps = 0;
   let cmp = 0;
 
   const buildSnapshot = (activeIdx: number, note: string, codeLine: number): StepSnapshot<GraphSnapshotData> => {
-    const nodes: GraphNodeData[] = heap.map((v, i) => ({
-      id: `n${i}`,
-      label: String(v),
-      x: coords[i].x,
-      y: coords[i].y,
-    }));
+    const nodes: GraphNodeData[] = heap.map((v, i) => {
+      const pos = getHeapCoord(i);
+      return { id: `n${i}`, label: String(v), x: pos.x, y: pos.y };
+    });
     const edges: GraphEdgeData[] = [];
     for (let i = 1; i < heap.length; i++) {
       const p = Math.floor((i - 1) / 2);

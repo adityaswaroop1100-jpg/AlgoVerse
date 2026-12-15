@@ -9,14 +9,18 @@ import type {
 } from "../types";
 
 const BASE_NODES: GraphNodeData[] = [
-  { id: "A", label: "A", x: 65, y: 150 },
-  { id: "B", label: "B", x: 165, y: 65 },
-  { id: "C", label: "C", x: 165, y: 235 },
-  { id: "D", label: "D", x: 280, y: 65 },
-  { id: "E", label: "E", x: 280, y: 235 },
-  { id: "F", label: "F", x: 385, y: 150 },
-  { id: "G", label: "G", x: 470, y: 65 },
-  { id: "H", label: "H", x: 470, y: 235 },
+  { id: "A", label: "A", x: 55, y: 150 },
+  { id: "B", label: "B", x: 135, y: 65 },
+  { id: "C", label: "C", x: 135, y: 235 },
+  { id: "D", label: "D", x: 225, y: 65 },
+  { id: "E", label: "E", x: 225, y: 235 },
+  { id: "F", label: "F", x: 315, y: 150 },
+  { id: "G", label: "G", x: 395, y: 65 },
+  { id: "H", label: "H", x: 395, y: 235 },
+  { id: "I", label: "I", x: 470, y: 65 },
+  { id: "J", label: "J", x: 470, y: 235 },
+  { id: "K", label: "K", x: 315, y: 45 },
+  { id: "L", label: "L", x: 315, y: 255 },
 ];
 
 const WEIGHTED_EDGES: GraphEdgeData[] = [
@@ -33,6 +37,13 @@ const WEIGHTED_EDGES: GraphEdgeData[] = [
   { from: "E", to: "H", weight: 4 },
   { from: "F", to: "H", weight: 2 },
   { from: "G", to: "H", weight: 5 },
+  { from: "G", to: "I", weight: 2 },
+  { from: "H", to: "J", weight: 3 },
+  { from: "I", to: "J", weight: 4 },
+  { from: "D", to: "K", weight: 3 },
+  { from: "K", to: "G", weight: 2 },
+  { from: "E", to: "L", weight: 3 },
+  { from: "L", to: "H", weight: 2 },
 ];
 
 function getGraphSubset(input?: number[]) {

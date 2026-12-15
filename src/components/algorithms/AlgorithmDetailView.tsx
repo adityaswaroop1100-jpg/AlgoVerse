@@ -61,12 +61,51 @@ const PRESETS: { id: InputPresetId; label: string }[] = [
 
 const INITIAL_ARRAY = [64, 28, 82, 19, 53, 37, 91, 44];
 
+const STRING_INPUT_DEFAULTS: Record<string, { defaultVal: string; label: string; placeholder: string }> = {
+  lcs: {
+    defaultVal: "ACE, ABCDE",
+    label: "Two strings (comma-separated)",
+    placeholder: "e.g. ACEBDF, ABCDEF",
+  },
+  "edit-distance": {
+    defaultVal: "CAT, CUT",
+    label: "Two words (comma-separated)",
+    placeholder: "e.g. HORSE, ROS",
+  },
+  kmp: {
+    defaultVal: "ABABDABACD",
+    label: "Search text",
+    placeholder: "e.g. ABABDABACDABABC",
+  },
+  "rabin-karp": {
+    defaultVal: "ALGO_VERSE",
+    label: "Search text",
+    placeholder: "e.g. ALGO_VERSE_DSA",
+  },
+  trie: {
+    defaultVal: "ALG",
+    label: "Word to insert",
+    placeholder: "e.g. ALGO",
+  },
+};
+
+const NUMERIC_CUSTOM_SLUGS = new Set([
+  "bst-ops",
+  "tree-traversals",
+  "avl-rotations",
+  "binary-heap",
+  "lis",
+  "hash-tables",
+  "collision-handling",
+  "subset-sum",
+]);
+
 function getVisualizerSizeConfig(
   slug: string,
   supportsArrayInput: boolean
 ): { min: number; max: number; defaultSize: number; label: string; supportsResize: boolean } {
   if (supportsArrayInput) {
-    return { min: 3, max: 16, defaultSize: 8, label: "Elements", supportsResize: true };
+    return { min: 3, max: 20, defaultSize: 8, label: "Elements", supportsResize: true };
   }
   switch (slug) {
     case "bfs":
@@ -77,34 +116,34 @@ function getVisualizerSizeConfig(
     case "kruskal":
     case "topological-sort":
     case "a-star":
-      return { min: 4, max: 8, defaultSize: 6, label: "Graph Nodes", supportsResize: true };
+      return { min: 4, max: 12, defaultSize: 6, label: "Graph Nodes", supportsResize: true };
     case "floyd-warshall":
       return { min: 3, max: 6, defaultSize: 4, label: "Matrix Nodes", supportsResize: true };
     case "union-find":
       return { min: 4, max: 12, defaultSize: 7, label: "Elements", supportsResize: true };
     case "tree-traversals":
     case "bst-ops":
-      return { min: 3, max: 7, defaultSize: 7, label: "Tree Nodes", supportsResize: true };
+      return { min: 3, max: 15, defaultSize: 7, label: "Tree Nodes", supportsResize: true };
     case "avl-rotations":
       return { min: 3, max: 7, defaultSize: 3, label: "AVL Nodes", supportsResize: true };
     case "binary-heap":
-      return { min: 4, max: 7, defaultSize: 4, label: "Heap Nodes", supportsResize: true };
+      return { min: 4, max: 15, defaultSize: 6, label: "Heap Nodes", supportsResize: true };
     case "trie":
-      return { min: 3, max: 6, defaultSize: 3, label: "Characters", supportsResize: true };
+      return { min: 3, max: 10, defaultSize: 3, label: "Characters", supportsResize: true };
     case "fibonacci-dp":
-      return { min: 4, max: 12, defaultSize: 7, label: "Terms (n)", supportsResize: true };
+      return { min: 4, max: 16, defaultSize: 7, label: "Terms (n)", supportsResize: true };
     case "knapsack-01":
     case "fractional-knapsack":
       return { min: 3, max: 6, defaultSize: 3, label: "Items", supportsResize: true };
     case "lcs":
     case "edit-distance":
-      return { min: 3, max: 6, defaultSize: 3, label: "String Length", supportsResize: true };
+      return { min: 3, max: 10, defaultSize: 3, label: "String Length", supportsResize: true };
     case "matrix-chain":
       return { min: 3, max: 5, defaultSize: 3, label: "Matrices", supportsResize: true };
     case "lis":
-      return { min: 3, max: 10, defaultSize: 7, label: "Elements", supportsResize: true };
+      return { min: 3, max: 16, defaultSize: 7, label: "Elements", supportsResize: true };
     case "coin-change":
-      return { min: 4, max: 11, defaultSize: 6, label: "Target Amount", supportsResize: true };
+      return { min: 4, max: 16, defaultSize: 6, label: "Target Amount", supportsResize: true };
     case "activity-selection":
       return { min: 3, max: 8, defaultSize: 5, label: "Activities", supportsResize: true };
     case "job-sequencing":
@@ -119,14 +158,14 @@ function getVisualizerSizeConfig(
     case "rat-in-a-maze":
       return { min: 4, max: 6, defaultSize: 4, label: "Grid Size", supportsResize: true };
     case "hash-tables":
-      return { min: 3, max: 10, defaultSize: 6, label: "Keys", supportsResize: true };
+      return { min: 3, max: 16, defaultSize: 6, label: "Keys", supportsResize: true };
     case "collision-handling":
-      return { min: 3, max: 7, defaultSize: 5, label: "Keys", supportsResize: true };
+      return { min: 3, max: 12, defaultSize: 5, label: "Keys", supportsResize: true };
     case "kmp":
     case "rabin-karp":
-      return { min: 6, max: 14, defaultSize: 10, label: "Text Length", supportsResize: true };
+      return { min: 6, max: 20, defaultSize: 10, label: "Text Length", supportsResize: true };
     default:
-      return { min: 4, max: 8, defaultSize: 6, label: "Elements", supportsResize: true };
+      return { min: 4, max: 12, defaultSize: 6, label: "Elements", supportsResize: true };
   }
 }
 
@@ -171,6 +210,10 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
       ? INITIAL_ARRAY
       : generatePresetInput("random", sizeConfig.defaultSize)
     ).join(", ")
+  );
+  const stringMeta = STRING_INPUT_DEFAULTS[algo.slug];
+  const [customStringInput, setCustomStringInput] = React.useState<string>(
+    stringMeta?.defaultVal ?? ""
   );
   const [inputError, setInputError] = React.useState<string | null>(null);
   const [sampleN, setSampleN] = React.useState(32);
@@ -240,6 +283,22 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
     }
     setInputError(null);
     setArrayInput(values);
+  };
+
+  const handleApplyCustomString = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = customStringInput.trim();
+    if (!trimmed) {
+      setInputError("Enter text or comma-separated strings first.");
+      return;
+    }
+    if ((algo.slug === "lcs" || algo.slug === "edit-distance") && trimmed.split(",").filter((s) => s.trim()).length < 2) {
+      setInputError("Enter two strings separated by a comma (e.g. ACE, ABCDE).");
+      return;
+    }
+    setInputError(null);
+    const tagged = Object.assign([...arrayInput], { customText: trimmed });
+    setArrayInput(tagged);
   };
 
   const handleCopyCode = async () => {
@@ -576,6 +635,54 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
               </div>
             ) : (
               <div className="flex flex-col gap-4">
+                {stringMeta ? (
+                  <form onSubmit={handleApplyCustomString} className="flex flex-col gap-2">
+                    <label
+                      htmlFor="algo-custom-strings"
+                      className="text-xs font-semibold text-[var(--text-secondary)]"
+                    >
+                      {stringMeta.label}
+                    </label>
+                    <input
+                      id="algo-custom-strings"
+                      type="text"
+                      value={customStringInput}
+                      onChange={(e) => setCustomStringInput(e.target.value)}
+                      placeholder={stringMeta.placeholder}
+                      className="h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/80 px-3 font-mono text-xs text-[var(--text-primary)]"
+                    />
+                    {inputError && (
+                      <p className="text-xs text-[#FB7185]">{inputError}</p>
+                    )}
+                    <Button type="submit" variant="primary" size="sm">
+                      Apply Custom Data
+                    </Button>
+                  </form>
+                ) : NUMERIC_CUSTOM_SLUGS.has(algo.slug) ? (
+                  <form onSubmit={handleApplyCustom} className="flex flex-col gap-2">
+                    <label
+                      htmlFor="algo-custom-array"
+                      className="text-xs font-semibold text-[var(--text-secondary)]"
+                    >
+                      Enter your own numbers
+                    </label>
+                    <input
+                      id="algo-custom-array"
+                      type="text"
+                      value={customText}
+                      onChange={(e) => setCustomText(e.target.value)}
+                      placeholder="e.g. 80, 55, 65, 95, 42, 70"
+                      className="h-10 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/80 px-3 font-mono text-xs text-[var(--text-primary)]"
+                    />
+                    {inputError && (
+                      <p className="text-xs text-[#FB7185]">{inputError}</p>
+                    )}
+                    <Button type="submit" variant="primary" size="sm">
+                      Apply Custom Data
+                    </Button>
+                  </form>
+                ) : null}
+
                 <div>
                   <h2 className="font-heading text-base font-bold text-[var(--text-primary)]">
                     Recognition Clues

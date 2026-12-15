@@ -14,7 +14,7 @@ export function* fibonacciDpGenerator(
   void,
   unknown
 > {
-  const n = Math.max(4, Math.min(12, input?.length ?? 7));
+  const n = Math.max(4, Math.min(16, input?.length ?? 7));
   const dp: (number | null)[] = Array(n + 1).fill(null);
   dp[0] = 0;
   dp[1] = 1;
@@ -148,9 +148,13 @@ export function* lcsGenerator(
   void,
   unknown
 > {
-  const len = Math.max(3, Math.min(6, input?.length ?? 3));
-  const s1 = "ACEBDF".slice(0, len);
-  const s2 = "ABCDEFFG".slice(0, len + 2);
+  const custom = (input as { customText?: string } | undefined)?.customText;
+  const parts = custom
+    ? custom.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
+    : [];
+  const len = Math.max(3, Math.min(10, input?.length ?? 3));
+  const s1 = parts.length >= 2 ? parts[0].slice(0, 10) : "ACEBDFGHJK".slice(0, len);
+  const s2 = parts.length >= 2 ? parts[1].slice(0, 12) : "ABCDEFGHJKLM".slice(0, Math.min(12, len + 2));
   const rows = ["∅", ...s1.split("")];
   const cols = ["∅", ...s2.split("")];
   const dp: (number | null)[][] = rows.map((_, r) =>
@@ -168,7 +172,7 @@ export function* lcsGenerator(
     highlights: {},
     pointers: [],
     codeLine: 1,
-    note: 'Initialized LCS table for "ACE" vs "ABCDE" with 0s along empty-string row and column.',
+    note: `Initialized LCS table for "${s1}" vs "${s2}" with 0s along empty-string row and column.`,
     detail: "Matching letters add 1 to the top-left diagonal; mismatches inherit the larger of top or left.",
     metrics: { comparisons: 0, swaps: 0 },
   };
@@ -217,7 +221,7 @@ export function* lisGenerator(
 > {
   const arr =
     input && input.length >= 3
-      ? input.slice(0, 10)
+      ? input.slice(0, 16)
       : [10, 9, 2, 5, 3, 7, 101];
   const dp = arr.map(() => 1);
   let cmp = 0;
@@ -265,9 +269,13 @@ export function* editDistanceGenerator(
   void,
   unknown
 > {
-  const len = Math.max(3, Math.min(6, input?.length ?? 3));
-  const a = "CATALY".slice(0, len);
-  const b = "CUTELY".slice(0, len);
+  const custom = (input as { customText?: string } | undefined)?.customText;
+  const parts = custom
+    ? custom.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
+    : [];
+  const len = Math.max(3, Math.min(10, input?.length ?? 3));
+  const a = parts.length >= 2 ? parts[0].slice(0, 10) : "CATALYSTXZ".slice(0, len);
+  const b = parts.length >= 2 ? parts[1].slice(0, 10) : "CUTELYSTXZ".slice(0, len);
   const rows = ["∅", ...a.split("")];
   const cols = ["∅", ...b.split("")];
   const dp: (number | null)[][] = rows.map((_, r) =>
@@ -403,7 +411,7 @@ export function* coinChangeGenerator(
   unknown
 > {
   const coins = [1, 3, 4];
-  const target = Math.max(4, Math.min(11, input?.length ?? 6));
+  const target = Math.max(4, Math.min(16, input?.length ?? 6));
   const dp: (number | null)[] = Array.from({ length: target + 1 }, (_, i) =>
     i === 0 ? 0 : null
   );

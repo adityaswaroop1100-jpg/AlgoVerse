@@ -20,7 +20,7 @@ export function* hashTablesGenerator(
 > {
   const keys =
     input && input.length >= 3
-      ? input.slice(0, 10)
+      ? input.slice(0, 16)
       : [15, 22, 8, 30, 17, 29];
   const slots: (string | null)[] = Array(7).fill(null);
 
@@ -81,13 +81,15 @@ export function* collisionHandlingGenerator(
 > {
   const keys =
     input && input.length >= 3
-      ? input.slice(0, 7)
+      ? input.slice(0, 12)
       : [14, 21, 28, 15, 22];
-  const slots: (number | null)[] = Array(7).fill(null);
+  const tableSize = Math.max(7, keys.length + 2);
+  const slots: (number | null)[] = Array(tableSize).fill(null);
+  const colLabels = Array.from({ length: tableSize }, (_, i) => String(i));
   let probes = 0;
 
   for (const k of keys) {
-    let idx = k % 7;
+    let idx = k % tableSize;
     const start = idx;
     while (slots[idx] !== null) {
       probes++;
@@ -95,7 +97,7 @@ export function* collisionHandlingGenerator(
         data: {
           kind: "dp",
           rowLabels: ["Slot"],
-          colLabels: ["0", "1", "2", "3", "4", "5", "6"],
+          colLabels,
           table: [[...slots]],
           activeCell: [0, idx],
           dependencies: [[0, start]],
@@ -103,18 +105,18 @@ export function* collisionHandlingGenerator(
         highlights: {},
         pointers: [],
         codeLine: 3,
-        note: `Collision for ${k} at slot ${idx} (occupied by ${slots[idx]}) -> probe next slot ${(idx + 1) % 7}.`,
+        note: `Collision for ${k} at slot ${idx} (occupied by ${slots[idx]}) -> probe next slot ${(idx + 1) % tableSize}.`,
         detail: "Linear probing steps +1 modulo table size, which can create primary clustering.",
         metrics: { comparisons: probes, swaps: 0 },
       };
-      idx = (idx + 1) % 7;
+      idx = (idx + 1) % tableSize;
     }
     slots[idx] = k;
     yield {
       data: {
         kind: "dp",
         rowLabels: ["Slot"],
-        colLabels: ["0", "1", "2", "3", "4", "5", "6"],
+        colLabels,
         table: [[...slots]],
         activeCell: [0, idx],
       },
@@ -143,8 +145,12 @@ export function* kmpGenerator(
   void,
   unknown
 > {
-  const tLen = Math.max(7, Math.min(14, input?.length ?? 10));
-  const text = "ABABDABACDABABCABAB".slice(0, tLen);
+  const custom = (input as { customText?: string } | undefined)?.customText;
+  const parts = custom
+    ? custom.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
+    : [];
+  const tLen = Math.max(7, Math.min(20, input?.length ?? 10));
+  const text = parts.length >= 1 ? parts[0].slice(0, 20) : "ABABDABACDABABCABAB_X".slice(0, tLen);
   const pat = "ABABC";
   const lps = [0, 0, 1, 2, 0];
   let i = 0;
@@ -209,8 +215,12 @@ export function* rabinKarpGenerator(
   void,
   unknown
 > {
-  const tLen = Math.max(6, Math.min(14, input?.length ?? 10));
-  const text = "ALGO_VERSE_DSA".slice(0, tLen);
+  const custom = (input as { customText?: string } | undefined)?.customText;
+  const parts = custom
+    ? custom.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
+    : [];
+  const tLen = Math.max(6, Math.min(20, input?.length ?? 10));
+  const text = parts.length >= 1 ? parts[0].slice(0, 20) : "ALGO_VERSE_DSA_LABS".slice(0, tLen);
   const pat = "VER";
   const hashOf = (s: string) =>
     s.split("").reduce((acc, ch) => acc + ch.charCodeAt(0) - 64, 0);

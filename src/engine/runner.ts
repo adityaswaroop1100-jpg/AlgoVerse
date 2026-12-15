@@ -85,10 +85,10 @@ export function parseCustomArrayInput(raw: string): {
   if (tokens.length < 2) {
     return { values: [], error: "Enter at least 2 numbers separated by commas." };
   }
-  if (tokens.length > 16) {
+  if (tokens.length > 20) {
     return {
       values: [],
-      error: "Keep arrays to 16 elements or fewer for crisp visualization.",
+      error: "Keep arrays to 20 elements or fewer for crisp visualization.",
     };
   }
 
