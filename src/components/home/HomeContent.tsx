@@ -305,8 +305,8 @@ export function HomeContent() {
 
       {/* 1. HERO SECTION (Matching Twilight Horizon Composition) */}
       <section className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 pt-12 pb-12 sm:px-6 lg:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
-          <div className="flex flex-col items-start gap-5">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12">
+          <div className="flex min-w-0 flex-col items-start gap-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)] backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
               Interactive · Exam &amp; Placement Ready
@@ -409,7 +409,7 @@ export function HomeContent() {
           </div>
 
           {/* Right: Sunset-bordered Bubble Sort Card with subtle ambient halo */}
-          <div className="relative">
+          <div className="relative min-w-0 w-full">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-4 rounded-3xl opacity-55 blur-2xl [html[data-theme='light']_&]:opacity-40"
@@ -418,7 +418,7 @@ export function HomeContent() {
                   "radial-gradient(circle at 30% 25%, rgba(224, 122, 47, 0.22), transparent 58%), radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.2), transparent 60%)",
               }}
             />
-            <div className="relative">
+            <div className="relative min-w-0 w-full">
               <HeroSortPreview />
             </div>
           </div>

@@ -109,7 +109,7 @@ export function HeroSortPreview() {
   );
 
   return (
-    <div className="relative overflow-hidden rounded-[22px] border border-white/15 border-t-white/30 bg-[#0B1221]/68 p-5 shadow-[0_26px_64px_rgba(2,6,23,0.56),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl [html[data-theme='light']_&]:border-slate-900/10 [html[data-theme='light']_&]:border-t-white [html[data-theme='light']_&]:bg-white/78 [html[data-theme='light']_&]:shadow-[0_22px_54px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
+    <div className="relative w-full min-w-0 overflow-hidden rounded-[22px] border border-white/15 border-t-white/30 bg-[#0B1221]/68 p-5 shadow-[0_26px_64px_rgba(2,6,23,0.56),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl [html[data-theme='light']_&]:border-slate-900/10 [html[data-theme='light']_&]:border-t-white [html[data-theme='light']_&]:bg-white/78 [html[data-theme='light']_&]:shadow-[0_22px_54px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
       {/* Luminous top hairline */}
       <div
         aria-hidden="true"
@@ -141,7 +141,7 @@ export function HeroSortPreview() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
+          <span className="min-w-[94px] rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-2.5 py-1 text-center font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
             Step {idx + 1} / {steps.length}
           </span>
           <button
