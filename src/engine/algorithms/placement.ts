@@ -261,10 +261,9 @@ export const DNF_CODE: CodeLine[] = [
 export function* dutchNationalFlagGenerator(
   input: number[]
 ): Generator<StepSnapshot<ArraySnapshotData>, void, unknown> {
-  const normalized =
-    input.every((v) => v === 0 || v === 1 || v === 2) && input.length >= 6
-      ? [...input]
-      : [2, 0, 2, 1, 1, 0, 2, 1];
+  const normalized = input.every((v) => v === 0 || v === 1 || v === 2)
+    ? [...input]
+    : input.map((v) => Math.abs(Math.round(v)) % 3);
   const items = createArrayItems(normalized);
   let low = 0;
   let mid = 0;

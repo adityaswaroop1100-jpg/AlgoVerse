@@ -59,7 +59,10 @@ export function generatePresetInput(
     }
     case "duplicates": {
       const palette = [18, 42, 65, 29, 42, 84, 18, 65, 29, 84];
-      return palette.slice(0, size);
+      return Array.from(
+        { length: size },
+        (_, i) => palette[i % palette.length]
+      );
     }
     case "random":
     default:

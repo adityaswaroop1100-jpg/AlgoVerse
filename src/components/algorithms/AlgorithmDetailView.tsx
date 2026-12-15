@@ -13,7 +13,9 @@ import {
   ExternalLink,
   Flame,
   Lightbulb,
+  Minus,
   PlayCircle,
+  Plus,
   Shuffle,
   Sparkles,
   Trophy,
@@ -81,6 +83,7 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const firstTimer = FIRST_TIMER_GUIDES[algo.slug];
 
   const [arrayInput, setArrayInput] = React.useState<number[]>(INITIAL_ARRAY);
+  const [activePreset, setActivePreset] = React.useState<InputPresetId>("random");
   const [customText, setCustomText] = React.useState(INITIAL_ARRAY.join(", "));
   const [inputError, setInputError] = React.useState<string | null>(null);
   const [sampleN, setSampleN] = React.useState(32);
@@ -118,7 +121,26 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
   const isDone = algorithmStatus[algo.slug] === "mastered";
 
   const handlePreset = (preset: InputPresetId) => {
-    const next = generatePresetInput(preset, 8);
+    setActivePreset(preset);
+    const next = generatePresetInput(preset, arrayInput.length);
+    setArrayInput(next);
+    setCustomText(next.join(", "));
+    setInputError(null);
+  };
+
+  const handleResizeArray = (targetSize: number) => {
+    const clamped = Math.max(3, Math.min(16, targetSize));
+    if (clamped === arrayInput.length) return;
+    let next: number[];
+    if (clamped < arrayInput.length) {
+      next = arrayInput.slice(0, clamped);
+    } else {
+      const extra = generatePresetInput(activePreset, clamped);
+      next = [
+        ...arrayInput,
+        ...extra.slice(arrayInput.length),
+      ].slice(0, clamped);
+    }
     setArrayInput(next);
     setCustomText(next.join(", "));
     setInputError(null);
@@ -378,8 +400,50 @@ export function AlgorithmDetailView({ algo }: { algo: AlgorithmRecord }) {
                     Try Your Own Input
                   </h2>
                   <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                    Test edge cases to see how comparisons and swaps react.
+                    Change element count or values — steps &amp; explanations update live.
                   </p>
+                </div>
+
+                {/* Element Count Stepper & Slider (3 to 16) */}
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                      Elements
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleResizeArray(arrayInput.length - 1)}
+                        disabled={arrayInput.length <= 3}
+                        aria-label="Decrease number of elements"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
+                      >
+                        <Minus className="h-3 w-3" />
+                      </button>
+                      <span className="min-w-[44px] text-center font-mono text-xs font-bold text-[var(--accent-cyan)]">
+                        n = {arrayInput.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleResizeArray(arrayInput.length + 1)}
+                        disabled={arrayInput.length >= 16}
+                        aria-label="Increase number of elements"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] disabled:opacity-40 cursor-pointer"
+                      >
+                        <Plus className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    min={3}
+                    max={16}
+                    step={1}
+                    value={arrayInput.length}
+                    onChange={(e) => handleResizeArray(Number(e.target.value))}
+                    aria-label="Number of array elements"
+                    className="algoverse-slider w-full"
+                  />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
