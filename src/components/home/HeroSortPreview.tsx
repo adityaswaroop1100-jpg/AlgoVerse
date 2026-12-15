@@ -107,6 +107,14 @@ export function HeroSortPreview() {
     1,
     Math.round(((idx + 1) / Math.max(1, steps.length)) * segments)
   );
+  const highlightValues = Object.values(snap.highlights);
+  const stageStatus = snap.data.swappingPair || highlightValues.includes("swap")
+    ? { label: "Swapping", dot: "#E07A2F", text: isLight ? "#C2410C" : "#FCD34D" }
+    : highlightValues.includes("compare")
+      ? { label: "Comparing", dot: "#38BDF8", text: isLight ? "#0369A1" : "#7DD3FC" }
+      : idx === steps.length - 1
+        ? { label: "Array Sorted", dot: "#34D399", text: isLight ? "#047857" : "#6EE7B7" }
+        : { label: "O(n²) · In-Place", dot: "#94A3B8", text: isLight ? "#475569" : "#94A3B8" };
 
   return (
     <div className="relative w-full min-w-0 overflow-hidden rounded-[22px] border border-white/15 border-t-white/30 bg-[#0B1221]/68 p-5 shadow-[0_26px_64px_rgba(2,6,23,0.56),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl [html[data-theme='light']_&]:border-slate-900/10 [html[data-theme='light']_&]:border-t-white [html[data-theme='light']_&]:bg-white/78 [html[data-theme='light']_&]:shadow-[0_22px_54px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
@@ -185,20 +193,35 @@ export function HeroSortPreview() {
           }}
         />
 
-        {/* Subtle Legend */}
-        <div className="relative z-10 mb-2 flex items-center justify-end gap-3 text-[10px] font-medium text-[var(--text-muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
-            Compare
+        {/* Stage Status Pill + Legend */}
+        <div className="relative z-10 mb-2 flex items-center justify-between gap-2 text-[10px] font-medium text-[var(--text-muted)]">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 px-2 py-0.5 font-mono text-[10px] font-semibold"
+            style={{ color: stageStatus.text }}
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{
+                backgroundColor: stageStatus.dot,
+                boxShadow: `0 0 6px ${stageStatus.dot}`,
+              }}
+            />
+            {stageStatus.label}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E07A2F] shadow-[0_0_6px_rgba(224,122,47,0.6)]" />
-            Swap
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
-            Sorted
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
+              Compare
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E07A2F] shadow-[0_0_6px_rgba(224,122,47,0.6)]" />
+              Swap
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+              Sorted
+            </span>
+          </div>
         </div>
 
         <div className="relative z-10 flex h-[156px] items-end justify-center gap-3 px-1">
@@ -229,14 +252,27 @@ export function HeroSortPreview() {
                   {item.value}
                 </span>
                 <div
-                  className="w-full rounded-t-xl rounded-b-md transition-all duration-200"
+                  className="relative w-full overflow-hidden rounded-t-xl rounded-b-md transition-all duration-200"
                   style={{
                     height: `${heightPct}%`,
                     background: style.bg,
                     border: style.border,
                     boxShadow: style.shadow,
                   }}
-                />
+                >
+                  {/* Sculpted diagonal glass sheen */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-45"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 45%, transparent 60%)",
+                    }}
+                  />
+                </div>
+                <span className="mt-1 font-mono text-[9.5px] text-[var(--text-muted)] opacity-75">
+                  [{i}]
+                </span>
               </motion.div>
             );
           })}
@@ -255,7 +291,7 @@ export function HeroSortPreview() {
             type="button"
             onClick={() => {
               setPlaying(false);
-              setIdx((p) => Math.max(0, p - 1));
+              setIdx((p) => (p <= 0 ? steps.length - 1 : p - 1));
             }}
             aria-label="Previous step"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
@@ -266,7 +302,7 @@ export function HeroSortPreview() {
             type="button"
             onClick={() => {
               setPlaying(false);
-              setIdx((p) => Math.min(steps.length - 1, p + 1));
+              setIdx((p) => (p >= steps.length - 1 ? 0 : p + 1));
             }}
             aria-label="Next step"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
@@ -276,14 +312,24 @@ export function HeroSortPreview() {
         </div>
       </div>
 
-      {/* Segmented Progress Bar */}
+      {/* Clickable Segmented Progress Bar */}
       <div className="mt-3.5 grid grid-cols-6 gap-1.5">
         {Array.from({ length: segments }).map((_, sIdx) => {
           const active = sIdx < filledSegments;
+          const targetStep = Math.min(
+            steps.length - 1,
+            Math.round((sIdx / (segments - 1)) * (steps.length - 1))
+          );
           return (
-            <div
+            <button
               key={sIdx}
-              className="h-1.5 rounded-full transition-all duration-300"
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                setIdx(targetStep);
+              }}
+              aria-label={`Jump to segment ${sIdx + 1}`}
+              className="h-1.5 rounded-full transition-all duration-300 hover:scale-y-125 cursor-pointer"
               style={{
                 background: active
                   ? "linear-gradient(90deg, var(--accent-primary), var(--accent-amber))"
